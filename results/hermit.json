@@ -1,0 +1,16 @@
+{
+ "note": "Result of a separate run of the HermiT reasoner. It needs Java and is not repeated by verify_all.py.",
+ "file": "ontology/ontology.ttl",
+ "sha256": "47b068eab3a233f47bc59339fec7db4191c324f247770b82016f61addd58a0e8",
+ "reasoner": "HermiT as shipped with owlready2 0.51",
+ "imports": "removed for the run; the merged file already holds the four modules",
+ "not_checked": "values of xsd:date (5 properties) and xsd:gYear (4 properties), which are not OWL 2 datatypes",
+ "accepted_as_owl_2_dl": true,
+ "consistent": true,
+ "unsatisfiable_classes": [],
+ "contradictions_added_on_purpose": {
+  "an individual of two disjoint classes": "found inconsistent",
+  "a class below two disjoint classes": "found unsatisfiable",
+  "a subject outside the domain of a property": "found inconsistent"
+ }
+}

@@ -1,0 +1,8 @@
+# Is the same organization on a list and in a supply relation?
+# Records are read whatever their dates, so ended listings and holdings are included. cq14.rq shows how to ask for one day.
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+SELECT DISTINCT ?organization ?role WHERE {
+  ?listing intl:listsOrganization ?organization .
+  { ?edge gvc:hasCustomer ?organization BIND("customer" AS ?role) } UNION { ?edge gvc:hasSupplier ?organization BIND("supplier" AS ?role) }
+}

@@ -1,0 +1,10 @@
+# How does a price index move before and after an event?
+PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT DISTINCT ?event ?product ?index ?from ?value ?side WHERE {
+  ?event intl:eventDate ?date ; bridge:disrupts/gvc:tradesProduct ?product .
+  ?index gvc:isPriceIndexOf ?product ; gvc:indexValue ?value ; core:validFrom ?from .
+  BIND(IF(?from < ?date, "before", "after") AS ?side)
+}

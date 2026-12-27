@@ -1,0 +1,19 @@
+# How much trade goes to a destination in the commodity groups that approximate items with a certain license requirement for it?
+# A commodity group also holds goods that need no license, so the value is more than the trade that these requirements concern.
+# Requirements that the list leaves open are not counted. All recorded trade is added up, whatever its date.
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT ?product ?destination ?reason (SUM(?value) AS ?trade) WHERE {
+  { SELECT DISTINCT ?product ?destination ?reason WHERE {
+      ?row bridge:restricts ?eccn .
+      # The reason is a code, or the wording of a reason that has no code.
+      OPTIONAL { ?row intl:appliesForReason ?code } OPTIONAL { ?row intl:reasonLabel ?wording } BIND(COALESCE(?code, ?wording, "not stated") AS ?reason)
+      ?row (intl:usesCountryChartColumn/intl:requiresLicenseFor)|intl:appliesToDestination ?destination .
+      # A group may be given for the entry, for an item that needs the license, or for an item of which a part does.
+      { ?row intl:scopeType "entire_entry" . ?item intl:isParagraphOf? ?eccn }
+      UNION { ?row intl:scopeType "sub_items" ; intl:appliesToParagraph ?top . ?item intl:isSubparagraphOf* ?top }
+      UNION { ?row intl:scopeType "sub_items" ; intl:appliesToParagraph ?part . ?part (intl:isSubparagraphOf+)|intl:isParagraphOf ?item }
+      ?item intl:isApproximatedByHSCode ?product } }
+  ?flow gvc:tradesProduct ?product ; gvc:isDestinedForCountry ?destination ; gvc:tradeValueUSD ?value .
+} GROUP BY ?product ?destination ?reason

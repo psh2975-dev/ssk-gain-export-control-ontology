@@ -1,0 +1,11 @@
+# Which measures, trade flows and firms are affected when an event occurs?
+# The association of an event and a measure may be written from either side.
+PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT DISTINCT ?event ?measure ?flow ?organization WHERE {
+  ?event a intl:GeopoliticalEvent .
+  OPTIONAL { ?event bridge:disrupts ?flow }
+  OPTIONAL { ?event core:isAssociatedWith|^core:isAssociatedWith ?measure . FILTER NOT EXISTS { ?measure a intl:GeopoliticalEvent }
+             OPTIONAL { ?listing intl:isBasedOnMeasure ?measure ; intl:listsOrganization ?organization } }
+}

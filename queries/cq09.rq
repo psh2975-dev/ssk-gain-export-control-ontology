@@ -1,0 +1,6 @@
+# How concentrated is a firm's sourcing on single suppliers?
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+SELECT ?firm ?supplier ?hhi WHERE {
+  ?dependency a gvc:Dependency ; gvc:hasDependentActor ?firm ; gvc:dependsOnSupplier ?supplier . ?firm a gvc:Company .
+  OPTIONAL { ?dependency gvc:hhi ?hhi }
+}

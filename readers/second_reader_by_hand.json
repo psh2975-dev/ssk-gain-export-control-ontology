@@ -1,0 +1,2849 @@
+{
+ "country_names": [
+  {
+   "original": "United States",
+   "chart_name": null,
+   "why": "listed in Country Groups A:1 to A:4, but not a destination of the chart"
+  },
+  {
+   "original": "China (PRC)",
+   "chart_name": "China",
+   "why": "same country, other spelling"
+  },
+  {
+   "original": "Congo (Democratic Republic of)",
+   "chart_name": "Congo (Democratic Republic of the)",
+   "why": "same country, other spelling"
+  }
+ ],
+ "country_follows": [
+  {
+   "original": "5 Refer to Switzerland for licensing requirements for Liechtenstein under the EAR.",
+   "part": "738",
+   "country": "Liechtenstein",
+   "follows": "Switzerland",
+   "why": "footnote 5; the two rows are already the same, the footnotes of Switzerland (3 and 4) are taken over"
+  }
+ ],
+ "chart_footnotes": [
+  {
+   "original": "1 See sec. 746.1(b) for United Nations Security Council Sanctions under the EAR. See sec. 746.3 for United Nations Security Council-related license requirements for exports and reexports to Iraq or transfer within Iraq under the EAR, as well as regional stability licensing requirements not included in the Country Chart.",
+   "part": "738",
+   "footnote": 1,
+   "why": "Part 746 is left out of account"
+  },
+  {
+   "original": "2 See sec. 742.4(a) for special provisions that apply to exports and reexports to these countries of certain thermal imaging cameras.",
+   "part": "738",
+   "footnote": 2,
+   "why": "NS for thermal imaging cameras is made unclear for these countries, see changes, 6A003"
+  },
+  {
+   "original": "3 See sec. 742.6(a)(3) for special provisions that apply to military commodities that are subject to ECCN 0A919.",
+   "part": "738",
+   "footnote": 3,
+   "why": "see destinations, 0A919"
+  },
+  {
+   "original": "4 See sec. 742.6(a)(2) and (4)(ii) regarding special provisions for exports and reexports of certain thermal imaging cameras to these countries.",
+   "part": "738",
+   "footnote": 4,
+   "why": "the RS rows for 6A003.b.4.b are already read as unclear, so nothing more follows"
+  },
+  {
+   "original": "6 See sec. 746.5 of the EAR for additional license requirements under the Russian Industry Sector Sanctions for ECCNs 0A998, 1C992, 3A229, 3A231, 3A232, 6A991, 8A992, and 8D999 and items identified in supplement no. 2 to part 746 of the EAR. See sec. 746.8 of the EAR for Sanctions against Russia and Belarus, including additional license requirements for items listed in any ECCN on the CCL.",
+   "part": "738",
+   "footnote": 6,
+   "why": "Part 746 is left out of account; the rows naming the industry sanctions are in destinations"
+  },
+  {
+   "original": "7 Note that a license is still required for items controlled under ECCNs 6A003.b.4.b and 9A515.e for RS column 2 reasons when destined to India.",
+   "part": "738",
+   "footnote": 7,
+   "why": "see changes, 6A003 and 9A515"
+  },
+  {
+   "original": "8 See sec. 746.6 of the EAR for additional license requirements for exports and reexports to the Crimea region of Ukraine and the so-called Donetsk People's Republic (DNR) and Luhansk People's Republic (LNR) regions of Ukraine and transfers (in-country) within the Crimea, DNR, and LNR regions of Ukraine for all items subject to the EAR, other than food and medicine designated as EAR99 and certain EAR99 or ECCN 5D992.c software for internet-based communications.",
+   "part": "738",
+   "footnote": 8,
+   "why": "Part 746 is left out of account"
+  },
+  {
+   "original": "9 See sec. 746.6 of the EAR for additional license requirements for exports and reexports to the Crimea region of Ukraine and the so-called Donetsk People's Republic (DNR) and Luhansk People's Republic (LNR) regions of Ukraine and transfers (in-country) within the Crimea, DNR, and LNR regions of Ukraine for all items subject to the EAR, other than food and medicine designated as EAR99 and certain EAR99 or ECCN 5D992.c software for internet-based communications.",
+   "part": "738",
+   "footnote": 9,
+   "why": "Part 746 is left out of account"
+  },
+  {
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "footnote": 10,
+   "why": "see changes, 0A501 to 0A509"
+  }
+ ],
+ "paragraph_in_note": [
+  {
+   "eccn": "1C001",
+   "original": "b. Materials not transparent to visible light and “specially designed” for absorbing near-infrared radiation having a wavelength exceeding 810 nm but less than 2,000 nm (frequencies exceeding 150 THz but less than 370 THz);",
+   "why": "real paragraph b of the list, placed inside the note element by mistake (the list goes a, b, c)"
+  },
+  {
+   "eccn": "6A002",
+   "original": "a.3. Non-“space-qualified” “focal plane arrays” as follows:",
+   "why": "real paragraph a.3 of the list, placed inside the note element by mistake (a.3.a follows)"
+  }
+ ],
+ "not_a_paragraph": [
+  {
+   "eccn": "0C606",
+   "original": "Materials “specially designed” for commodities enumerated or otherwise described in ECCN 0A606 (other than 0A606.b or 0A606.y) or USML Category VII, not elsewhere specified in the USML or the CCL.",
+   "why": "text of the only item of the entry; the entry is one item"
+  },
+  {
+   "eccn": "1A613",
+   "original": "a. Were first manufactured before 1970; and",
+   "why": "condition a of the note to y.1, set outside the note element"
+  },
+  {
+   "eccn": "1A613",
+   "original": "b. Are neither designed or modified to accept, nor equipped with items specified by the U.S. Munitions List (22 CFR 121) or another “600 series” ECCN.",
+   "why": "condition b of the note to y.1, set outside the note element"
+  },
+  {
+   "eccn": "1C116",
+   "original": "or",
+   "why": "word between two conditions"
+  },
+  {
+   "eccn": "7A101",
+   "original": "1. ‘Scale factor’ “repeatability” less (better) than 1250 ppm; and",
+   "why": "characteristic 1 of paragraph a, not an item"
+  },
+  {
+   "eccn": "7A101",
+   "original": "2. ‘Bias’ “repeatability” less (better) than 1250 micro g.",
+   "why": "characteristic 2 of paragraph a, not an item"
+  },
+  {
+   "eccn": "7A003",
+   "original": "7A003 does not apply to 'inertial measurement equipment or systems' which are certified for use on “civil aircraft” by civil aviation authorities of one or more Wassenaar Arrangement Participating States, see Supplement No. 1 to part 743 of the EAR.",
+   "why": "exclusion for certified civil aircraft equipment, not an item. It is a limit of the entry itself, so it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "9A515",
+   "original": "“Spacecraft” and other items described in ECCN 9A515 remain subject to the EAR even if exported, reexported, or transferred (in-country) with defense articles “subject to the ITAR” integrated into and included therein as integral parts of the item. In all other cases, such defense articles are subject to the ITAR. For example, a 9A515.a “spacecraft” remains “subject to the EAR” even when it is exported, reexported, or transferred (in-country) with a “hosted payload” described in USML Category XV(e)(17) incorporated therein. In all other cases, a “hosted payload” performing a function described in USML Category XV(a) always remains a USML item. The removal of the defense article subject to the ITAR from the spacecraft is a retransfer under the ITAR and would require an ITAR authorization, regardless of the CCL authorization the spacecraft is exported under. Additionally, transfer of technical data regarding the defense article subject to the ITAR integrated into the spacecraft would require an ITAR authorization.",
+   "why": "jurisdiction sentence before the list"
+  }
+ ],
+ "order": [
+  {
+   "eccn": "9A515",
+   "original": "w. “Parts,” “components,” “accessories,” and “attachments” that would otherwise be within the scope of ECCN 9A515.x but that have been identified by the interagency as warranting control in 9A515.w, as follows:",
+   "why": "the line before says \"i. through w. [RESERVED]\", yet a paragraph w follows; its only paragraph w.1 is Reserved"
+  }
+ ],
+ "conditions": [
+  {
+   "eccn": "1A607",
+   "paragraph": "f",
+   "original": "f. Protection “equipment” (including air conditioning units, protective coatings, and protective clothing):",
+   "why": "the paragraphs below are joined by \"and\" and complete the sentence"
+  },
+  {
+   "eccn": "1A607",
+   "paragraph": "g",
+   "original": "g. Decontamination “equipment”:",
+   "why": "the paragraphs below are joined by \"and\" and complete the sentence"
+  },
+  {
+   "eccn": "1A607",
+   "paragraph": "h",
+   "original": "h. “Equipment”:",
+   "why": "the paragraphs below are joined by \"and\" and complete the sentence"
+  },
+  {
+   "eccn": "1A607",
+   "paragraph": "j",
+   "original": "j. “Equipment” “specially designed” to:",
+   "why": "the paragraphs below are joined by \"and\" and complete the sentence"
+  },
+  {
+   "eccn": "1C992",
+   "paragraph": "a",
+   "original": "a. Shaped charges “specially designed” for oil well operations, utilizing one charge functioning along a single axis, that upon detonation produce a hole, and",
+   "why": "the paragraphs below are joined by \"and\" and complete the sentence"
+  },
+  {
+   "eccn": "2B350",
+   "paragraph": "a.2",
+   "original": "a.2. Prefabricated repair assemblies, and their specially designed components, that:",
+   "why": "the paragraphs below are joined by \"and\" and complete the sentence"
+  },
+  {
+   "eccn": "2B350",
+   "paragraph": "c.2",
+   "original": "c.2. Prefabricated repair assemblies, and their specially designed components, that:",
+   "why": "the paragraphs below are joined by \"and\" and complete the sentence"
+  },
+  {
+   "eccn": "2B352",
+   "paragraph": "j",
+   "original": "j. Nucleic acid assemblers and synthesizers that are both:",
+   "why": "\"that are both:\" followed by two conditions"
+  },
+  {
+   "eccn": "2B352",
+   "paragraph": "k",
+   "original": "k. Peptide synthesizers that are both:",
+   "why": "\"that are both:\" followed by two conditions"
+  },
+  {
+   "eccn": "3B991",
+   "paragraph": "b.2.e",
+   "original": "b.2.e. “Stored program controlled” equipment for the inspection of masks, reticles or pellicles with:",
+   "why": "the paragraphs below are joined by \"and\" and complete the sentence"
+  },
+  {
+   "eccn": "3A234",
+   "paragraph": "",
+   "original": "Striplines to provide low inductance path to detonators with the following characteristics (see List of Items Controlled).",
+   "why": "a (voltage) and b (inductance) are joined by \"and\": two properties of one product"
+  }
+ ],
+ "scopes": [
+  {
+   "eccn": "0A502",
+   "original": "NS applies to shotguns with a barrel length less than 18 inches (45.72 cm)",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "barrel length decides, and the paragraphs do not divide by barrel length: part of a and of b"
+  },
+  {
+   "eccn": "0A508",
+   "original": "NS applies to semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm)",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "barrel length decides, and the paragraphs do not divide by barrel length: part of a and of b"
+  },
+  {
+   "eccn": "0A502",
+   "original": "RS applies to shotguns with a barrel length less than 18 inches (45.72 cm)",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "barrel length decides, and the paragraphs do not divide by barrel length: part of a and of b"
+  },
+  {
+   "eccn": "0A508",
+   "original": "RS applies to semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm)",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "barrel length decides, and the paragraphs do not divide by barrel length: part of a and of b"
+  },
+  {
+   "eccn": "0A502",
+   "original": "AT applies to shotguns with a barrel length less than 18 inches (45.72 cm)",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "barrel length decides, and the paragraphs do not divide by barrel length: part of a and of b"
+  },
+  {
+   "eccn": "0A508",
+   "original": "AT applies to semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm)",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "barrel length decides, and the paragraphs do not divide by barrel length: part of a and of b"
+  },
+  {
+   "eccn": "0A502",
+   "original": "CC applies to shotguns with a barrel length less than 24 in. (60.96 cm) and paragraphs .c, .d, and .e controlled by this entry regardless of end user",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u",
+    "c": "y",
+    "d": "y",
+    "e": "y"
+   },
+   "why": "short shotguns are part of a and b; c, d and e are named"
+  },
+  {
+   "eccn": "0A502",
+   "original": "CC applies to shotguns with a barrel length greater than or equal to 24 in. (60.96 cm), regardless of end user",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "long shotguns are part of a and b"
+  },
+  {
+   "eccn": "0A502",
+   "original": "CC applies to shotguns with a barrel length greater than or equal to 24 in. (60.96 cm) if for sale or resale to police or law enforcement",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "long shotguns are part of a and b, and the buyer decides"
+  },
+  {
+   "eccn": "0A508",
+   "original": "CC applies to shotguns with a barrel length less than 24 in. (60.96 cm) and shotgun “components” controlled by this entry regardless of end user",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "short shotguns are part of a and b; the entry lists no components"
+  },
+  {
+   "eccn": "0A508",
+   "original": "CC applies to shotguns with a barrel length greater than or equal to 24 in. (60.96 cm), regardless of end user",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "long shotguns are part of a and b"
+  },
+  {
+   "eccn": "0A508",
+   "original": "CC applies to shotguns with a barrel length greater than or equal to 24 in. (60.96 cm) if for sale or resale to police or law enforcement",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "long shotguns are part of a and b, and the buyer decides"
+  },
+  {
+   "eccn": "0A509",
+   "original": "NS applies to entire entry except 0A509.a for items for ECCN 0A502 or ECCN 0A508, and 0A509.d",
+   "reading": {
+    "*": "y",
+    "a": "u",
+    "d": "n"
+   },
+   "why": "a covers conversion devices for 0A501 as well as 0A502; only the part for 0A502 or 0A508 is excepted"
+  },
+  {
+   "eccn": "0A509",
+   "original": "RS applies to entire entry except 0A509.a for items for ECCN 0A502 or ECCN 0A508, and 0A509.d",
+   "reading": {
+    "*": "y",
+    "a": "u",
+    "d": "n"
+   },
+   "why": "a covers conversion devices for 0A501 as well as 0A502; only the part for 0A502 or 0A508 is excepted"
+  },
+  {
+   "eccn": "0A509",
+   "original": "AT applies to entire entry except 0A509.a for items for ECCN 0A502 or ECCN 0A508, and 0A509.d",
+   "reading": {
+    "*": "y",
+    "a": "u",
+    "d": "n"
+   },
+   "why": "a covers conversion devices for 0A501 as well as 0A502; only the part for 0A502 or 0A508 is excepted"
+  },
+  {
+   "eccn": "0A509",
+   "original": "CC applies to 0A509.a for items for ECCN 0A502 or ECCN 0A508, and 0A509.d",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "d": "y"
+   },
+   "why": "only the part of a for 0A502 or 0A508 is covered"
+  },
+  {
+   "eccn": "0A617",
+   "original": "UN applies to entireentry, except 0A617.y.",
+   "reading": {
+    "*": "y",
+    "y": "n"
+   },
+   "why": "\"entireentry\" is a misprint of \"entire entry\""
+  },
+  {
+   "eccn": "0B501",
+   "original": "NS applies to entire entry except equipment for ECCN 0A501.y",
+   "reading": {
+    "*": "y"
+   },
+   "why": "a to d are machines not tied to 0A501.y, and e names 0A501.a through .x, so no paragraph is equipment for 0A501.y",
+   "unsure": "machines of a to d could also be used for barrels of 0A501.y firearms; read as not excepted"
+  },
+  {
+   "eccn": "0B501",
+   "original": "RS applies to entire entry except equipment for ECCN 0A501.y",
+   "reading": {
+    "*": "y"
+   },
+   "why": "a to d are machines not tied to 0A501.y, and e names 0A501.a through .x, so no paragraph is equipment for 0A501.y",
+   "unsure": "machines of a to d could also be used for barrels of 0A501.y firearms; read as not excepted"
+  },
+  {
+   "eccn": "0A998",
+   "original": "Russian industry sector sanction applies to entire entry",
+   "reading": {
+    "*": "y"
+   },
+   "why": "the wording has no reason code; it covers the entire entry"
+  },
+  {
+   "eccn": "1C992",
+   "original": "Russian industry sector sanctions apply to entire entry",
+   "reading": {
+    "*": "y"
+   },
+   "why": "the wording has no reason code; it covers the entire entry"
+  },
+  {
+   "eccn": "3A229",
+   "original": "Russian industry sector sanctions apply to entire entry",
+   "reading": {
+    "*": "y"
+   },
+   "why": "the wording has no reason code; it covers the entire entry"
+  },
+  {
+   "eccn": "3A231",
+   "original": "Russian industry sector sanctions apply to entire entry",
+   "reading": {
+    "*": "y"
+   },
+   "why": "the wording has no reason code; it covers the entire entry"
+  },
+  {
+   "eccn": "3A232",
+   "original": "Russian industry sector sanctions apply to entire entry",
+   "reading": {
+    "*": "y"
+   },
+   "why": "the wording has no reason code; it covers the entire entry"
+  },
+  {
+   "eccn": "6A991",
+   "original": "Russian industry sector sanctions apply to entire entry",
+   "reading": {
+    "*": "y"
+   },
+   "why": "the wording has no reason code; it covers the entire entry"
+  },
+  {
+   "eccn": "8A992",
+   "original": "Russian industry sector sanctions apply to entire entry",
+   "reading": {
+    "*": "y"
+   },
+   "why": "the wording has no reason code; it covers the entire entry"
+  },
+  {
+   "eccn": "1A002",
+   "original": "NP applies to 1A002.b.1 in the form of tubes with an inside diameter between 75 mm and 400 mm",
+   "reading": {
+    "*": "n",
+    "b.1": "u"
+   },
+   "why": "only tubes of a certain inside diameter"
+  },
+  {
+   "eccn": "1A004",
+   "original": "CB applies to chemical detection systems and dedicated detectors therefor, in 1A004.c, that also have the technical characteristic",
+   "reading": {
+    "*": "n",
+    "c.3": "u"
+   },
+   "why": "chemical detection systems are c.3 (chemical warfare agents); they must also have further technical characteristics",
+   "unsure": "c.1 (biological agents) and c.2 (radioactive materials) read as not being chemical detection systems"
+  },
+  {
+   "eccn": "1A007",
+   "original": "NP applies to 1A007.b, as well as 1A007.a when the detonator firing set meets or exceeds the parameters of 3A229",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "y"
+   },
+   "why": "a only when the firing set meets 3A229"
+  },
+  {
+   "eccn": "1A231",
+   "original": "NP applies to entire entryAT applies to entire entry",
+   "reading": {
+    "*": "y"
+   },
+   "why": "two rows printed as one: both cover the entire entry"
+  },
+  {
+   "eccn": "1B001",
+   "original": "MT applies to entire entry, except 1B001.d.4, e and f. Note: MT applies to equipment in 1B001.d that meet or exceed the parameters of 1B101",
+   "reading": {
+    "*": "y",
+    "d": "u",
+    "d.4": "n",
+    "e": "n",
+    "f": "n"
+   },
+   "why": "d.4, e and f are excepted; for d the note in the cell adds the condition of 1B101"
+  },
+  {
+   "eccn": "1B001",
+   "original": "NP applies to filament winding machines described in 1B001.a that are capable of winding cylindrical rotors having a diameter between 75 mm (3 in) and 400 mm (16 in) and lengths of 600 mm (24 in) or greater; AND coordinating and programming controls and precision mandrels for these filament winding machines",
+   "reading": {
+    "*": "n",
+    "a": "u"
+   },
+   "why": "only some filament winding machines of a"
+  },
+  {
+   "eccn": "1B018",
+   "original": "MT applies to equipment for the “production” of rocket propellants",
+   "reading": {
+    "*": "u"
+   },
+   "why": "the entry has only Reserved paragraphs, so no item is answered"
+  },
+  {
+   "eccn": "1B101",
+   "original": "NP applies to filament winding machines described in 1B101.a that are capable of winding cylindrical rotors having a diameter between 75 mm (3 in.) and 400 mm (16 in.) and lengths of 600 mm (24 in.) or greater AND to coordinating and programming controls and precision mandrels for these filament winding machines",
+   "reading": {
+    "*": "n",
+    "a": "u"
+   },
+   "why": "only some filament winding machines of a"
+  },
+  {
+   "eccn": "1B608",
+   "original": "MT applies to equipment “specially designed” for MT-controlled commodities in ECCN 1C608 or MT articles in USML Category V",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the commodity the equipment is designed for"
+  },
+  {
+   "eccn": "1C001",
+   "original": "MT applies to items that meet or exceed the parameters of ECCN 1C101",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the parameters of 1C101"
+  },
+  {
+   "eccn": "1C002",
+   "original": "NP applies to 1C002.b.3 or b.4 if they exceed the parameters stated in 1C202",
+   "reading": {
+    "*": "n",
+    "b.3": "u",
+    "b.4": "u"
+   },
+   "why": "only if the parameters of 1C202 are exceeded"
+  },
+  {
+   "eccn": "1C007",
+   "original": "MT applies to items in 1C007.c when the dielectric constant is less than 6 at any frequency from 100 MHz to 100 GHz for use in “missile” radomes",
+   "reading": {
+    "*": "n",
+    "c": "u"
+   },
+   "why": "depends on the dielectric constant and the use"
+  },
+  {
+   "eccn": "1C010",
+   "original": "NP applies to 1C010.a (aramid “fibrous or filamentary materials”, b (carbon “fibrous and filamentary materials”), and e.1 for “fibrous and filamentary materials” that meet or exceed the control criteria of ECCN 1C210",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u",
+    "e.1": "u"
+   },
+   "why": "only if the criteria of 1C210 are met"
+  },
+  {
+   "eccn": "1C011",
+   "original": "MT applies to 1C011.a and .b for items that meet or exceed the parameters in 1C111.",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "why": "only if the parameters of 1C111 are met"
+  },
+  {
+   "eccn": "1C116",
+   "original": "NP applies to items that meet or exceed the parameters of 1C216",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the parameters of 1C216"
+  },
+  {
+   "eccn": "1C351",
+   "original": "CB applies to items controlled by 1C351.d.15 and .16",
+   "reading": {
+    "*": "n",
+    "d.15": "y",
+    "d.16": "y"
+   },
+   "why": "the two paragraphs named"
+  },
+  {
+   "eccn": "1C353",
+   "original": "CB applies to genetic elements of items controlled by 1C351.d.15 and .16",
+   "reading": {
+    "*": "n",
+    "a.3": "u"
+   },
+   "why": "a.3 covers the toxins of all of 1C351.d; d.15 and d.16 are a part of it"
+  },
+  {
+   "eccn": "2A001",
+   "original": "MT applies to radial ball bearings having all tolerances specified in accordance with ISO 492 Tolerance Class 2 (or ANSI/ABMA Std 20 Tolerance Class ABEC-9, or other national equivalents) or better and having all the following characteristics: an inner ring bore diameter between 12 and 50 mm; an outer ring outside diameter between 25 and 100 mm; and a width between 10 and 20 mm.",
+   "reading": {
+    "*": "n",
+    "a": "u"
+   },
+   "why": "radial ball bearings of certain sizes are part of a"
+  },
+  {
+   "eccn": "2A226",
+   "original": "CB applies to valves that also meet or exceed the technical parameters in 2B350.g",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the parameters of 2B350.g"
+  },
+  {
+   "eccn": "2B001",
+   "original": "NP applies to 2B001.a, .b, .c, and .d, EXCEPT: (1) turning machines under 2B001.a with a capacity no greater than 35 mm diameter; (2) bar machines (Swissturn), limited to machining only bar feed through, if maximum bar diameter is equal to or less than 42 mm and there is no capability of mounting chucks. (Machines may have drilling and/or milling capabilities for machining “parts” or “components” with diameters less than 42 mm); or(3) milling machines under 2B001.b with x-axis travel greater than two meters and overall positioning accuracy according to ISO 230/2 (2006) on the x-axis more (worse) than 22.5 µm.",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "u",
+    "c": "y",
+    "d": "y"
+   },
+   "why": "the exceptions take out some machines of a (1 and 2) and of b (3), nothing of c and d"
+  },
+  {
+   "eccn": "2B004",
+   "original": "NP applies to entire entry, except 2B004.b.3 and presses with maximum working pressures below 69 MPa",
+   "reading": {
+    "*": "u"
+   },
+   "why": "the entry is one item (b.3 is one of its characteristics) and small presses are excepted"
+  },
+  {
+   "eccn": "2B006",
+   "original": "NP applies to those items in 2B006.a, b.1, b.3, and .c (angular displacement measuring instruments) that meet or exceed the technical parameters in 2B206.",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b.1": "u",
+    "b.3": "u",
+    "c": "u"
+   },
+   "why": "only if the parameters of 2B206 are met"
+  },
+  {
+   "eccn": "2B007",
+   "original": "NP applies to equipment that meets or exceeds the criteria in ECCNs 2B207",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the criteria of 2B207"
+  },
+  {
+   "eccn": "2B009",
+   "original": "MT applies to: spin-forming machines combining the functions of spin-forming and flow-forming; and flow-forming machines that meet or exceed the parameters of 2B009.a and 2B109",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the parameters of 2B109"
+  },
+  {
+   "eccn": "2B009",
+   "original": "NP applies to flow-forming machines, and spin-forming machines capable of flow-forming functions, that meet or exceed the parameters of 2B209",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the parameters of 2B209"
+  },
+  {
+   "eccn": "2B109",
+   "original": "NP applies to items controlled by this entry that meet or exceed the technical parameters in 2B209",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the parameters of 2B209"
+  },
+  {
+   "eccn": "2B116",
+   "original": "NP applies to electrodynamic vibration test systems in 2B116.a and to all items in 2B116.b, .c, and .d",
+   "reading": {
+    "*": "n",
+    "a": "u",
+    "b": "y",
+    "c": "y",
+    "d": "y"
+   },
+   "why": "only electrodynamic systems of a; all of b, c, d"
+  },
+  {
+   "eccn": "3A001",
+   "original": "NS applies to “Monolithic Microwave Integrated Circuit” (“MMIC”) amplifiers in 3A001.b.2 and discrete microwave transistors in 3A001.b.3, except those 3A001.b.2 and b.3 items being exported or reexported for use in civil telecommunications applications",
+   "reading": {
+    "*": "n",
+    "b.2": "u",
+    "b.3": "u"
+   },
+   "why": "excepted when exported for civil telecommunications: the use decides"
+  },
+  {
+   "eccn": "3A001",
+   "original": "RS applies “Monolithic Microwave Integrated Circuit” (“MMIC”) amplifiers in 3A001.b.2 and discrete microwave transistors in 3A001.b.3, except those 3A001.b.2 and b.3 items being exported or reexported for use in civil telecommunications applications",
+   "reading": {
+    "*": "n",
+    "b.2": "u",
+    "b.3": "u"
+   },
+   "why": "excepted when exported for civil telecommunications: the use decides"
+  },
+  {
+   "eccn": "3A001",
+   "original": "MT applies to 3A001.a.1.a when usable in “missiles”; and to 3A001.a.5.a when “designed or modified” for military use, hermetically sealed and rated for operation in the temperature range from below −54 °C to above +125 °C; and 3A001.z.2",
+   "reading": {
+    "*": "n",
+    "a.1.a": "u",
+    "a.5.a": "u",
+    "z.2": "y"
+   },
+   "why": "the first two under conditions of use and rating; z.2 without condition"
+  },
+  {
+   "eccn": "3A001",
+   "original": "NP applies to pulse discharge capacitors in 3A001.e.2 and superconducting solenoidal electromagnets in 3A001.e.3 that meet or exceed the technical parameters in 3A201.a and 3A201.b, respectively; and 3A001.z.3",
+   "reading": {
+    "*": "n",
+    "e.2": "u",
+    "e.3": "u",
+    "z.3": "y"
+   },
+   "why": "the first two only if the parameters of 3A201 are met; z.3 without condition"
+  },
+  {
+   "eccn": "3A002",
+   "original": "MT applies to 3A002.h when the parameters in 3A101.a.2.b are met or exceeded",
+   "reading": {
+    "*": "n",
+    "h": "u"
+   },
+   "why": "only when the parameters of 3A101.a.2.b are met"
+  },
+  {
+   "eccn": "4A001",
+   "original": "MT applies to items in 4A001.a when the parameters in 4A101 are met or exceeded",
+   "reading": {
+    "*": "n",
+    "a": "u"
+   },
+   "why": "only when the parameters of 4A101 are met"
+  },
+  {
+   "eccn": "4A001",
+   "original": "NP applies, unless a License Exception is available. See sec. 742.3(b) of the EAR for information on applicable licensing review policies",
+   "reading": {
+    "*": "y"
+   },
+   "why": "no paragraph is named, so the entire entry; the destination cell says \"N/A.\""
+  },
+  {
+   "eccn": "4A003",
+   "original": "CC applies to “digital computers” for computerized finger-print equipment",
+   "reading": {
+    "*": "n",
+    "b": "u",
+    "z.1": "u"
+   },
+   "why": "digital computers are b (and z.1, which takes over the commodities of b); the use as fingerprint equipment decides"
+  },
+  {
+   "eccn": "4A003",
+   "original": "AT applies to entire entry (refer to 4A994 for controls on “digital computers” with an APP >0.0128 but ≤70 WT)",
+   "reading": {
+    "*": "y"
+   },
+   "why": "the words in brackets only point to 4A994"
+  },
+  {
+   "eccn": "5A001",
+   "original": "NS applies to 5A001.b (except .b.5), .c, .d, .f (except f.3), .g, and .j",
+   "reading": {
+    "*": "n",
+    "b": "y",
+    "b.5": "n",
+    "c": "y",
+    "d": "y",
+    "f": "y",
+    "f.3": "n",
+    "g": "y",
+    "j": "y"
+   },
+   "why": "exceptions inside the list of paragraphs"
+  },
+  {
+   "eccn": "6A002",
+   "original": "MT applies to optical detectors in 6A002.a.1, or a.3 that are “specially designed” or modified to protect “missiles” against nuclear effects (e.g., Electromagnetic Pulse (EMP), X-rays, combined blast and thermal effects), and usable for “missiles”",
+   "reading": {
+    "*": "n",
+    "a.1": "u",
+    "a.3": "u"
+   },
+   "why": "only if specially designed or modified for missiles"
+  },
+  {
+   "eccn": "6A002",
+   "original": "RS applies to 6A002.a.1, a.2, a.3 (except a.3.d.2.a and a.3.e for lead selenide based focal plane arrays (FPAs)), .c, and .f.",
+   "reading": {
+    "*": "n",
+    "a.1": "y",
+    "a.2": "y",
+    "a.3": "y",
+    "a.3.d": "u",
+    "a.3.e": "u",
+    "c": "y",
+    "f": "y"
+   },
+   "why": "lead selenide arrays of a.3.d.2.a and a.3.e are excepted; a.3.d is one item, and a.3.e is excepted in part",
+   "unsure": "\"for lead selenide based FPAs\" read as limiting both a.3.d.2.a and a.3.e"
+  },
+  {
+   "eccn": "6A002",
+   "original": "CC applies to police-model infrared viewers in 6A002.c",
+   "reading": {
+    "*": "n",
+    "c": "u"
+   },
+   "why": "only police-model viewers"
+  },
+  {
+   "eccn": "6A003",
+   "original": "NP applies to cameras controlled by 6A003.a.3 or a.4 and to plug-ins in 6A003.a.6 for cameras controlled by 6A003.a.3 or a.4",
+   "reading": {
+    "*": "n",
+    "a.3": "y",
+    "a.4": "y",
+    "a.6": "u"
+   },
+   "why": "plug-ins of a.6 only for cameras of a.3 and a.4"
+  },
+  {
+   "eccn": "6A003",
+   "original": "RS applies to 6A003.b.3, 6A003.b.4.a, 6A003.b.4.c and to items controlled in 6A003.b.4.b that have a frame rate greater than 60 Hz or that incorporate a focal plane array with more than 111,000 elements, or to items in 6A003.b.4.b when being exported or reexported to be embedded in a civil product. (But see sec. 742.6(a)(2)(iii) and (v) for certain exemptions)",
+   "reading": {
+    "*": "n",
+    "b.3": "u",
+    "b.4": "u"
+   },
+   "why": "the cell says \"But see sec. 742.6(a)(2)(iii) and (v) for certain exemptions\": the exemptions are outside the three supplements",
+   "unsure": "b.3, b.4.a and b.4.c are named without condition; because of the exemptions read as unclear"
+  },
+  {
+   "eccn": "6A003",
+   "original": "RS applies to items controlled in 6A003.b.4.b that have a frame rate of 60 Hz or less and that incorporate a focal plane array with not more than 111,000 elements if not being exported or reexported to be embedded in a civil product",
+   "reading": {
+    "*": "n",
+    "b.4.b": "u"
+   },
+   "why": "frame rate, size and use decide"
+  },
+  {
+   "eccn": "6A005",
+   "original": "NP applies to lasers controlled by 6A005.a.2, a.3, a.4, b.2.b, b.3, b.4, b.6.c, c.1.b, c.2.b, d.2, d.3.c, or d.4.c that meet or exceed the technical parameters described in 6A205",
+   "reading": {
+    "*": "n",
+    "a.2": "u",
+    "a.3": "u",
+    "a.4": "u",
+    "b.2.b": "u",
+    "b.3": "u",
+    "b.4": "u",
+    "b.6.c": "u",
+    "c.1.b": "u",
+    "c.2.b": "u",
+    "d.2": "u",
+    "d.3.c": "u",
+    "d.4.c": "u"
+   },
+   "why": "only if the parameters of 6A205 are met"
+  },
+  {
+   "eccn": "6A007",
+   "original": "MT applies to 6A007.b and .c when the accuracies in 6A007.b.1 and b.2 are met or exceeded",
+   "reading": {
+    "*": "n",
+    "b": "u",
+    "c": "u"
+   },
+   "why": "only when the accuracies are met",
+   "unsure": "b already requires accuracies better than 0.7 mGal, but the cell states a condition; kept unclear"
+  },
+  {
+   "eccn": "6A008",
+   "original": "MT applies to items that are designed for airborne applications and that are usable in systems controlled for MT reasons",
+   "reading": {
+    "*": "u"
+   },
+   "why": "design and use decide"
+  },
+  {
+   "eccn": "7A001",
+   "original": "MT applies to commodities that meet or exceed the parameters of 7A101",
+   "reading": {
+    "*": "u"
+   },
+   "why": "only if the parameters of another entry (or a missile use) are met"
+  },
+  {
+   "eccn": "7A002",
+   "original": "MT applies to commodities that meet or exceed the parameters of 7A102",
+   "reading": {
+    "*": "u"
+   },
+   "why": "only if the parameters of another entry (or a missile use) are met"
+  },
+  {
+   "eccn": "7A003",
+   "original": "MT applies to commodities in 7A003.d that meet or exceed the parameters of 7A103",
+   "reading": {
+    "*": "n",
+    "d": "u"
+   },
+   "why": "only if the parameters of another entry (or a missile use) are met"
+  },
+  {
+   "eccn": "7A005",
+   "original": "MT applies to commodities in 7A005.b that meet or exceed the parameters of 7A105",
+   "reading": {
+    "*": "n",
+    "b": "u"
+   },
+   "why": "only if the parameters of another entry (or a missile use) are met"
+  },
+  {
+   "eccn": "7A006",
+   "original": "MT applies to commodities in this entry that meet or exceed the parameters of 7A106",
+   "reading": {
+    "*": "u"
+   },
+   "why": "only if the parameters of another entry (or a missile use) are met"
+  },
+  {
+   "eccn": "7A611",
+   "original": "MT applies to commodities in 7A611.a that meet or exceed the parameters in 7A103.b or .c",
+   "reading": {
+    "*": "n",
+    "a": "u"
+   },
+   "why": "only if the parameters of another entry (or a missile use) are met"
+  },
+  {
+   "eccn": "7B611",
+   "original": "MT applies to 7B611.a commodities “specially designed” for 7A611.a commodities controlled for MT reasons",
+   "reading": {
+    "*": "n",
+    "a": "u"
+   },
+   "why": "only if the parameters of another entry (or a missile use) are met"
+  },
+  {
+   "eccn": "8A620",
+   "original": "NS applies to entire entry, except 8A620. b and .y",
+   "reading": {
+    "*": "y",
+    "b": "n",
+    "y": "n"
+   },
+   "why": "\"8A620. b\" is 8A620.b"
+  },
+  {
+   "eccn": "9A001",
+   "original": "MT applies to only to those engines that meet the characteristics listed in 9A101",
+   "reading": {
+    "*": "u"
+   },
+   "why": "only engines with the characteristics of 9A101"
+  },
+  {
+   "eccn": "9A004",
+   "original": "NS applies to 9A004 .g, .r, .u, and .w",
+   "reading": {
+    "*": "n",
+    "g": "y",
+    "r": "y",
+    "u": "y",
+    "w": "y"
+   },
+   "why": "paragraph marks separated by a space"
+  },
+  {
+   "eccn": "9A012",
+   "original": "MT applies to “Unmanned Aerial Vehicles” (“UAVs”) and Remotely Piloted Vehicles (RPVs) that are capable of a maximum range of at least 300 kilometers (km), regardless of payload, and “UAVs” that meet the requirements of 9A120",
+   "reading": {
+    "*": "n",
+    "a": "u"
+   },
+   "why": "range decides; b is related equipment, not vehicles"
+  },
+  {
+   "eccn": "9A515",
+   "original": "MT applies to microcircuits in 9A515.d and 9A515.e.2 when “usable in” “missiles” for protecting “missiles” against nuclear effects (e.g., Electromagnetic Pulse (EMP), X-rays, combined blast and thermal effects). MT also applies to 9A515.h when the total impulse capacity is equal to or greater than 8.41 × 105 newton seconds",
+   "reading": {
+    "*": "n",
+    "d": "u",
+    "e.2": "u",
+    "h": "u"
+   },
+   "why": "use in missiles, or total impulse, decides"
+  },
+  {
+   "eccn": "9A610",
+   "original": "NS applies to entire entry except: 9A610.b; parts and components controlled in 9A610.x if being exported or reexported for use in an aircraft controlled in 9A610.b; and 9A610.y",
+   "reading": {
+    "*": "y",
+    "b": "n",
+    "x": "u",
+    "y": "n"
+   },
+   "why": "parts of x are excepted only when for use in an aircraft of b"
+  },
+  {
+   "eccn": "9A610",
+   "original": "RS applies to entire entry except: 9A610.b; parts and components controlled in 9A610.x if being exported or reexported for use in an aircraft controlled in 9A610.b; and 9A610.y",
+   "reading": {
+    "*": "y",
+    "b": "n",
+    "x": "u",
+    "y": "n"
+   },
+   "why": "parts of x are excepted only when for use in an aircraft of b"
+  },
+  {
+   "eccn": "9A610",
+   "original": "MT applies to 9A610.t, .u, .v, and .w and to “Unmanned Aerial Vehicles” (“UAVs”) and Remotely Piloted Vehicles (RPVs) in 9A610.a that are capable of a maximum range of at least 300 kilometers (km), regardless of payload",
+   "reading": {
+    "*": "n",
+    "t": "y",
+    "u": "y",
+    "v": "y",
+    "w": "y",
+    "a": "u"
+   },
+   "why": "aircraft of a only if unmanned and with range"
+  },
+  {
+   "eccn": "9B001",
+   "original": "MT applies to equipment for engines controlled under 9A001 for MT reasons and for engines controlled under 9A101",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the engine the equipment is for"
+  },
+  {
+   "eccn": "9B002",
+   "original": "MT applies to equipment for engines controlled under 9A001 for MT reasons and for engines controlled under 9A101",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the engine the equipment is for"
+  },
+  {
+   "eccn": "9B003",
+   "original": "MT applies to equipment for engines controlled under 9A001 for MT reasons and for engines controlled under 9A101",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the engine the equipment is for"
+  },
+  {
+   "eccn": "9B004",
+   "original": "MT applies to equipment for engines controlled under 9A001 for MT reasons and for engines controlled under 9A101",
+   "reading": {
+    "*": "u"
+   },
+   "why": "depends on the engine the equipment is for"
+  },
+  {
+   "eccn": "9B515",
+   "original": "MT applies to equipment in 9B515.a for the “development” or “production” of commodities in USML Category XV(e)(12) and XV(e)(19) that are MT controlled",
+   "reading": {
+    "*": "n",
+    "a": "u"
+   },
+   "why": "depends on the commodity the equipment is for"
+  },
+  {
+   "eccn": "9B604",
+   "original": "MT applies to 9B604.a and .b and to 9B604.d “specially designed” “production facilities” or production “equipment” for defense articles identified as MTCR Annex items in USML Category IV(d)(1), (h)(1), (h)(4), (h)(6), (h)(7), (h)(8), (h)(9), (h)(11), (h)(20), (h)(21), or (h)(26)",
+   "reading": {
+    "*": "n",
+    "a": "y",
+    "b": "y",
+    "d": "u"
+   },
+   "why": "a and b without condition; d depends on the defense article"
+  }
+ ],
+ "destinations": [
+  {
+   "original": "See sec. 746.1 of the EAR for UN controls.",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements",
+   "found_in": [
+    "0A501",
+    "0A505",
+    "0A506",
+    "0A507",
+    "0A508",
+    "0A509"
+   ]
+  },
+  {
+   "original": "See sec. 746.1(b) of the EAR for UN controls.",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements",
+   "found_in": [
+    "0A502",
+    "0A504"
+   ]
+  },
+  {
+   "original": "See sec. 746.1(b) of the EAR for UN controls",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements",
+   "found_in": [
+    "0A503",
+    "1C608"
+   ]
+  },
+  {
+   "original": "See sec. 746.1 of the EAR for UN controls",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements",
+   "found_in": [
+    "0A602",
+    "0B501",
+    "0B505",
+    "0B602"
+   ]
+  },
+  {
+   "original": "See sec. 746.1(b) for UN controls",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements",
+   "found_in": [
+    "0A604",
+    "0A606",
+    "0A614",
+    "0B604",
+    "0B606",
+    "0B614",
+    "0B617",
+    "0C606",
+    "0C617",
+    "1A005",
+    "1B608",
+    "1B613",
+    "3B611",
+    "6A002",
+    "6A003",
+    "8B609",
+    "8B620",
+    "8C609",
+    "9A620",
+    "9B604",
+    "9B610",
+    "9B620",
+    "9C610",
+    "9C619"
+   ]
+  },
+  {
+   "original": "See sec. 746.1(b) for UN controls.",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements",
+   "found_in": [
+    "1A008",
+    "1A607",
+    "1A613",
+    "1B018",
+    "1B607",
+    "1C607",
+    "3A611",
+    "6B619",
+    "7A611",
+    "7B611",
+    "8A609",
+    "8A620",
+    "9A604",
+    "9A610",
+    "9A619",
+    "9A991",
+    "9B619"
+   ]
+  },
+  {
+   "original": "See sec. 764.1(b) for UN controls",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements (\"764.1(b)\" is a slip for 746.1(b))",
+   "found_in": [
+    "0A617"
+   ]
+  },
+  {
+   "original": "See sec. 746.8 for specific license requirements and license review policy.",
+   "reading": {
+    "unclear": [
+     "Russia",
+     "Belarus"
+    ]
+   },
+   "why": "the row is about the Russian industry sector; the license requirement is in sec. 746.8, on Russia and Belarus (footnote 6 of the chart). Other destinations are not concerned",
+   "found_in": [
+    "0A998",
+    "1C992",
+    "3A229",
+    "3A231",
+    "3A232",
+    "6A991",
+    "8A992"
+   ],
+   "unsure": "Part 746 is left out of account as an embargo, but the row stands in the list itself; read as unclear, not as no requirement"
+  },
+  {
+   "original": "See sec. 742.6(a)(11) of the EAR.",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements",
+   "found_in": [
+    "3B993",
+    "3B994"
+   ]
+  },
+  {
+   "original": "Refer to sec. 742.15 of the EAR.",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "depends on regulatory text outside the three supplements",
+   "found_in": [
+    "5A002",
+    "5A004"
+   ]
+  },
+  {
+   "eccn": "4A001",
+   "original": "N/A.",
+   "reading": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "no destination is given, and the scope cell points to sec. 742.3(b): depends on regulatory text outside the three supplements",
+   "found_in": [
+    "4A001"
+   ]
+  },
+  {
+   "original": "A license is required for ALL destinations, except Canada, regardless of end use. Accordingly, a column specific to this control does not appear on the Commerce Country Chart. (See part 742 of the EAR for additional information)",
+   "reading": {
+    "yes": [
+     "ALL"
+    ],
+    "yes_minus": [
+     "Canada"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "0A503"
+   ]
+  },
+  {
+   "original": "A license is required for all destinations, as specified in sec. 742.13 of the EAR. Accordingly, a column specific to this control does not appear on the Commerce Country Chart (Supplement No. 1 to Part 738 of the EAR). Note to SL paragraph: This licensing requirement does not supersede, nor does it implement, construe or limit the scope of any criminal statute, including, but not limited to the Omnibus Safe Streets Act of 1968, as amended.",
+   "reading": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "5A001"
+   ]
+  },
+  {
+   "original": "A license is required for items controlled by paragraph .c of this entry to North Korea for anti-terrorism reasons. The Commerce Country Chart is not designed to determine AT licensing requirements for this entry. See sec. 742.19 of the EAR for additional information.",
+   "reading": {
+    "yes": [
+     "Korea, North"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "0A505"
+   ]
+  },
+  {
+   "original": "A license is required for export or reexport of these items to North Korea for anti-terrorism reasons",
+   "reading": {
+    "yes": [
+     "Korea, North"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "0B505"
+   ]
+  },
+  {
+   "original": "A license is required for items controlled by this entry to North Korea for anti-terrorism reasons. The Commerce Country Chart is not designed to determine AT license requirements for this entry. See sec. 742.19 of the EAR for additional information.",
+   "reading": {
+    "yes": [
+     "Korea, North"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "0B999",
+    "1B999",
+    "1C999"
+   ]
+  },
+  {
+   "original": "A license is required for items controlled by this entry to North Korea for anti-terrorism reasons. The Commerce Country Chart is not designed to determine AT licensing requirements for this entry. See sec. 742.19 of the EAR for additional information.",
+   "reading": {
+    "yes": [
+     "Korea, North"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "2B999",
+    "3A999",
+    "6A999"
+   ]
+  },
+  {
+   "original": "A license is required for items controlled by this entry for export or reexport to Iraq or transfer within Iraq for regional stability reasons. The Commerce Country Chart is not designed to determine RS license requirements for this entry. See sec. 742.6 and 746.3 of the EAR for additional information.",
+   "reading": {
+    "yes": [
+     "Iraq"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "0B999",
+    "1C995",
+    "1C997",
+    "1C999"
+   ]
+  },
+  {
+   "original": "A license is required for items controlled by this entry for export or reexport to Iraq and transfer within Iraq for regional stability reasons. The Commerce Country Chart is not designed to determine RS license requirements for this entry. See sec. 742.6 and 746.3 of the EAR for additional information.",
+   "reading": {
+    "yes": [
+     "Iraq"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "1C992"
+   ]
+  },
+  {
+   "original": "A license is required for items controlled by this entry for export or reexport to Iraq or Pakistan or transfer within Iraq or Pakistan for regional stability reasons. The Commerce Country Chart is not designed to determine RS license requirements for this entry. See sec. 742.6 and 746.3 of the EAR for additional information.",
+   "reading": {
+    "yes": [
+     "Iraq",
+     "Pakistan"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "1B999",
+    "3A999"
+   ]
+  },
+  {
+   "original": "A license is required for items controlled by this entry, other than 2B999.h.2, for export or reexport to Pakistan or transfer within Pakistan for regional stability reasons. The Commerce Country Chart is not designed to determine RS license requirements for this entry. See sec. 742.6(a)(12) of the EAR for additional information.",
+   "reading": {
+    "yes": [
+     "Pakistan"
+    ]
+   },
+   "why": "stated in words; the exception for h.2 is also in the scope cell",
+   "found_in": [
+    "2B999"
+   ]
+  },
+  {
+   "original": "A license is required for items controlled by this entry for export or reexport to Pakistan or transfer within Pakistan for regional stability reasons. The Commerce Country Chart is not designed to determine RS license requirements for this entry. See sec. 742.6(a)(12) of the EAR for additional information.",
+   "reading": {
+    "yes": [
+     "Pakistan"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "2A992",
+    "3A992",
+    "6A996"
+   ]
+  },
+  {
+   "original": "China, Russia, or Venezuela (see sec. 742.6(a)(7))",
+   "reading": {
+    "yes": [
+     "China",
+     "Russia",
+     "Venezuela"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "0A606",
+    "0A617",
+    "3A611"
+   ]
+  },
+  {
+   "original": "China, Russia, or Venezuela (see sec. 742.6(a)(7)).",
+   "reading": {
+    "yes": [
+     "China",
+     "Russia",
+     "Venezuela"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "1A613",
+    "7A611",
+    "8A609",
+    "8A620",
+    "9A004",
+    "9A604",
+    "9A610",
+    "9A619",
+    "9B619"
+   ]
+  },
+  {
+   "original": "China, Russia or Venezuela (see sec. 742.6(a)(7)).",
+   "reading": {
+    "yes": [
+     "China",
+     "Russia",
+     "Venezuela"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "9A515"
+   ]
+  },
+  {
+   "original": "Worldwide control. See sec. 742.4(a)(5) and (b)(10) of the EAR.",
+   "reading": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "2B910",
+    "3A901",
+    "3A904",
+    "3B001",
+    "3B903",
+    "3B904",
+    "3C907",
+    "3C908",
+    "3C909",
+    "4A906"
+   ],
+   "unsure": "the exceptions that sec. 742.4 or 742.6 may contain are outside the three supplements; the words \"Worldwide control\" are followed"
+  },
+  {
+   "original": "Worldwide control. See sec. 742.6(a)(10) and (b)(11) of the EAR.",
+   "reading": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "2B910",
+    "3A901",
+    "3A904",
+    "3B001",
+    "3B903",
+    "3B904",
+    "3C907",
+    "3C908",
+    "3C909",
+    "4A906"
+   ],
+   "unsure": "the exceptions that sec. 742.4 or 742.6 may contain are outside the three supplements; the words \"Worldwide control\" are followed"
+  },
+  {
+   "original": "To or within any destination worldwide. See sec. 742.6(a)(6)(iii)(A) of the EAR.",
+   "reading": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "3A001",
+    "4A003",
+    "4A004",
+    "4A005",
+    "4A090",
+    "5A002",
+    "5A992",
+    "5A004"
+   ]
+  },
+  {
+   "original": "To or within any destination worldwide, see sec. 742.6(a)(6)(iii)(A) of the EAR.",
+   "reading": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "3A090"
+   ]
+  },
+  {
+   "original": "To or within the United Arab Emirates or destinations specified in Country Groups D:1, D:4, and D:5 of supplement no. 1 to part 740 of the EAR, excluding any destination also specified in Country Groups A:5 or A:6. See sec. 742.6(a)(6)(iii)(B) of the EAR.",
+   "reading": {
+    "yes": [
+     "D:1",
+     "D:4",
+     "D:5"
+    ],
+    "yes_minus": [
+     "A:5",
+     "A:6"
+    ],
+    "yes_plus": [
+     "United Arab Emirates"
+    ]
+   },
+   "why": "Country Groups less A:5 and A:6, and the United Arab Emirates by name",
+   "found_in": [
+    "3A001",
+    "3A090",
+    "4A003",
+    "4A004",
+    "4A005",
+    "4A090",
+    "5A002",
+    "5A992",
+    "5A004"
+   ],
+   "unsure": "the United Arab Emirates also stand in A:5, but the text names them, and \"excluding any destination also specified\" goes with the destinations of the Country Groups"
+  },
+  {
+   "original": "To or within Macau or a destination specified in Country Group D:5 of supplement no. 1 to part 740 of the EAR. See sec. 742.6(a)(12) of the EAR.",
+   "reading": {
+    "yes": [
+     "D:5"
+    ],
+    "yes_plus": [
+     "Macau"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "3A069"
+   ]
+  },
+  {
+   "original": "To or within Macau or a destination specified in Country Group D:5 of supplement no. 1 to part 740 of the EAR. See sec. 742.6(a)(6)(i)(B) of the EAR.",
+   "reading": {
+    "yes": [
+     "D:5"
+    ],
+    "yes_plus": [
+     "Macau"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "3A090"
+   ]
+  },
+  {
+   "original": "To or within Macau or a destination specified in Country Group D:5 of supplement no. 1 to part 740 of the EAR. See sec. 742.4(a)(4) of the EAR.",
+   "reading": {
+    "yes": [
+     "D:5"
+    ],
+    "yes_plus": [
+     "Macau"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "3B001",
+    "3B002"
+   ]
+  },
+  {
+   "original": "To or within Macau or a destination specified in Country Group D:5 of supplement no. 1 to part 740 of the EAR. See sec. 742.6(a)(6) of the EAR.",
+   "reading": {
+    "yes": [
+     "D:5"
+    ],
+    "yes_plus": [
+     "Macau"
+    ]
+   },
+   "why": "stated in words",
+   "found_in": [
+    "3B001",
+    "3B002"
+   ]
+  },
+  {
+   "original": "RS Column 1, See sec. 742.6(a)(3) for license requirements.",
+   "reading": {
+    "column": "RS1",
+    "unclear_where_yes": [
+     "footnote 3"
+    ]
+   },
+   "why": "RS Column 1; footnote 3 of the chart says that special provisions apply to 0A919 for some countries",
+   "found_in": [
+    "0A919"
+   ],
+   "unsure": "for the countries with footnote 3 (and Liechtenstein, which follows Switzerland) read as unclear"
+  },
+  {
+   "original": "NP Column 1AT Column 1",
+   "reading": {
+    "columns": [
+     "NP1",
+     "AT1"
+    ]
+   },
+   "why": "two rows printed as one",
+   "found_in": [
+    "1A231"
+   ]
+  },
+  {
+   "eccn": "1C351",
+   "original": "Column 1.",
+   "reading": {
+    "column": "AT1"
+   },
+   "why": "the reason code is missing; the row is the AT row",
+   "found_in": [
+    "1C351"
+   ]
+  }
+ ],
+ "text_requirements": [
+  {
+   "eccn": "0A501",
+   "original": "In addition to using the Commerce Country Chart to determine license requirements, a license is required for exports and reexports of ECCN 0A501.y.7 firearms to the People's Republic of China.",
+   "scope": {
+    "*": "n",
+    "y.7": "y"
+   },
+   "destination": {
+    "yes": [
+     "China"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "0A521",
+   "original": "0A521 commodities are subject to RS1 controls with no license exception eligibility other than License Exception GOV for U.S. Government personnel and agencies under sec. 740.11(b)(2)(ii) of the EAR, or an item-specific license exception identified in Supplement No. 5 to part 774 particular to an item covered under ECCN 0A521. The list of commodities determined to be classified under ECCN 0A521 controls is published in Supplement No. 5 to part 774. The license requirements and licensing policy relating to ECCN 0A521 are set forth in sec. 742.6(a)(8) of the EAR.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "column": "RS1"
+   },
+   "why": "RS1 controls means RS Column 1",
+   "part": "774",
+   "unsure": "the entry has no License Requirements heading; counted as an entry because it states a requirement"
+  },
+  {
+   "eccn": "0B521",
+   "original": "0B521 commodities are subject to RS1 controls with no license exception eligibility other than License Exception GOV for U.S. Government personnel and agencies under sec. 740.11(b)(2)(ii) of the EAR, or an item-specific license exception identified in Supplement No. 5 to part 774 particular to an item covered under ECCN 0B521. The list of commodities determined to be classified under ECCN 0B521 controls is published in Supplement No. 5 to part 774. The license requirements and licensing policy relating to ECCN 0B521 are set forth in sec. 742.6(a)(8) of the EAR.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "column": "RS1"
+   },
+   "why": "RS1 controls means RS Column 1",
+   "part": "774",
+   "unsure": "the entry has no License Requirements heading; counted as an entry because it states a requirement"
+  },
+  {
+   "eccn": "0C521",
+   "original": "0C521 materials are subject to RS1 controls with no license exception eligibility other than License Exception GOV for U.S. Government personnel and agencies under sec. 740.11(b)(2)(ii) of the EAR, or an item-specific license exception identified in Supplement No. 5 to part 774 particular to an item covered under ECCN 0C521. The list of materials determined to be classified under ECCN 0C521 controls is published in Supplement No. 5 to part 774. The license requirements and licensing policy relating to ECCN 0C521 are set forth in sec. 742.6(a)(8) of the EAR.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "column": "RS1"
+   },
+   "why": "RS1 controls means RS Column 1",
+   "part": "774",
+   "unsure": "the entry has no License Requirements heading; counted as an entry because it states a requirement"
+  },
+  {
+   "eccn": "0A980",
+   "original": "Control(s): SS applies to entire entry. For licensing requirements (and possible License Exceptions) proceed directly to part 754 of the EAR. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for SS reasons",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "the requirement is in part 754: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C980",
+   "original": "Control(s): SS applies to entire entry. For licensing requirements (and possible License Exceptions) proceed directly to part 754 of the EAR. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for SS reasons",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "the requirement is in part 754: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C982",
+   "original": "Control(s): SS applies to entire entry. For licensing requirements (and possible License Exceptions) proceed directly to part 754 of the EAR. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for SS reasons",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "the requirement is in part 754: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C983",
+   "original": "Control(s): SS applies to entire entry. For licensing requirements (and possible License Exceptions) proceed directly to part 754 of the EAR. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for SS reasons.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "the requirement is in part 754: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C984",
+   "original": "Control(s): SS applies to entire entry. For licensing requirements (and possible License Exceptions) proceed directly to part 754 of the EAR. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for SS reasons",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "the requirement is in part 754: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C988",
+   "original": "Control(s): SS applies to entire entry. For licensing requirements (and possible License Exceptions) proceed directly to part 754 of the EAR. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for SS reasons",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "the requirement is in part 754: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "0A981",
+   "original": "Control(s): CC applies to entire entry. A license is required for ALL destinations regardless of end-use. Accordingly, a column specific to this control does not appear on the Commerce Country Chart. (See sec. 742.7 of the EAR for additional information.)",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "0A983",
+   "original": "Control(s): CC applies to entire entry. A license is required for ALL destinations, regardless of end-use. Accordingly, a column specific to this control does not appear on the Commerce Country Chart. (See part 742 of the EAR for additional information.)",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "0A982",
+   "original": "Control(s): CC applies to entire entry. A license is required for ALL destinations, except Canada, regardless of end-use. Accordingly, a column specific to this control does not appear on the Commerce Country Chart. (See part 742 of the EAR for additional information.)",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "ALL"
+    ],
+    "yes_minus": [
+     "Canada"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "0A999",
+   "original": "Country Chart. AT applies to entire entry. A license is required for items controlled by this entry to North Korea for anti-terrorism reasons. The Commerce Country Chart is not designed to determine AT licensing requirements for this entry. See sec. 742.19 of the EAR for additional information.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "Korea, North"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "1A999",
+   "original": "Country Chart. AT applies to entire entry. A license is required for items controlled by this entry to North Korea for anti-terrorism reasons. The Commerce Country Chart is not designed to determine AT licensing requirements for this entry. See sec. 742.19 of the EAR for additional information.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "Korea, North"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "2A999",
+   "original": "Country Chart. AT applies to entire entry. A license is required for items controlled by this entry to North Korea for anti-terrorism reasons. The Commerce Country Chart is not designed to determine AT licensing requirements for this entry. See sec. 742.19 of the EAR for additional information.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "Korea, North"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "1C350",
+   "original": "CB applies to entire entry CB Column 2.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "column": "CB2"
+   },
+   "why": "scope and destination printed in one cell",
+   "part": "774"
+  },
+  {
+   "eccn": "1C350",
+   "original": "CW applies to 1C350.b and .c. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for CW reasons. A license is required, for CW reasons, to export or reexport Schedule 2 chemicals and mixtures identified in 1C350.b to States not Party to the CWC (destinations not listed in Supplement No. 2 to part 745 of the EAR). A license is required, for CW reasons, to export Schedule 3 chemicals and mixtures identified in 1C350.c to States not Party to the CWC, unless an End-Use Certificate issued by the government of the importing country has been obtained by the exporter prior to export. A license is required, for CW reasons, to reexport Schedule 3 chemicals and mixtures identified in 1C350.c from a State not Party to the CWC to any other State not Party to the CWC. (See sec. 742.18 of the EAR for license requirements and policies for toxic and precursor chemicals controlled for CW reasons. See sec. 745.2 of the EAR for End-Use Certificate requirements that apply to exports of Schedule 3 chemicals to countries not listed in Supplement No. 2 to part 745 of the EAR.)",
+   "scope": {
+    "*": "n",
+    "b": "y",
+    "c": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "States not Party to the CWC are listed in Supp. 2 to part 745: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C350",
+   "original": "AT applies to entire entry. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for AT reasons in 1C350. A license is required, for AT reasons, to export or reexport items controlled by 1C350 to a country in Country Group E:1 of Supplement No. 1 to part 740 of the EAR. (See part 742 of the EAR for additional information on the AT controls that apply to Iran, North Korea, and Syria. See part 746 of the EAR for additional information on sanctions that apply to Iran, North Korea, and Syria.)",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "E:1"
+    ]
+   },
+   "why": "Country Group E:1, stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "1C351",
+   "original": "CW applies to 1C351.d.15 and .d.16 and a license is required for CW reasons for all destinations, including Australia, Canada, and the United Kingdom, as follows: CW applies to 1C351.d.15 for ricin in the form of (1) Ricinus communis AgglutininII (RCAII), also known as ricin D or Ricinus Communis LectinIII (RCLIII) and (2) Ricinus communis LectinIV (RCLIV), also known as ricin E. CW applies to 1C351.d.16 for saxitoxin identified by C.A.S. #35523-89-8. See sec. 742.18 of the EAR for licensing information pertaining to chemicals subject to restriction pursuant to the Chemical Weapons Convention (CWC). The Commerce Country Chart is not designed to determine licensing requirements for items controlled for CW reasons.",
+   "scope": {
+    "*": "n",
+    "d.15": "u",
+    "d.16": "u"
+   },
+   "destination": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "all destinations, but only for the forms of ricin and the saxitoxin number listed",
+   "part": "774",
+   "unsure": "the first half of the sentence covers d.15 and d.16 without condition, \"as follows\" then limits it to listed forms; read as limited"
+  },
+  {
+   "eccn": "1C355",
+   "original": "CW applies to entire entry. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for CW reasons. A license is required to export or reexport CWC Schedule 2 chemicals and mixtures identified in 1C355.a to States not Party to the CWC (destinations not listed in Supplement No. 2 to part 745 of the EAR). A license is required to export CWC Schedule 3 chemicals and mixtures identified in 1C355.b to States not Party to the CWC, unless an End Use Certificate issued by the government of the importing country is obtained by the exporter, prior to export. A license is required to reexport CWC Schedule 3 chemicals and mixtures identified in 1C355.b from a State not Party to the CWC to any other State not Party to the CWC. (See sec. 742.18 of the EAR for license requirements and policies for toxic and precursor chemicals controlled for CW reasons.)",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "States not Party to the CWC are listed in Supp. 2 to part 745: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C355",
+   "original": "AT applies to entire entry. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for AT reasons in 1C350. A license is required, for AT reasons, to export or reexport items controlled by 1C350 to a country in Country Group E:1 of Supplement No. 1 to part 740 of the EAR. (See part 742 of the EAR for additional information on the AT controls that apply to Iran, North Korea, and Syria. See part 746 of the EAR for additional information on sanctions that apply to Iran, North Korea, and Syria.)",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "E:1"
+    ]
+   },
+   "why": "Country Group E:1, stated in words; the sentence says \"1C350\" but opens with \"entire entry\"",
+   "part": "774",
+   "unsure": "\"1C350\" read as a slip for 1C355"
+  },
+  {
+   "eccn": "1C395",
+   "original": "Control(s): CB applies to entire entry. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for CB reasons in 1C395. A license is required, for CB reasons, to export or reexport mixtures controlled by 1C395.a and test kits controlled by 1C395.b to States not Party to the CWC (destinations not listed in Supplement No. 2 to part 745 of the EAR).",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "States not Party to the CWC are listed in Supp. 2 to part 745: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C395",
+   "original": "CW applies to entire entry. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for CW reasons. A license is required for CW reasons, as follows, to States not Party to the CWC (destinations not listed in Supplement No. 2 to part 745 of the EAR): (1) Exports and reexports of mixtures controlled by 1C395.a, (2) exports and reexports of test kits controlled by 1C395.b that contain CWC Schedule 2 chemicals controlled by ECCN 1C350, (3) exports of test kits controlled by 1C395.b that contain CWC Schedule 3 chemicals controlled by ECCN 1C350, except that a license is not required, for CW reasons, to export test kits containing CWC Schedule 3 chemicals if an End-Use Certificate issued by the government of the importing country is obtained by the exporter prior to export, and (4) reexports from States not Party to the CWC of test kits controlled by 1C395.b that contain CWC Schedule 3 chemicals. (See sec. 742.18 of the EAR for license requirements and policies for toxic and precursor chemicals controlled for CW reasons.)",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "unclear": [
+     "ALL"
+    ]
+   },
+   "why": "States not Party to the CWC are listed in Supp. 2 to part 745: depends on regulatory text outside the three supplements",
+   "part": "774"
+  },
+  {
+   "eccn": "1C395",
+   "original": "AT applies to entire entry. The Commerce Country Chart is not designed to determine licensing requirements for items controlled for AT reasons in 1C395. A license is required, for AT reasons, to export or reexport items controlled by 1C395 to a country in Country Group E:1 of Supplement No. 1 to part 740 of the EAR. (See part 742 of the EAR for additional information on the AT controls that apply to Iran, North Korea, Sudan, and Syria. See part 746 of the EAR for additional information on sanctions that apply to Iran, North Korea, and Syria.)",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "E:1"
+    ]
+   },
+   "why": "Country Group E:1, stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "2A994",
+   "original": "Control(s): AT applies to entire entry. A license is required for items controlled by this entry to Iran and North Korea. The Commerce Country Chart is not designed to determine licensing requirements for this entry. See part 746 of the EAR for additional information on Iran. See sec. 742.19 of the EAR for additional information on North Korea.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "Iran",
+     "Korea, North"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "5A980",
+   "original": "Control(s): SL and AT apply to entire entry. A license is required for all destinations, as specified in sec. 742.13 of the EAR. Accordingly, a column specific to this control does not appear on the Commerce Country Chart (Supplement No. 1 to Part 738 of the EAR).",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "ALL"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  },
+  {
+   "eccn": "6A992",
+   "original": "RS applies to entire entry. A license is required for items controlled by this entry for export or reexport to Iraq or transfer within Iraq for regional stability reasons. The Commerce Country Chart is not designed to determine RS license requirements for this entry. See sec. 742.6 and 746.3 of the EAR for additional information.",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "Iraq"
+    ]
+   },
+   "why": "stated in words",
+   "part": "774"
+  }
+ ],
+ "changes": [
+  {
+   "eccn": "9A515",
+   "original": "(1) The Commerce Country Chart is not used for determining license requirements for commodities classified in ECCN 9A515.a.1, .a.2, .a.3, .a.4, and .g. See sec. 742.6(a)(9), which specifies that such commodities are subject to a worldwide license requirement, except to Australia, Canada, and the United Kingdom.",
+   "kind": "replace",
+   "scope": {
+    "*": "n",
+    "a.1": "y",
+    "a.2": "y",
+    "a.3": "y",
+    "a.4": "y",
+    "g": "y"
+   },
+   "destination": {
+    "yes": [
+     "ALL"
+    ],
+    "yes_minus": [
+     "Australia",
+     "Canada",
+     "United Kingdom"
+    ]
+   },
+   "why": "for these paragraphs the chart rows are not used; worldwide except three countries"
+  },
+  {
+   "eccn": "0A501",
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "y",
+    "y": "n"
+   },
+   "destination": {
+    "yes": [
+     "footnote 10"
+    ]
+   },
+   "why": "footnote 10 of the chart, for Australia and the United Kingdom: except 0A501.y"
+  },
+  {
+   "eccn": "0A502",
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "destination": {
+    "yes": [
+     "footnote 10"
+    ]
+   },
+   "why": "footnote 10 of the chart, for Australia and the United Kingdom: only short shotguns, part of a and b"
+  },
+  {
+   "eccn": "0A504",
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "n",
+    "i": "y"
+   },
+   "destination": {
+    "yes": [
+     "footnote 10"
+    ]
+   },
+   "why": "footnote 10 of the chart, for Australia and the United Kingdom: 0A504.i"
+  },
+  {
+   "eccn": "0A505",
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "n",
+    "a": "y",
+    "x": "y"
+   },
+   "destination": {
+    "yes": [
+     "footnote 10"
+    ]
+   },
+   "why": "footnote 10 of the chart, for Australia and the United Kingdom: 0A505.a and .x"
+  },
+  {
+   "eccn": "0A506",
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "footnote 10"
+    ]
+   },
+   "why": "footnote 10 of the chart, for Australia and the United Kingdom: entire entry"
+  },
+  {
+   "eccn": "0A507",
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "footnote 10"
+    ]
+   },
+   "why": "footnote 10 of the chart, for Australia and the United Kingdom: entire entry"
+  },
+  {
+   "eccn": "0A508",
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "n",
+    "a": "u",
+    "b": "u"
+   },
+   "destination": {
+    "yes": [
+     "footnote 10"
+    ]
+   },
+   "why": "footnote 10 of the chart, for Australia and the United Kingdom: only short shotguns, part of a and b"
+  },
+  {
+   "eccn": "0A509",
+   "original": "10 A license is required to these destinations for items in the following ECCNs: 0A501 (except for 0A501.y), 0A502 for shotguns with a barrel length less than 18 inches (45.72 cm), 0A504.i, 0A505.a and .x, 0A506, 0A507, 0A508 for semi-automatic shotguns with a barrel length less than 18 inches (45.72 cm), 0A509, 0D501 (except for “software” for commodities in ECCN 0A501.y or “equipment” in ECCN 0B501 for commodities in ECCN 0A501.y), 0D505 for “software” for commodities in ECCN 0A505.a and .x and “equipment” in ECCN 0B505.a and .x, 0E501, 0E504, 0E505 for “technology” for “development,” “production,” operation, installation, maintenance, repair, overhaul, or refurbishing commodities in 0A505.a and .x; for “equipment” for those commodities in 0B505; and for “software” for that “equipment” and those commodities in 0D505.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "y"
+   },
+   "destination": {
+    "yes": [
+     "footnote 10"
+    ]
+   },
+   "why": "footnote 10 of the chart, for Australia and the United Kingdom: entire entry"
+  },
+  {
+   "eccn": "9A515",
+   "original": "7 Note that a license is still required for items controlled under ECCNs 6A003.b.4.b and 9A515.e for RS column 2 reasons when destined to India.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "n",
+    "e": "y"
+   },
+   "destination": {
+    "yes": [
+     "footnote 7"
+    ]
+   },
+   "why": "footnote 7 of the chart: RS Column 2 for India although the chart cell is empty"
+  },
+  {
+   "eccn": "6A003",
+   "original": "7 Note that a license is still required for items controlled under ECCNs 6A003.b.4.b and 9A515.e for RS column 2 reasons when destined to India.",
+   "part": "738",
+   "kind": "add",
+   "scope": {
+    "*": "n",
+    "b.4.b": "u"
+   },
+   "destination": {
+    "yes": [
+     "footnote 7"
+    ]
+   },
+   "why": "footnote 7 of the chart: RS Column 2 for India; the RS Column 2 row covers a part of b.4.b",
+   "unsure": "the footnote may also be read as covering all of b.4.b; read together with the RS Column 2 row, which covers a part of b.4.b"
+  },
+  {
+   "eccn": "6A003",
+   "original": "2 See sec. 742.4(a) for special provisions that apply to exports and reexports to these countries of certain thermal imaging cameras.",
+   "part": "738",
+   "kind": "make_unclear",
+   "scope": {
+    "*": "n",
+    "b.4.b": "y"
+   },
+   "rows": "NS applies",
+   "countries": [
+    "footnote 2"
+   ],
+   "why": "footnote 2 of the chart: special NS provisions for certain thermal imaging cameras",
+   "unsure": "which cameras are meant is outside the three supplements; taken to be 6A003.b.4.b, the only camera paragraph the list divides by such provisions"
+  }
+ ],
+ "items_start": [
+  {
+   "eccn": "5A001",
+   "original": "a. Any type of telecommunications equipment having any of the following characteristics, functions or features:",
+   "why": "the \"Items:\" line is missing; the list starts here"
+  },
+  {
+   "eccn": "9C610",
+   "original": "List of Items Controlled a. Materials not elsewhere specified in the USML or the CCL and “specially designed” for commodities enumerated or otherwise described in USML Category VIII or ECCN 9A610 (except 9A610.y).",
+   "why": "paragraph a stands on the heading line"
+  }
+ ],
+ "also_item": [
+  {
+   "eccn": "4A005",
+   "original": "Items: The list of items controlled is contained in the ECCN heading, except for the commodities controlled under 4A005.z.",
+   "why": "the heading is an item of its own, next to z.1 and z.2"
+  }
+ ],
+ "no_list": [
+  {
+   "eccn": "0A521",
+   "original": "0A521 commodities are subject to RS1 controls with no license exception eligibility other than License Exception GOV for U.S. Government personnel and agencies under sec. 740.11(b)(2)(ii) of the EAR, or an item-specific license exception identified in Supplement No. 5 to part 774 particular to an item covered under ECCN 0A521. The list of commodities determined to be classified under ECCN 0A521 controls is published in Supplement No. 5 to part 774. The license requirements and licensing policy relating to ECCN 0A521 are set forth in sec. 742.6(a)(8) of the EAR.",
+   "why": "the entry has no list of items, only this paragraph; it is one item"
+  },
+  {
+   "eccn": "0B521",
+   "original": "0B521 commodities are subject to RS1 controls with no license exception eligibility other than License Exception GOV for U.S. Government personnel and agencies under sec. 740.11(b)(2)(ii) of the EAR, or an item-specific license exception identified in Supplement No. 5 to part 774 particular to an item covered under ECCN 0B521. The list of commodities determined to be classified under ECCN 0B521 controls is published in Supplement No. 5 to part 774. The license requirements and licensing policy relating to ECCN 0B521 are set forth in sec. 742.6(a)(8) of the EAR.",
+   "why": "the entry has no list of items, only this paragraph; it is one item"
+  },
+  {
+   "eccn": "0C521",
+   "original": "0C521 materials are subject to RS1 controls with no license exception eligibility other than License Exception GOV for U.S. Government personnel and agencies under sec. 740.11(b)(2)(ii) of the EAR, or an item-specific license exception identified in Supplement No. 5 to part 774 particular to an item covered under ECCN 0C521. The list of materials determined to be classified under ECCN 0C521 controls is published in Supplement No. 5 to part 774. The license requirements and licensing policy relating to ECCN 0C521 are set forth in sec. 742.6(a)(8) of the EAR.",
+   "why": "the entry has no list of items, only this paragraph; it is one item"
+  }
+ ],
+ "no_requirement": [
+  {
+   "eccn": "0A002",
+   "original": "Power generating or propulsion equipment “specially designed” for use with space, marine or mobile “nuclear reactors”. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "1A102",
+   "original": "Resaturated pyrolized carbon-carbon “parts” and “components” designed for rockets, missiles, or unmanned aerial vehicles capable of achieving a “range” equal to or greater than 300 km. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "1C102",
+   "original": "Resaturated pyrolized carbon-carbon materials designed for space launch vehicles specified in 9A004 or sounding rockets specified in 9A104. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "4A102",
+   "original": "“Hybrid computers” “specially designed” for modelling, simulation or design integration of “missiles” or their subsystems. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "6A103",
+   "original": "Radomes designed to withstand a combined thermal shock greater than 100 cal/sq cm accompanied by a peak over pressure of greater than 50 kPa, usable in protecting “missiles” against nuclear effects (e.g., Electromagnetic Pulse (EMP), X-rays, combined blast and thermal effects), and usable for “missiles”. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "7A106",
+   "original": "Altimeters, other than those controlled by 7A006, of radar or laser radar type, designed or modified for use in “missiles”. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "7A115",
+   "original": "Passive sensors for determining bearing to specific electromagnetic sources (direction finding equipment) or terrain characteristics, designed or modified for use in “missiles”. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "7A117",
+   "original": "“Guidance sets” capable of achieving system accuracy of 3.33% or less of the range (e.g., a “CEP” of 10 km or less at a “range” of 300 km). (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "7B103",
+   "original": "“Specially designed” “production facilities” for equipment controlled by 7A117. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A005",
+   "original": "Liquid rocket propulsion systems containing any of the systems or “components,” controlled by 9A006. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A006",
+   "original": "Systems, “components,” “specially designed” for liquid rocket propulsion systems. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A007",
+   "original": "Solid rocket propulsion systems. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A008",
+   "original": "“Components” “specially designed” for solid rocket propulsion systems. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A009",
+   "original": "Hybrid rocket propulsion systems. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A010",
+   "original": "“Specially Designed” “Parts,” “Components,” Systems and Structures, for Launch Vehicles, Launch Vehicle Propulsion Systems or “Spacecraft”. (See Related Controls Paragraph.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A011",
+   "original": "Ramjet, scramjet or 'combined cycle engines', and “specially designed” “parts” and “components” therefor. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A103",
+   "original": "Liquid propellant tanks “specially designed” for the propellants controlled in ECCNs 1C011, 1C111 or other liquid propellants used in “missiles.” (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A104",
+   "original": "Sounding rockets, capable of a range of at least 300 km. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A105",
+   "original": "Liquid propellant rocket engines. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A107",
+   "original": "Solid propellant rocket motors, usable in rockets with a range capability of 300 km or greater, other than those controlled by 9A007, having total impulse capacity equal to or greater than 8.41 × 10 5 Ns, but less than 1.1 × 10 6 Ns. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A108",
+   "original": "Solid rocket propulsion “parts” and “components,” other than those controlled by 9A008, usable in rockets with a range capability of 300 km or greater. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A109",
+   "original": "Hybrid rocket motors, usable in rockets with a range capability of 300 km or greater, other than those controlled by 9A009, and “specially designed” “parts” and “components” therefor. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A111",
+   "original": "Pulse jet engines, usable in rockets, missiles, or unmanned aerial vehicles capable of achieving a “range” equal to or greater than 300 km, and “specially designed” “parts” and “components” therefor. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A116",
+   "original": "Reentry vehicles, usable in “missiles,” and equipment designed or modified therefor. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A117",
+   "original": "Staging mechanisms, separation mechanisms, and interstages therefor, usable in “missiles”. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A118",
+   "original": "Devices to regulate combustion usable in engines which are usable in rockets, missiles, and unmanned aerial vehicles capable of achieving a “range” equal to or greater than 300 km, controlled by 9A011 or 9A111. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "9A119",
+   "original": "Individual rocket stages, usable in rockets with a range capability greater than 300 km or greater, other than those controlled by 9A005, 9A007, 9A009, 9A105, 9A107 and 9A109. (These items are “subject to the ITAR.” See 22 CFR parts 120 through 130.)",
+   "why": "subject to the ITAR; no license requirement is stated in the entry"
+  },
+  {
+   "eccn": "4A611",
+   "original": "Computers, and “parts,” “components,” “accessories,” and “attachments” “specially designed” therefor, “specially designed” for a military application that are not enumerated in any USML category are controlled by ECCN 3A611.",
+   "why": "the entry only points to other entries; it states no license requirement"
+  },
+  {
+   "eccn": "5A611",
+   "original": "Telecommunications equipment, and “parts,” “components,” “accessories,” and “attachments” “specially designed” therefor, “specially designed” for a military application that are not enumerated in any USML category are controlled by ECCN 3A611.",
+   "why": "the entry only points to other entries; it states no license requirement"
+  },
+  {
+   "eccn": "6A611",
+   "original": "Acoustic systems and equipment, radar, and “parts,” “components,” “accessories,” and “attachments” “specially designed” therefor, “specially designed” for a military application that are not enumerated in any USML category or other ECCN are controlled by ECCN 3A611. Military fire control, laser, imaging, and guidance equipment that are not enumerated in any USML category or ECCN are controlled by ECCN 7A611.",
+   "why": "the entry only points to other entries; it states no license requirement"
+  },
+  {
+   "eccn": "1C018",
+   "original": "Commercial charges and devices containing energetic materials on the Wassenaar Arrangement Munitions List and certain chemicals.",
+   "why": "the entry only points to other entries; it states no license requirement"
+  },
+  {
+   "eccn": "2B018",
+   "original": "Equipment on the Wassenaar Arrangement Munitions List.",
+   "why": "the entry only points to other entries; it states no license requirement"
+  },
+  {
+   "eccn": "8A018",
+   "original": "Items on the Wassenaar Arrangement Munitions List.",
+   "why": "the entry only points to other entries; it states no license requirement"
+  },
+  {
+   "eccn": "9A018",
+   "original": "Equipment on the Wassenaar Arrangement Munitions List.",
+   "why": "the entry only points to other entries; it states no license requirement"
+  }
+ ],
+ "read_and_no_effect": [
+  {
+   "eccn": "3A001",
+   "original": "License Requirements: See sec. 744.17 of the EAR for additional license requirements for microprocessors having a processing speed of 5 GFLOPS or more and an arithmetic logic unit with an access width of 32 bit or more, including those incorporating “information security” functionality, and associated “software” and “technology” for the “production” or “development” of such microprocessors.",
+   "why": "end-use control, left out of account"
+  },
+  {
+   "eccn": "3A991",
+   "original": "See sec. 744.17 of the EAR for additional license requirements for microprocessors having a processing speed of 5 GFLOPS or more and an arithmetic logic unit with an access width of 32 bit or more, including those incorporating “information security” functionality, and associated “software” and “technology” for the “production” or “development” of such microprocessors.",
+   "why": "end-use control, left out of account"
+  },
+  {
+   "eccn": "5A002",
+   "original": "See sec. 744.17 of the EAR for additional license requirements for microprocessors having a processing speed of 5 GFLOPS or more and an arithmetic logic unit with an access width of 32 bit or more, including those incorporating “information security” functionality, and associated “software” and “technology” for the “production” or “development” of such microprocessors.",
+   "why": "end-use control, left out of account"
+  },
+  {
+   "eccn": "5A992",
+   "original": "See sec. 744.17 of the EAR for additional license requirements for microprocessors having a processing speed of 5 GFLOPS or more and an arithmetic logic unit with an access width of 32 bit or more, including those incorporating “information security” functionality, and associated “software” and “technology” for the “production” or “development” of such microprocessors.",
+   "why": "end-use control, left out of account"
+  },
+  {
+   "eccn": "5A004",
+   "original": "See sec. 744.17 of the EAR for additional license requirements for microprocessors having a processing speed of 5 GFLOPS or more and an arithmetic logic unit with an access width of 32 bit or more, including those incorporating “information security” functionality, and associated “software” and “technology” for the “production” or “development” of such microprocessors.",
+   "why": "end-use control, left out of account"
+  },
+  {
+   "eccn": "1A005",
+   "original": "1. Soft body armor not manufactured to military standards or specifications must provide ballistic protection equal to or less than NIJ level III (NIJ 0101.06, July 2008) to be controlled under 1A005.a. 2. For purposes of 1A005.a, military standards and specifications include, at a minimum, specifications for fragmentation protection.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1A006",
+   "original": "License Requirement Note: 1A006 does not apply to equipment when accompanying its operator.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C298",
+   "original": "License Requirement Note: The graphite and deuterium, as defined in this entry, when intended for use in a nuclear reactor, is subject to the export licensing authority of the Nuclear Regulatory Commission (see 10 CFR part 110).",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "1. SAMPLE SHIPMENTS: Subject to the following requirements and restrictions, a license is not required for sample shipments when the cumulative total of these shipments does not exceed a 55-gallon container or 200 kg of a single chemical to any one consignee during a calendar year. A consignee that receives a sample shipment under this exclusion may not resell, transfer, or reexport the sample shipment, but may use the sample shipment for any other legal purpose unrelated to chemical weapons.",
+   "why": "sample shipments of limited size: an exemption by quantity, read like a license exception",
+   "unsure": "the exemption is in the notes of the entry, not in part 740; not taken as making the items unclear"
+  },
+  {
+   "eccn": "1C350",
+   "original": "B. CWC Schedule 2 chemicals (States not Party to the CWC). No CWC Schedule 2 chemical or mixture identified in 1C350.b is eligible for sample shipment to States not Party to the CWC (destinations not listed in Supplement No. 2 to part 745 of the EAR) without a license.",
+   "why": "sample shipments of limited size: an exemption by quantity, read like a license exception"
+  },
+  {
+   "eccn": "1C350",
+   "original": "b. Countries Not Eligible: Countries in Country Group E:1 of Supplement No. 1 to part 740 of the EAR are not eligible to receive sample shipments of any chemicals controlled by this ECCN without a license.",
+   "why": "sample shipments of limited size: an exemption by quantity, read like a license exception"
+  },
+  {
+   "eccn": "1C350",
+   "original": "c. Sample shipments that require an End-Use Certificate for CW reasons: No CWC Schedule 3 chemical or mixture identified in 1C350.c is eligible for sample shipment to States not Party to the CWC (destinations not listed in Supplement No. 2 to part 745 of the EAR) without a license, unless an End-Use Certificate issued by the government of the importing country is obtained by the exporter prior to export (see sec. 745.2 of the EAR for End-Use Certificate requirements).",
+   "why": "sample shipments of limited size: an exemption by quantity, read like a license exception"
+  },
+  {
+   "eccn": "1C350",
+   "original": "d. Sample shipments that require a license for reasons set forth elsewhere in the EAR: Sample shipments, as described in this Note 1, may require a license for reasons set forth elsewhere in the EAR. See, in particular, the end-use/end-user restrictions in part 744 of the EAR, and the restrictions that apply to embargoed countries in part 746 of the EAR.",
+   "why": "sample shipments of limited size: an exemption by quantity, read like a license exception"
+  },
+  {
+   "eccn": "1C350",
+   "original": "e. Annual report requirement. The exporter is required to submit an annual written report for shipments of samples made under this Note 1. The report must be on company letterhead stationery (titled “Report of Sample Shipments of Chemical Precursors” at the top of the first page) and identify the chemical(s), Chemical Abstract Service Registry (C.A.S.) number(s), quantity(ies), the ultimate consignee's name and address, and the date of export for all sample shipments that were made during the previous calendar year. The report must be submitted no later than February 28 of the year following the calendar year in which the sample shipments were made, to: U.S. Department of Commerce, Bureau of Industry and Security, 14th Street and Pennsylvania Ave. NW, Room 2099B, Washington, DC 20230, Attn: “Report of Sample Shipments of Chemical Precursors.”",
+   "why": "sample shipments of limited size: an exemption by quantity, read like a license exception"
+  },
+  {
+   "eccn": "1C350",
+   "original": "a. Mixtures that contain precursor chemicals identified in ECCN 1C350, in concentrations that are below the levels indicated in 1C350.b through .d, are controlled by ECCN 1C395 or 1C995 and are subject to the licensing requirements specified in those ECCNs.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "b. A license is not required under this ECCN for a mixture, when the controlled chemical in the mixture is a normal ingredient in consumer goods packaged for retail sale for personal use. Such consumer goods are designated EAR99. However, a license may be required for reasons set forth elsewhere in the EAR.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "a. Exclusion. No chemical may be added to the mixture (solution) for the sole purpose of circumventing the Export Administration Regulations;",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "b. Percent Weight Calculation. When calculating the percentage, by weight, of ingredients in a chemical mixture, include all ingredients of the mixture, including those that act as solvents.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "3. COMPOUNDS. Compounds created with any chemicals identified in this ECCN 1C350 may be shipped NLR (No License Required), without obtaining an End-Use Certificate, unless those compounds are also identified in this entry or require a license for reasons set forth elsewhere in the EAR.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "4. TESTING KITS: Certain medical, analytical, diagnostic, and food testing kits containing small quantities of chemicals identified in this ECCN 1C350, are excluded from the scope of this ECCN and are controlled under ECCN 1C395 or 1C995. (Note that replacement reagents for such kits are controlled by this ECCN 1C350 if the reagents contain one or more of the precursor chemicals identified in 1C350 in concentrations equal to or greater than the control levels for mixtures indicated in 1C350.)",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "1. For purposes of this entry, a “mixture” is defined as a solid, liquid or gaseous product made up of two or more ingredients that do not react together under normal storage conditions.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "2. The scope of this control applicable to Hydrogen Fluoride (see 1C350.d.14 in the List of Items Controlled) includes its liquid, gaseous, and aqueous phases, and hydrates.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C350",
+   "original": "3. Precursor chemicals in ECCN 1C350 are listed by name, Chemical Abstract Service (CAS) number and CWC Schedule (where applicable). Precursor chemicals of the same structural formula (e.g., hydrates, isotopically-labeled forms or all possible stereoisomers) are controlled by ECCN 1C350, regardless of name or CAS number. CAS numbers are shown to assist in identifying whether a particular precursor chemical or mixture is controlled under ECCN 1C350, irrespective of nomenclature. However, CAS numbers cannot be used as unique identifiers in all situations because some forms of the listed precursor chemical have different CAS numbers, and mixtures containing a precursor chemical listed in ECCN 1C350 may also have different CAS numbers.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C351",
+   "original": "1. All vaccines and 'immunotoxins' are excluded from the scope of this entry. Certain medical products and diagnostic and food testing kits that contain biological toxins controlled under 1C351.d, with the exception of toxins controlled for CW reasons under 1C351.d.15 or .d.16, are excluded from the scope of this entry. Vaccines, 'immunotoxins', certain medical products, and diagnostic and food testing kits excluded from the scope of this entry are controlled under ECCN 1C991.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C351",
+   "original": "2. Clostridium perfringens strains, other than the epsilon toxin-producing strains of Clostridium perfringens described in 1C351.c.12, are excluded from the scope of this entry, since they may be used as positive control cultures for food testing and quality control.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C351",
+   "original": "3. Unless specified elsewhere in this ECCN 1C351 (e.g., in License Requirement Notes 1-3), this ECCN controls all biological agents and “toxins,” regardless of quantity or attenuation, that are identified in the List of Items Controlled for this ECCN, including small quantities or attenuated strains of select biological agents or “toxins” that are excluded from the lists of select biological agents or “toxins” by the Animal and Plant Health Inspection Service (APHIS), U.S. Department of Agriculture (USDA), or the Centers for Disease Control and Prevention (CDC), U.S. Department of Health and Human Services (HHS), in accordance with their regulations in 9 CFR part 121 and 42 CFR part 73, respectively.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C351",
+   "original": "4. Biological agents and pathogens are controlled under this ECCN 1C351 when they are an isolated live culture of a pathogen agent, or a preparation of a toxin agent that has been isolated or extracted from any source or material, including living material that has been deliberately inoculated or contaminated with the agent. Isolated live cultures of a pathogen agent include live cultures in dormant form or in dried preparations, whether the agent is natural, enhanced or modified.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C353",
+   "original": "1. Vaccines that contain genetic elements or genetically modified organisms identified in this ECCN are controlled by ECCN 1C991.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C353",
+   "original": "2. Unless specified elsewhere in this ECCN 1C353 (e.g., in License Requirement Note 1), this ECCN controls genetic elements or genetically modified organisms for all biological agents and “toxins,” regardless of quantity or attenuation, that are identified in the List of Items Controlled for this ECCN, including genetic elements or genetically modified organisms for attenuated strains of select biological agents or “toxins” that are excluded from the lists of select biological agents or “toxins” by the Animal and Plant Health Inspection Service (APHIS), U.S. Department of Agriculture, or the Centers for Disease Control and Prevention (CDC), U.S. Department of Health and Human Services, in accordance with the APHIS regulations in 7 CFR part 331 and 9 CFR part 121 and the CDC regulations in 42 CFR part 73.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C354",
+   "original": "1. All vaccines are excluded from the scope of this ECCN. See ECCN 1C991 for vaccines.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C354",
+   "original": "2. Unless specified elsewhere in this ECCN 1C354 (e.g., in License Requirement Note 1), this ECCN controls all biological agents, regardless of quantity or attenuation, that are identified in the List of Items Controlled for this ECCN, including small quantities or attenuated strains of select biological agents that are excluded from the list of PPQ select agents and “toxins” by the Animal and Plant Health Inspection Service (APHIS), U.S. Department of Agriculture, in accordance with their regulations in 7 CFR part 331.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C355",
+   "original": "a. Mixtures containing toxic and precursor chemicals identified in ECCN 1C355, in concentrations that are below the control levels indicated in 1C355.a and .b, are controlled by ECCN 1C995 and are subject to the license requirements specified in that ECCN.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C355",
+   "original": "b. Mixtures containing chemicals identified in this entry are not controlled by ECCN 1C355 when the controlled chemical is a normal ingredient in consumer goods packaged for retail sale for personal use or packaged for individual use. Such consumer goods are classified as EAR99.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C355",
+   "original": "a. Exclusion. No chemical may be added to the mixture (solution) for the sole purpose of circumventing the Export Administration Regulations;",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C355",
+   "original": "b. Percent Weight Calculation. When calculating the percentage, by weight, of ingredients in a chemical mixture, include all ingredients of the mixture, including those that act as solvents.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C355",
+   "original": "2. COMPOUNDS: Compounds created with any chemicals identified in this ECCN 1C355 may be shipped NLR (No License Required), without obtaining an End-Use Certificate, unless those compounds are also identified in this entry or require a license for reasons set forth elsewhere in the EAR.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C355",
+   "original": "For purposes of this entry, a “mixture” is defined as a solid, liquid or gaseous product made up of two or more ingredients that do not react together under normal storage conditions.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C355",
+   "original": "Reason for Control: CW, AT.",
+   "why": "names the reasons only"
+  },
+  {
+   "eccn": "1C395",
+   "original": "1. 1C395.b does not control mixtures that contain precursor chemicals identified in ECCN 1C350.b or .c in concentrations below the control levels for mixtures indicated in 1C350.b or .c. 1C395.a and 1C995.a.1 and a.2.a control such mixtures, unless they are consumer goods, as described in License Requirements Note 2 of this ECCN.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C395",
+   "original": "2. This ECCN does not control mixtures when the controlled chemicals are normal ingredients in consumer goods packaged for retail sale for personal use. Such consumer goods are classified as EAR99.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C995",
+   "original": "1. This ECCN does not control mixtures containing less than 0.5% of any single toxic or precursor chemical controlled by ECCN 1C350.b, .c, or .d or ECCN 1C355 as unavoidable by-products or impurities. Such mixtures are classified as EAR99.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C995",
+   "original": "2. 1C995.c does not control mixtures that contain precursor chemicals identified in 1C350.d in concentrations below the levels for mixtures indicated in 1C350.d. 1C995.a.2.b controls such mixtures, unless they are consumer goods as described in License Requirements Note 3 of this ECCN.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "1C995",
+   "original": "3. This ECCN does not control mixtures when the controlled chemicals are normal ingredients in consumer goods packaged for retail sale for personal use. Such consumer goods are classified as EAR99.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "0A977",
+   "original": "Reason for Control: CC 1",
+   "why": "names the reasons only"
+  },
+  {
+   "eccn": "2B350",
+   "original": "License Requirement Note: This ECCN does not control equipment that is both: (1) “Specially Designed” for use in civil applications e.g., food processing, pulp and paper processing, or water purification) and (2) inappropriate, by the nature of its design, for use in storing, processing, producing or conducting and controlling the flow of the chemical weapons precursors controlled by 1C350.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry",
+   "unsure": "equipment for civil use that is unsuited for chemical weapons is out of the entry; taken as a limit of the entry"
+  },
+  {
+   "eccn": "4A003",
+   "original": "For all destinations, except those countries in Country Group E:1 or E:2 of Supplement No. 1 to part 740 of the EAR, no license is required (NLR) for computers with an “Adjusted Peak Performance” (“APP”) not exceeding 70 Weighted TeraFLOPS (WT) and for “electronic assemblies” described in 4A003.c that are not capable of exceeding an “Adjusted Peak Performance” (“APP”) exceeding 70 Weighted TeraFLOPS (WT) in aggregation, except certain transfers as set forth in sec. 746.3 (Iraq).",
+   "why": "computers of 70 WT or less are not in b, c or z (all begin above 70 WT)",
+   "unsure": "the sentence also touches 4A003.c assemblies \"not capable of exceeding\" 70 WT, which are likewise out of c"
+  },
+  {
+   "eccn": "4A003",
+   "original": "Special Post Shipment Verification reporting and recordkeeping requirements for exports of computers to destinations in Computer Tier 3 may be found in sec. 743.2 of the EAR.",
+   "why": "reporting"
+  },
+  {
+   "eccn": "5A980",
+   "original": "This licensing requirement does not supersede, nor does it implement, construe or limit the scope of any criminal statute, including, but not limited to the Omnibus Safe Streets Act of 1968, as amended.",
+   "why": "about criminal law"
+  },
+  {
+   "eccn": "6A003",
+   "original": "License Requirement Note: Commodities that are not subject to the ITAR but are of the type described in USML Category XII(c) are controlled as cameras in ECCN 6A003 when they incorporate a camera controlled in this ECCN.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "7A002",
+   "original": "For the purpose of MT controls only, the term 'stability' is defined as a measure of the ability of a specific mechanism or performance coefficient to remain invariant when continuously exposed to a fixed operating condition. (This definition does not refer to dynamic or servo stability.) (IEEE STD 528-2001 paragraph 2.247)",
+   "why": "definition of a term"
+  },
+  {
+   "eccn": "7A994",
+   "original": "Typically commercially available GPS do not employ decryption or adaptive antenna and are classified as 7A994.",
+   "why": "explains the classification"
+  },
+  {
+   "eccn": "9A980",
+   "original": "In order for a vehicle to be classified as a nonmilitary mobile crime scene laboratory under ECCN 9A980, the vehicle must contain one or more analytical or laboratory items controlled for Crime Control (CC) reasons on the CCL, such as ECCNs 3A980 and 3A981.",
+   "why": "definition or limit of the entry itself; it changes no answer for an item of the entry"
+  },
+  {
+   "eccn": "9A004",
+   "original": "License Requirement Note: ECCN 9A004.a through .f apply to certain space launch vehicles, spacecraft, spacecraft buses, spacecraft payloads, on-board systems or equipment, and terrestrial equipment. They are described in ECCN 9A004.a through .f in order to harmonize 9A004 with the Wassenaar Arrangement Dual-Use List, even though the controls for these items are found under ECCN 9A515 and direct exporters, reexporters, and transferors to see USML Category IV for 9A004.a. See UMSL Category IV for 9A004.a. See ECCN 9A515 for 9A004.b through .f, and .h. See this ECCN 9A004 for .g, .h, .r, and .u through .y.",
+   "why": "says that a to f and h are controlled elsewhere; the rows of the table do not name them either, so no requirement of this entry covers them"
+  },
+  {
+   "eccn": "9A515",
+   "original": "(2) ECCN 9A004.a through .f apply to certain space launch vehicles, spacecraft, spacecraft buses, spacecraft payloads, on-board systems or equipment, and terrestrial equipment. They are listed in ECCN 9A004.a through .f in order to harmonize 9A004 with the Wassenaar Arrangement Dual-Use List, even though the controls for these items are found under ECCN 9A515 and to direct exporters, reexporters, and transferors to see USML Category IV for 9A004.a. See UMSL Category IV for 9A004.a. See ECCN 9A515 for 9A004.b through .f, and .h. See this ECCN 9A004 for .g, .h, .r, .s, and .u through .y.",
+   "why": "about 9A004"
+  },
+  {
+   "eccn": "9A011",
+   "original": "For the purposes of 9A011, 'combined cycle engines' combine two or more of the following types of engines:",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "9A011",
+   "original": "—Gas turbine engine (turbojet, turboprop and turbofan);",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "9A011",
+   "original": "—Ramjet or scramjet;",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "9A011",
+   "original": "—Rocket motor or engine (liquid/gel/solid-propellant and hybrid).",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "9A018",
+   "original": "(a) See ECCN 9A610 for the aircraft, refuelers, ground equipment, parachutes, harnesses, and instrument flight trainers, as well as “parts”, “accessories,” and “attachments” for the forgoing that, immediately prior to October 15, 2013, were classified under 9A018.a.1, .a.3, .c, .d, .e, or .f.",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "9A018",
+   "original": "(b) See ECCN 9A619 for military trainer aircraft turbo prop engines and “parts” and “components” therefor that, immediately prior to October 15, 2013, were classified under ECCN 9A018.a.2 or .a.3.",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "9A018",
+   "original": "(c) See ECCN 0A606.b for certain armored ground transport vehicles that prior to January 6, 2014 were classified under ECCN 9A018.b.",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "1C018",
+   "original": "No items currently are in this ECCN. (1) See ECCN 1C608.b. through .m for items that, immediately prior to July 1, 2014 were classified under 1C018.b through .m. (2) See ECCNs 1C011, 1C111, and 1C239 for additional controlled energetic materials, including chlorine trifluoride (ClF3), which is controlled under ECCN 1C111.a.3.f. (3) See ECCN 1A008 for shaped charges, detonating cord, and cutters and severing tools.",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "2B018",
+   "original": "No commodities currently are controlled by this entry. Commodities formerly controlled by paragraphs .a through .d, .m, and .s of this entry are controlled in ECCN 0B606. Commodities formerly controlled by paragraphs .e through .l of this entry are controlled by ECCN 0B602. Commodities formerly controlled by paragraphs .o through .r of this entry are controlled by ECCN 0B501. Commodities formerly controlled by paragraph .n of this entry are controlled in ECCN 0B501 if they are “specially designed” for the “production” of the items controlled in ECCNs 0A501.a through .x, 0A506, 0A507, or 0A509 or USML Category I and controlled in ECCN 0B602 if they are of the kind exclusively designed for use in the manufacture of items in ECCN 0A602 or USML Category II.",
+   "why": "the entry states no license requirement; pointer or definition"
+  },
+  {
+   "eccn": "8A018",
+   "original": "No items currently are in this ECCN. See ECCN 8A609 for engines and propulsion systems and “specially designed” “components” therefor that, immediately prior to January 6, 2014, were classified under ECCN 8A018.b.3. See ECCN 8A620 for closed and semi-closed circuit (rebreathing) apparatus, engines and propulsion systems for submersible vessels (diesel engines of 1,500 hp and over with rotary speed of 700 rpm or over “specially designed” for submarines), submarine and torpedo nets, and “specially designed” “components” therefor that, immediately prior to January 6, 2014, were classified under ECCN 8A018.a, .b.1, or .b.4, respectively. See ECCNs 8A001, 8A002 and 8A992 for controls on non-military submersible vehicles, oceanographic and associated equipment. See USML Category XX (22 CFR part 121) for electric motors “specially designed” for submarines that, immediately prior to January 6, 2014, were classified under ECCN 8A018.b.2.",
+   "why": "the entry states no license requirement; pointer or definition"
+  }
+ ]
+}

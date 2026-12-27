@@ -1,0 +1,296 @@
+{
+ "two_readings": {
+  "before": {
+   "eccns_of_the_key": 378,
+   "missing_in_the_first_reading": [
+    "0A521",
+    "0A998",
+    "0B521",
+    "0C521"
+   ],
+   "missing_in_the_second_reading": [
+    "1B018"
+   ],
+   "eccns_in_both": 373,
+   "eccns_with_other_items": 69,
+   "items_in_one_reading_only": 328,
+   "eccns_with_another_answer": 23,
+   "pairs_with_another_answer": 1758,
+   "eccns_with_other_items_or_another_answer": 89
+  },
+  "eccns_of_the_first_reading_changed_or_added_in_the_key": 202,
+  "key_against_second_reading": {
+   "eccns_with_another_answer": [
+    "0B501",
+    "1B001",
+    "1B233",
+    "1C011",
+    "3A991",
+    "5A992",
+    "6A108",
+    "7A005",
+    "7A105",
+    "9A004",
+    "9A106"
+   ],
+   "pairs_with_another_answer": {
+    "0B501": 756,
+    "1B001": 37,
+    "1B233": 576,
+    "1C011": 3,
+    "3A991": 60,
+    "5A992": 20,
+    "6A108": 3,
+    "7A005": 192,
+    "7A105": 3,
+    "9A004": 2112,
+    "9A106": 9
+   },
+   "destinations_sent_to_another_section": {
+    "eccns": 151,
+    "pairs": 2580
+   },
+   "items_named_only_in_the_key": [
+    [
+     "1B018",
+     ""
+    ],
+    [
+     "4A005",
+     "0"
+    ]
+   ]
+  }
+ },
+ "referred": {
+  "Belarus": {
+   "items": 2500,
+   "required": 1803,
+   "undetermined": 697,
+   "not_required": 0
+  },
+  "Russia": {
+   "items": 2500,
+   "required": 2062,
+   "undetermined": 438,
+   "not_required": 0
+  },
+  "Ukraine": {
+   "items": 2500,
+   "required": 1270,
+   "undetermined": 1230,
+   "not_required": 0
+  },
+  "Cuba": {
+   "items": 2500,
+   "required": 124,
+   "undetermined": 2376,
+   "not_required": 0
+  },
+  "Iran": {
+   "items": 2500,
+   "required": 223,
+   "undetermined": 2277,
+   "not_required": 0
+  },
+  "Korea, North": {
+   "items": 2500,
+   "required": 268,
+   "undetermined": 2232,
+   "not_required": 0
+  },
+  "Syria": {
+   "items": 2500,
+   "required": 222,
+   "undetermined": 2278,
+   "not_required": 0
+  },
+  "Iraq": {
+   "items": 2182,
+   "required": 1845,
+   "undetermined": 337,
+   "not_required": 0
+  }
+ },
+ "item_references": {
+  "1B233 to another agency": {
+   "items": 3,
+   "destinations": 200,
+   "required": 0,
+   "undetermined": 600,
+   "not_required": 0
+  },
+  "1C011 to another agency": {
+   "items": 1,
+   "destinations": 200,
+   "required": 156,
+   "undetermined": 44,
+   "not_required": 0
+  },
+  "3A001 to 744.17": {
+   "items": 132,
+   "destinations": 24,
+   "required": 3044,
+   "undetermined": 124,
+   "not_required": 0
+  },
+  "3A991 to 744.17": {
+   "items": 3,
+   "destinations": 24,
+   "required": 0,
+   "undetermined": 72,
+   "not_required": 0
+  },
+  "5A002 to 744.17": {
+   "items": 19,
+   "destinations": 24,
+   "required": 447,
+   "undetermined": 9,
+   "not_required": 0
+  },
+  "5A004 to 744.17": {
+   "items": 6,
+   "destinations": 24,
+   "required": 142,
+   "undetermined": 2,
+   "not_required": 0
+  },
+  "5A992 to 744.17": {
+   "items": 1,
+   "destinations": 24,
+   "required": 0,
+   "undetermined": 24,
+   "not_required": 0
+  },
+  "6A108 to another agency": {
+   "items": 1,
+   "destinations": 200,
+   "required": 193,
+   "undetermined": 7,
+   "not_required": 0
+  },
+  "7A005 to another agency": {
+   "items": 1,
+   "destinations": 200,
+   "required": 0,
+   "undetermined": 200,
+   "not_required": 0
+  },
+  "7A105 to another agency": {
+   "items": 1,
+   "destinations": 200,
+   "required": 193,
+   "undetermined": 7,
+   "not_required": 0
+  },
+  "9A004 to another agency": {
+   "items": 1,
+   "destinations": 200,
+   "required": 0,
+   "undetermined": 200,
+   "not_required": 0
+  },
+  "9A106 to another agency": {
+   "items": 3,
+   "destinations": 200,
+   "required": 579,
+   "undetermined": 21,
+   "not_required": 0
+  }
+ },
+ "late_corrections": {
+  "eccns_changed_or_added_before": 95,
+  "eccns_with_another_answer_in_the_second_reading_before": [
+   "0B501",
+   "1B233",
+   "7A005",
+   "9A004"
+  ],
+  "country_notes": {
+   "eccns": 149,
+   "pairs": 2440,
+   "not_required_in_the_first_reading": 2368,
+   "not_required_in_the_second_reading": 2440,
+   "not_required_in_the_first_tool": 1428
+  },
+  "item_references": {
+   "eccns": 7,
+   "pairs": 139,
+   "not_required_in_the_first_reading": 102,
+   "not_required_in_the_second_reading": 139,
+   "not_required_in_the_first_tool": 102
+  }
+ },
+ "second_reading_of_the_entity_list": {
+  "entries": 3414,
+  "different_scope": [
+   "L0065",
+   "L0193",
+   "L2070",
+   "L2307",
+   "L2308",
+   "L2340",
+   "L2356",
+   "L2391",
+   "L2392",
+   "L2399",
+   "L2704",
+   "L2705",
+   "L2977"
+  ]
+ },
+ "readers": {
+  "control_list_rows": 40,
+  "readers_agree_with_each_other": 40,
+  "equal_to_the_key_when_read": 38,
+  "equal_to_the_key_now": 38,
+  "entity_list_rows": 12,
+  "entity_list_equal_to_the_key": 12
+ },
+ "public_tools": {
+  "tool_1": {
+   "eccns": 376,
+   "determined_pairs": 456257,
+   "same_as_the_key": 388119,
+   "other_than_the_key": 22859,
+   "no_definite_answer": 45279,
+   "share_without_a_definite_answer": 0.0992,
+   "eccns_answered": 350,
+   "eccns_with_another_answer": [
+    "0A606",
+    "0A617",
+    "1B001",
+    "5A001",
+    "6A992",
+    "8A609",
+    "8A620",
+    "9A515"
+   ],
+   "share_of_eccns_with_another_answer": 0.0213
+  },
+  "tool_2": {
+   "eccns": 356,
+   "determined_pairs": 376017,
+   "no_definite_answer": 256670,
+   "same_as_the_key": 119347,
+   "other_than_the_key": 0,
+   "share_without_a_definite_answer": 0.6826,
+   "eccns_answered": 216,
+   "eccns_with_another_answer": [],
+   "share_of_eccns_with_another_answer": 0.0
+  },
+  "together": {
+   "determined_pairs": 466121,
+   "confirmed_by_at_least_one": 0.8412,
+   "confirmed_by_both": 0.2475,
+   "confirmed_where_the_key_says_required": 0.9692,
+   "confirmed_where_the_key_says_not_required": 0.6227,
+   "eccns_confirmed": {
+    "all pairs": 279,
+    "no determined pair": 8,
+    "no pair": 18,
+    "some pairs": 73
+   }
+  }
+ }
+}

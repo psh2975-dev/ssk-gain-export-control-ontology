@@ -1,0 +1,13 @@
+# When a trade flow is disrupted, by how much, with what lag, and which other route exists?
+# Another route is a producer of the same goods in the country of origin that also supplies through a firm in another country.
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?event ?flow ?magnitude ?lag ?producer ?via WHERE {
+  ?statement rdf:subject ?event ; rdf:predicate bridge:disrupts ; rdf:object ?flow .
+  OPTIONAL { ?statement bridge:magnitude ?magnitude } OPTIONAL { ?statement bridge:lag ?lag }
+  OPTIONAL { ?flow gvc:originatesFromCountry ?country ; gvc:tradesProduct ?product .
+             ?producer gvc:producesProduct ?product ; intl:isHeadquarteredIn ?country ; gvc:suppliesViaReroute ?via .
+             ?via intl:isHeadquarteredIn ?viaCountry . FILTER(?viaCountry != ?country) }
+}

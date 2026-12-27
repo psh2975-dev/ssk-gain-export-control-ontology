@@ -1,0 +1,136 @@
+{
+ "cases": 12,
+ "as_expected": true,
+ "terms_used": 54,
+ "undeclared_terms": [],
+ "deprecated_terms": [],
+ "shape_results": {},
+ "answers": [
+  {
+   "customer": "CustomerListed",
+   "item": "3B001.a.1",
+   "destination": "Germany",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": true,
+   "owner_is_listed": false,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 2000
+  },
+  {
+   "customer": "CustomerListed",
+   "item": "3B001.a.1",
+   "destination": "Vietnam",
+   "reasons_on_the_control_list": [
+    "NS"
+   ],
+   "entry_requires_a_license": true,
+   "owner_is_listed": false,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 1000
+  },
+  {
+   "customer": "CustomerListed",
+   "item": "3B991.a",
+   "destination": "Germany",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": true,
+   "owner_is_listed": false,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 4000
+  },
+  {
+   "customer": "CustomerListed",
+   "item": "3B991.a",
+   "destination": "Vietnam",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": true,
+   "owner_is_listed": false,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 3000
+  },
+  {
+   "customer": "CustomerOther",
+   "item": "3B001.a.1",
+   "destination": "Germany",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": false,
+   "owner_is_listed": false,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 2000
+  },
+  {
+   "customer": "CustomerOther",
+   "item": "3B001.a.1",
+   "destination": "Vietnam",
+   "reasons_on_the_control_list": [
+    "NS"
+   ],
+   "entry_requires_a_license": false,
+   "owner_is_listed": false,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 1000
+  },
+  {
+   "customer": "CustomerOther",
+   "item": "3B991.a",
+   "destination": "Germany",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": false,
+   "owner_is_listed": false,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 4000
+  },
+  {
+   "customer": "CustomerOther",
+   "item": "3B991.a",
+   "destination": "Vietnam",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": false,
+   "owner_is_listed": false,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 3000
+  },
+  {
+   "customer": "CustomerOwned",
+   "item": "3B001.a.1",
+   "destination": "Germany",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": false,
+   "owner_is_listed": true,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 2000
+  },
+  {
+   "customer": "CustomerOwned",
+   "item": "3B001.a.1",
+   "destination": "Vietnam",
+   "reasons_on_the_control_list": [
+    "NS"
+   ],
+   "entry_requires_a_license": false,
+   "owner_is_listed": true,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 1000
+  },
+  {
+   "customer": "CustomerOwned",
+   "item": "3B991.a",
+   "destination": "Germany",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": false,
+   "owner_is_listed": true,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 4000
+  },
+  {
+   "customer": "CustomerOwned",
+   "item": "3B991.a",
+   "destination": "Vietnam",
+   "reasons_on_the_control_list": [],
+   "entry_requires_a_license": false,
+   "owner_is_listed": true,
+   "requirements_left_open": 0,
+   "trade_value_fictitious": 3000
+  }
+ ]
+}

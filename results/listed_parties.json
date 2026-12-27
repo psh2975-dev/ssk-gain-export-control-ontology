@@ -1,0 +1,45 @@
+{
+ "entries_read": 3414,
+ "left_out": {
+  "requirement_cell_empty": 4,
+  "country_not_resolved": 28
+ },
+ "main": {
+  "entries": 2128,
+  "pairs": 5320000,
+  "control_list_answer_then_entry_answer": {
+   "nu": 7747,
+   "ny": 1422923,
+   "uu": 1348,
+   "uy": 252013,
+   "yu": 20905,
+   "yy": 3615064
+  },
+  "changed_from_not_required_to_required": 0.2675,
+  "changed_from_undetermined_to_required": 0.0474
+ },
+ "with_whole_country_destinations": {
+  "entries": 3382,
+  "pairs": 8455000,
+  "control_list_answer_then_entry_answer": {
+   "nu": 7747,
+   "ny": 1422923,
+   "uu": 37264,
+   "uy": 1024637,
+   "yu": 189989,
+   "yy": 5772440
+  },
+  "changed_from_not_required_to_required": 0.1683,
+  "changed_from_undetermined_to_required": 0.1212
+ },
+ "unlisted_party_in_the_same_countries": {
+  "countries": 85,
+  "share_of_pairs_requiring_a_license": 0.4925
+ },
+ "asked_in_one_graph": {
+  "pairs": 400,
+  "different": []
+ },
+ "triples_of_the_listing_graph": 34125,
+ "shape_results_of_the_listing_graph": {}
+}

@@ -1,0 +1,11 @@
+# Which items does an export control restrict, which commodity groups approximate them, and who supplies them?
+# A commodity group given for an entry or a higher item also stands for the items below it.
+# An item is given here when a control names its entry. Which items of the entry a requirement covers is asked with license1.rq.
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT DISTINCT ?item ?product ?supplier WHERE {
+  ?control bridge:restricts ?restricted . ?item (intl:isSubparagraphOf|intl:isParagraphOf)* ?restricted .
+  OPTIONAL { ?item (intl:isSubparagraphOf|intl:isParagraphOf)* ?above . ?above intl:isApproximatedByHSCode ?product }
+  OPTIONAL { ?edge bridge:hasSuppliedControlledItem ?item ; gvc:hasSupplier ?supplier }
+}

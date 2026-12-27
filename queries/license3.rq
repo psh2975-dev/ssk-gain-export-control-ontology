@@ -1,0 +1,23 @@
+# For which destinations and reasons does an item require a license, and where does the list not decide?
+# A pair with no line is not required, provided that the entry is in the graph and states a requirement (the 34 entries without one are not in the key). A line "undetermined" without a destination holds for every destination.
+# "required" for one reason is enough, whatever the other lines say.
+# "Not required" is not a clearance: see "Before you use it" in README.md.
+PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT DISTINCT ?item ?reason ?destination ?answer WHERE {
+  ?row bridge:restricts ?eccn .
+  # The reason is a code, or the wording of a reason that has no code.
+  OPTIONAL { ?row intl:appliesForReason ?code } OPTIONAL { ?row intl:reasonLabel ?wording } BIND(COALESCE(?code, ?wording, "not stated") AS ?reason)
+  # Which rows cover the item? "undetermined": the row states a condition, or covers a part of the item only.
+  { ?row intl:scopeType "entire_entry" . ?item intl:isParagraphOf? ?eccn . BIND("yes" AS ?covers) }
+  UNION { ?row intl:scopeType "sub_items" ; intl:appliesToParagraph ?top . ?item intl:isSubparagraphOf* ?top . BIND("yes" AS ?covers) }
+  UNION { ?row intl:appliesToParagraph ?top . FILTER NOT EXISTS { ?row intl:scopeType "entire_entry" } FILTER NOT EXISTS { ?row intl:scopeType "sub_items" } ?item intl:isSubparagraphOf* ?top . BIND("undetermined" AS ?covers) }
+  UNION { ?row bridge:restricts ?eccn . FILTER NOT EXISTS { ?row intl:scopeType "entire_entry" } FILTER NOT EXISTS { ?row intl:appliesToParagraph ?none } ?item intl:isParagraphOf? ?eccn . BIND("undetermined" AS ?covers) }
+  UNION { ?row intl:appliesToParagraph ?part . ?part (intl:isSubparagraphOf+)|intl:isParagraphOf ?item . BIND("undetermined" AS ?covers) }
+  # Which destinations does the row reach? A country without any mark in the chart (Cuba, for example) is left open by the chart.
+  { ?row (intl:usesCountryChartColumn/intl:requiresLicenseFor)|intl:appliesToDestination ?destination . BIND("yes" AS ?reaches) }
+  UNION { ?row bridge:restricts ?eccn . FILTER NOT EXISTS { ?row intl:usesCountryChartColumn ?c } FILTER NOT EXISTS { ?row intl:appliesToDestination ?d } BIND("undetermined" AS ?reaches) }
+  UNION { ?row intl:usesCountryChartColumn ?column . ?destination a core:Country . FILTER NOT EXISTS { ?any intl:requiresLicenseFor ?destination } FILTER NOT EXISTS { ?row intl:appliesToDestination ?destination } BIND("undetermined" AS ?reaches) }
+  BIND(IF(?covers = "yes" && ?reaches = "yes", "required", "undetermined") AS ?answer)
+}

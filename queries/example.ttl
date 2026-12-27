@@ -1,0 +1,104 @@
+# A small fictitious case for the competency questions. Countries, companies, measures and values
+# are invented. The requirement rows of ECCN 2A000 follow the worked example of 15 CFR 738.4(b),
+# ECCN 3B000 is invented to show a destination that is given in words only and an entry without items,
+# ECCN 4A000 to show an entry without a commodity group and a requirement whose reason has no code. Country E has no mark in the chart, like Cuba.
+@prefix core: <https://w3id.org/ssk-gain/ontology/core#> .
+@prefix intl: <https://w3id.org/ssk-gain/ontology/intl#> .
+@prefix gvc: <https://w3id.org/ssk-gain/ontology/gvc#> .
+@prefix bridge: <https://w3id.org/ssk-gain/ontology/bridge#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/cq/> .
+
+# Countries
+ex:CountryA a core:Country ; core:canonicalId "XAA" ; core:isoAlpha3 "XAA" ; core:label "Country A" .
+ex:CountryB a core:Country ; core:canonicalId "XBB" ; core:isoAlpha3 "XBB" ; core:label "Country B" .
+ex:CountryC a core:Country ; core:canonicalId "XCC" ; core:isoAlpha3 "XCC" ; core:label "Country C" .
+ex:CountryD a core:Country ; core:canonicalId "XDD" ; core:isoAlpha3 "XDD" ; core:label "Country D" .
+ex:CountryE a core:Country ; core:canonicalId "XEE" ; core:isoAlpha3 "XEE" ; core:label "Country E" .
+
+# Products (HS 2022)
+ex:hs848620 a core:Product ; core:hsCode "848620" ; intl:hsVersion "HS2022" .
+ex:hs848690 a core:Product ; core:hsCode "848690" ; intl:hsVersion "HS2022" .
+
+ex:hs848640 a core:Product ; core:hsCode "848640" ; intl:hsVersion "HS2022" .
+
+# Control list and Country Chart
+ex:NS a intl:ReasonForControl ; intl:reasonCode "NS" .
+ex:NP a intl:ReasonForControl ; intl:reasonCode "NP" .
+ex:AT a intl:ReasonForControl ; intl:reasonCode "AT" .
+ex:MT a intl:ReasonForControl ; intl:reasonCode "MT" .
+ex:NS2 a intl:CountryChartColumn ; intl:columnId "NS2" ; intl:isColumnOfReason ex:NS ; intl:requiresLicenseFor ex:CountryB .
+ex:NP1 a intl:CountryChartColumn ; intl:columnId "NP1" ; intl:isColumnOfReason ex:NP ; intl:requiresLicenseFor ex:CountryB , ex:CountryC .
+ex:AT1 a intl:CountryChartColumn ; intl:columnId "AT1" ; intl:isColumnOfReason ex:AT ; intl:requiresLicenseFor ex:CountryD .
+ex:MT1 a intl:CountryChartColumn ; intl:columnId "MT1" ; intl:isColumnOfReason ex:MT ; intl:requiresLicenseFor ex:CountryA .
+ex:2A000 a intl:ECCN ; intl:designationWording "Wording of the entry" ; intl:eccn "2A000" ; intl:eccnHeading "Example entry of the regulation" ; intl:isApproximatedByHSCode ex:hs848620 .
+ex:2A000.a a intl:ECCNParagraph ; intl:designationWording "Wording of the entry" ; intl:paragraphId "a" ; intl:isParagraphOf ex:2A000 .
+ex:2A000.b a intl:ECCNParagraph ; intl:designationWording "Wording of the entry" ; intl:paragraphId "b" ; intl:isParagraphOf ex:2A000 .
+ex:2A000.b.1 a intl:ECCNParagraph ; intl:designationWording "Wording of the entry" ; intl:paragraphId "b.1" ; intl:isParagraphOf ex:2A000 ; intl:isSubparagraphOf ex:2A000.b ; intl:isApproximatedByHSCode ex:hs848640 .
+ex:3B000 a intl:ECCN ; intl:designationWording "Wording of the entry" ; intl:eccn "3B000" ; intl:eccnHeading "Invented entry" ; intl:isApproximatedByHSCode ex:hs848690 .
+ex:4A000 a intl:ECCN ; intl:designationWording "Wording of the entry" ; intl:eccn "4A000" ; intl:eccnHeading "Invented entry" .
+ex:row1 a intl:LicenseRequirement ; bridge:restricts ex:2A000 ; intl:appliesForReason ex:NS ; intl:scopeType "entire_entry" ; intl:usesCountryChartColumn ex:NS2 .
+ex:row2 a intl:LicenseRequirement ; bridge:restricts ex:2A000 ; intl:appliesForReason ex:NP ; intl:scopeType "sub_items" ; intl:appliesToParagraph ex:2A000.b ; intl:usesCountryChartColumn ex:NP1 .
+ex:row3 a intl:LicenseRequirement ; bridge:restricts ex:2A000 ; intl:appliesForReason ex:AT ; intl:scopeType "entire_entry" ; intl:usesCountryChartColumn ex:AT1 .
+ex:row4 a intl:LicenseRequirement ; bridge:restricts ex:3B000 ; intl:appliesForReason ex:NS ; intl:scopeType "entire_entry" ; intl:destinationText "To the destinations named in the entry" .
+ex:row5 a intl:LicenseRequirement ; bridge:restricts ex:2A000 ; intl:appliesForReason ex:MT ; intl:scopeType "other" ; intl:scopeText "Items of 2A000.a that exceed a stated range" ; intl:appliesToParagraph ex:2A000.a ; intl:usesCountryChartColumn ex:MT1 .
+ex:row6 a intl:LicenseRequirement ; bridge:restricts ex:4A000 ; intl:appliesForReason ex:AT ; intl:scopeType "entire_entry" ; intl:usesCountryChartColumn ex:AT1 .
+ex:row7 a intl:LicenseRequirement ; bridge:restricts ex:4A000 ; intl:reasonLabel "foreign policy" ; intl:scopeType "entire_entry" ; intl:destinationText "To Country A" ; intl:appliesToDestination ex:CountryA .
+
+# Organizations
+ex:Supplier1 a gvc:Company ; core:label "Supplier 1" ; intl:isHeadquarteredIn ex:CountryA ; gvc:producesProduct ex:hs848620 .
+ex:Supplier2 a gvc:Company ; core:label "Supplier 2" ; intl:isHeadquarteredIn ex:CountryC ; gvc:producesProduct ex:hs848620 , ex:hs848690 .
+ex:Supplier3 a gvc:Company ; core:label "Supplier 3" ; intl:isHeadquarteredIn ex:CountryA ; gvc:producesProduct ex:hs848690 .
+ex:share1 a rdf:Statement ; rdf:subject ex:Supplier1 ; rdf:predicate gvc:producesProduct ; rdf:object ex:hs848620 ; gvc:marketShare 60.0 ; core:tier "T3" ; core:source "example" .
+ex:share2 a rdf:Statement ; rdf:subject ex:Supplier2 ; rdf:predicate gvc:producesProduct ; rdf:object ex:hs848620 ; gvc:marketShare 40.0 ; core:tier "T3" ; core:source "example" .
+ex:share3 a rdf:Statement ; rdf:subject ex:Supplier2 ; rdf:predicate gvc:producesProduct ; rdf:object ex:hs848690 ; gvc:marketShare 5.0 ; core:tier "T3" ; core:source "example" .
+ex:Buyer a gvc:Company ; core:label "Buyer" ; intl:isHeadquarteredIn ex:CountryB .
+ex:Fab a gvc:Company ; core:label "Fab" ; intl:isHeadquarteredIn ex:CountryB .
+ex:Holder1 a intl:SanctionedEntity ; core:label "Holder 1" ; intl:isHeadquarteredIn ex:CountryB ; intl:owns ex:Middle .
+ex:Holder2 a intl:SanctionedEntity ; core:label "Holder 2" ; intl:isHeadquarteredIn ex:CountryB .
+ex:Holder3 a intl:SanctionedEntity ; core:label "Holder 3" .
+ex:Middle a gvc:Company ; core:label "Middle" ; intl:owns ex:Buyer .
+ex:ListedMaker a gvc:Company , intl:SanctionedEntity ; core:label "Listed maker" ; intl:isHeadquarteredIn ex:CountryB ; bridge:affects ex:supply2 .
+ex:Authority a core:Organization ; core:label "Authority" .
+ex:own1 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder1 ; intl:hasOwnedOrganization ex:Buyer ; intl:ownershipPct 30.0 .
+ex:own2 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder2 ; intl:hasOwnedOrganization ex:Buyer ; intl:ownershipPct 25.0 .
+ex:own3 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder1 ; intl:hasOwnedOrganization ex:Buyer ; intl:ownershipPct 30.0 .   # the holding of own1, from another source
+ex:own4 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder2 ; intl:hasOwnedOrganization ex:Fab ; intl:ownershipPct 60.0 ; core:validFrom "2010-01-01"^^xsd:date ; core:validTo "2015-12-31"^^xsd:date .   # a holding that was reduced
+ex:own5 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder2 ; intl:hasOwnedOrganization ex:Fab ; intl:ownershipPct 5.0 ; core:validFrom "2016-01-01"^^xsd:date .
+ex:own6 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder3 ; intl:hasOwnedOrganization ex:Fab ; intl:ownershipPct 70.0 .   # an owner whose listing has ended
+
+# Measures and listings
+ex:Program a intl:FinancialSanction ; core:canonicalId "example:program" ; intl:sanctionDate "2016-05-01"^^xsd:date ; core:validFrom "2016-05-01"^^xsd:date ; core:validTo "2022-12-31"^^xsd:date .
+ex:Order a intl:FinancialSanction ; core:canonicalId "example:order" ; intl:sanctionDate "2020-06-01"^^xsd:date ; core:validFrom "2020-06-01"^^xsd:date .
+ex:OldProgram a intl:FinancialSanction ; core:canonicalId "example:old" ; intl:sanctionDate "2005-01-01"^^xsd:date ; core:validFrom "2005-01-01"^^xsd:date ; core:validTo "2010-12-31"^^xsd:date .
+ex:Ban a intl:FinancialSanction ; core:canonicalId "example:ban" ; intl:sanctionDate "2023-07-01"^^xsd:date ; core:validFrom "2023-07-01"^^xsd:date ; core:isAssociatedWith ex:event2 .
+ex:listing1 a intl:SanctionListing ; intl:listsOrganization ex:Holder1 ; intl:isBasedOnMeasure ex:Program ; intl:isIssuedBy ex:Authority ; core:validFrom "2016-05-01"^^xsd:date ; core:source "example" .
+ex:listing2 a intl:SanctionListing ; intl:listsOrganization ex:Holder2 ; intl:isBasedOnMeasure ex:Order ; intl:isIssuedBy ex:Authority ; core:validFrom "2020-06-01"^^xsd:date ; core:source "example" .
+ex:listing3 a intl:SanctionListing ; intl:listsOrganization ex:ListedMaker ; intl:isBasedOnMeasure ex:Order ; intl:isIssuedBy ex:Authority ; core:validFrom "2021-02-01"^^xsd:date ; core:source "example" .
+ex:listing4 a intl:SanctionListing ; intl:listsOrganization ex:Holder3 ; intl:isBasedOnMeasure ex:OldProgram ; intl:isIssuedBy ex:Authority ; core:validFrom "2005-01-01"^^xsd:date ; core:validTo "2010-12-31"^^xsd:date ; core:source "example" .
+
+# Supply
+ex:supply1 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier1 ; gvc:hasCustomer ex:Buyer ; gvc:hasSuppliedProduct ex:hs848620 ; bridge:hasSuppliedControlledItem ex:2A000.b .
+ex:supply2 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier1 ; gvc:hasCustomer ex:ListedMaker ; gvc:hasSuppliedProduct ex:hs848620 ; bridge:hasSuppliedControlledItem ex:2A000.a .
+ex:supply3 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier2 ; gvc:hasCustomer ex:Fab ; gvc:hasSuppliedProduct ex:hs848620 ; bridge:hasSuppliedControlledItem ex:2A000.a .
+ex:Supplier1 gvc:suppliesViaReroute ex:Supplier2 , ex:Supplier3 .   # Supplier 3 is in the same country, so this is no route through a third one
+ex:Supplier3 gvc:suppliesViaReroute ex:Supplier2 .
+ex:dependency1 a gvc:Dependency ; gvc:hasDependentActor ex:Fab ; gvc:dependsOnSupplier ex:Supplier2 ; gvc:dependsOnProduct ex:hs848620 ; gvc:hhi 1.0 ; bridge:exposes ex:risk1 .
+ex:dependency2 a gvc:Dependency ; gvc:hasDependentActor ex:Buyer ; gvc:dependsOnSupplier ex:Supplier1 ; gvc:dependsOnProduct ex:hs848620 ; gvc:hhi 0.3 .
+ex:dependency3 a gvc:Dependency ; gvc:hasDependentActor ex:Middle ; gvc:dependsOnSupplier ex:Supplier1 ; gvc:dependsOnProduct ex:hs848620 ; gvc:hhi 1.0 .
+ex:risk1 a gvc:RiskNode ; core:label "Single supplier" .
+
+# Trade and events
+ex:flow1 a gvc:TradeFlow ; gvc:originatesFromCountry ex:CountryA ; gvc:isDestinedForCountry ex:CountryB ; gvc:tradesProduct ex:hs848620 ; gvc:tradeValueUSD 900.0 ; core:validFrom "2018-01-01"^^xsd:date .
+ex:flow2 a gvc:TradeFlow ; gvc:originatesFromCountry ex:CountryA ; gvc:isDestinedForCountry ex:CountryB ; gvc:tradesProduct ex:hs848620 ; gvc:tradeValueUSD 300.0 ; core:validFrom "2021-01-01"^^xsd:date .
+ex:flow3 a gvc:TradeFlow ; gvc:originatesFromCountry ex:CountryC ; gvc:isDestinedForCountry ex:CountryB ; gvc:tradesProduct ex:hs848620 ; gvc:tradeValueUSD 100.0 ; core:validFrom "2021-01-01"^^xsd:date .
+ex:flow4 a gvc:TradeFlow ; gvc:originatesFromCountry ex:CountryC ; gvc:isDestinedForCountry ex:CountryB ; gvc:tradesProduct ex:hs848620 ; gvc:tradeValueUSD 200.0 ; core:validFrom "2021-07-01"^^xsd:date .
+ex:flow5 a gvc:TradeFlow ; gvc:originatesFromCountry ex:CountryC ; gvc:isDestinedForCountry ex:CountryB ; gvc:tradesProduct ex:hs848690 ; gvc:tradeValueUSD 50.0 ; core:validFrom "2021-01-01"^^xsd:date .
+ex:flow6 a gvc:TradeFlow ; gvc:originatesFromCountry ex:CountryC ; gvc:isDestinedForCountry ex:CountryB ; gvc:tradesProduct ex:hs848640 ; gvc:tradeValueUSD 70.0 ; core:validFrom "2021-01-01"^^xsd:date .
+ex:event1 a intl:GeopoliticalEvent ; intl:eventDate "2020-06-01"^^xsd:date ; core:isAssociatedWith ex:Order ; bridge:disrupts ex:flow1 , ex:flow2 .
+ex:event2 a intl:GeopoliticalEvent ; intl:eventDate "2023-07-01"^^xsd:date .
+ex:statement1 a rdf:Statement ; rdf:subject ex:event1 ; rdf:predicate bridge:disrupts ; rdf:object ex:flow2 ; bridge:magnitude -0.67 ; bridge:lag 7 ; core:tier "T1" ; core:source "example" .
+ex:index1 a gvc:PriceIndex ; gvc:isPriceIndexOf ex:hs848620 ; gvc:indexValue 100.0 ; core:validFrom "2020-01-01"^^xsd:date .
+ex:index2 a gvc:PriceIndex ; gvc:isPriceIndexOf ex:hs848620 ; gvc:indexValue 130.0 ; core:validFrom "2020-12-01"^^xsd:date .
+ex:index3 a gvc:PriceIndex ; gvc:isPriceIndexOf ex:hs848620 ; gvc:indexValue 130.0 ; core:validFrom "2021-06-01"^^xsd:date .

@@ -1,0 +1,22 @@
+{
+ "version": "0.9.0",
+ "terms": {
+  "class": 41,
+  "object property": 67,
+  "datatype property": 66,
+  "in use": 174
+ },
+ "deprecated_names": 28,
+ "deprecated_names_with_one_new_name": 28,
+ "without_english_label": [],
+ "without_english_definition": [],
+ "shapes": 56,
+ "statements_only_in_the_merged_file": 0,
+ "statements_only_in_the_modules": 0,
+ "in_two_disjoint_classes": [],
+ "added_contradiction_is_found": true,
+ "documents_equal_the_ontology": {
+  "terms.md": true,
+  "renamed_terms.md": true
+ }
+}

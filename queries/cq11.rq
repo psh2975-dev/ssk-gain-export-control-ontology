@@ -1,0 +1,8 @@
+# Who else produces a product if one supplier is cut off?
+# A company has a different share for each product, so the share is read from the statement that the company produces the product.
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?product ?cutOff ?alternative ?share WHERE {
+  ?cutOff gvc:producesProduct ?product . ?alternative gvc:producesProduct ?product . FILTER(?cutOff != ?alternative)
+  OPTIONAL { ?statement rdf:subject ?alternative ; rdf:predicate gvc:producesProduct ; rdf:object ?product ; gvc:marketShare ?share }
+}

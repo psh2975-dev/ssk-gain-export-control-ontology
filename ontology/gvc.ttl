@@ -1,0 +1,379 @@
+@prefix core: <https://w3id.org/ssk-gain/ontology/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gvc: <https://w3id.org/ssk-gain/ontology/gvc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ssk: <https://w3id.org/ssk-gain/ontology/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gvc:Input a owl:Class ;
+    rdfs:label "Input"@en,
+        "투입재"@ko ;
+    rdfs:comment "Process input in the sense of the ETO Supply Chain Explorer (materials and process inputs)."@en,
+        "ETO Supply Chain Explorer 의 input(소재·공정 투입)."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:subClassOf core:Product .
+
+gvc:RiskNode a owl:Class ;
+    rdfs:label "RiskNode"@en,
+        "위험노드"@ko ;
+    rdfs:comment "Exposure target where geopolitical and concentration risk combine (firm, product, route or region). Object of exposes."@en,
+        "지정학·집중 위험이 결합되는 노출 대상(기업·품목·경로·지역). exposes 의 대상."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:subClassOf core:Entity .
+
+gvc:customer a owl:ObjectProperty ;
+    rdfs:label "customer"@en,
+        "수요자"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:hasCustomer."@en,
+        "폐기: gvc:hasCustomer 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:hasCustomer .
+
+gvc:dependentActor a owl:ObjectProperty ;
+    rdfs:label "dependentActor"@en,
+        "의존주체"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:hasDependentActor."@en,
+        "폐기: gvc:hasDependentActor 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:hasDependentActor .
+
+gvc:dependsOnProduct a owl:ObjectProperty ;
+    rdfs:label "dependsOnProduct"@en,
+        "(의존 관계)가 (품목)에 의존한다"@ko,
+        "의존품목"@ko ;
+    rdfs:comment "Product depended upon."@en,
+        "의존 대상 품목."@ko ;
+    rdfs:domain gvc:Dependency ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Product .
+
+gvc:dependsOnSupplier a owl:ObjectProperty ;
+    rdfs:label "dependsOnSupplier"@en,
+        "(의존 관계)가 (공급 기업)에 의존한다"@ko,
+        "의존공급원"@ko ;
+    rdfs:comment "Supplier organization depended upon."@en,
+        "의존 대상 공급원 조직."@ko ;
+    rdfs:domain gvc:Dependency ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Organization .
+
+gvc:directlySupplies a owl:ObjectProperty ;
+    rdfs:label "directlySupplies"@en,
+        "(기업)이 (기업)에 직접 공급한다"@ko,
+        "직접공급"@ko ;
+    rdfs:comment "Direct supply (first-tier trade)."@en,
+        "직접 공급(1차 거래)."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Organization ;
+    rdfs:subPropertyOf gvc:supplies .
+
+gvc:disclosureResolution a owl:DatatypeProperty ;
+    rdfs:label "disclosureResolution"@en,
+        "공시해상도"@ko ;
+    rdfs:comment "How detailed the disclosures behind the record are. Disclosure rules differ by country, so records from different countries are not equally detailed."@en,
+        "기록의 바탕이 된 공시가 얼마나 자세한가. 공시 제도가 나라마다 달라 나라 사이에 자세한 정도가 같지 않다."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range xsd:string .
+
+gvc:flowDestination a owl:ObjectProperty ;
+    rdfs:label "flowDestination"@en,
+        "수입국"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:isDestinedForCountry."@en,
+        "폐기: gvc:isDestinedForCountry 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:isDestinedForCountry .
+
+gvc:flowOrigin a owl:ObjectProperty ;
+    rdfs:label "flowOrigin"@en,
+        "수출국"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:originatesFromCountry."@en,
+        "폐기: gvc:originatesFromCountry 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:originatesFromCountry .
+
+gvc:flowProduct a owl:ObjectProperty ;
+    rdfs:label "flowProduct"@en,
+        "무역품목"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:tradesProduct."@en,
+        "폐기: gvc:tradesProduct 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:tradesProduct .
+
+gvc:hhi a owl:DatatypeProperty ;
+    rdfs:label "hhi"@en,
+        "HHI"@ko ;
+    rdfs:comment "Herfindahl-Hirschman index (0 to 1; sum of squared shares). Concentration of dependency or risk."@en,
+        "허핀달-허쉬만 집중지수(0~1, 점유율 제곱합). 의존·위험 집중도."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range xsd:decimal .
+
+gvc:indexValue a owl:DatatypeProperty ;
+    rdfs:label "indexValue"@en,
+        "지수값"@ko ;
+    rdfs:comment "Value of the price index."@en,
+        "가격지수 값."@ko ;
+    rdfs:domain gvc:PriceIndex ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range xsd:decimal .
+
+gvc:indirectlySupplies a owl:ObjectProperty ;
+    rdfs:label "indirectlySupplies"@en,
+        "(기업)이 (기업)에 간접 공급한다"@ko,
+        "간접공급"@ko ;
+    rdfs:comment "Indirect supply (second tier or beyond, or via intermediaries)."@en,
+        "간접 공급(2차+ 또는 경유)."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Organization ;
+    rdfs:subPropertyOf gvc:supplies .
+
+gvc:marketShare a owl:DatatypeProperty ;
+    rdfs:label "marketShare"@en,
+        "시장점유율"@ko ;
+    rdfs:comment "Market share in percent (0 to 100), for example ETO share_provided. A share belongs to one product, so it is given on the statement (rdf:Statement) that the firm produces the product, not on the firm alone."@en,
+        "독점도 지표 시장점유율(%). ETO share_provided 등. 0~100. 점유율은 품목마다 다르므로 기업이 아니라 그 품목을 생산한다는 진술(rdf:Statement)에 적는다."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range xsd:decimal .
+
+gvc:oemSupplies a owl:ObjectProperty ;
+    rdfs:label "oemSupplies"@en,
+        "(기업)이 (기업)에 OEM 으로 공급한다"@ko,
+        "OEM공급"@ko ;
+    rdfs:comment "OEM supply (original equipment manufacturing)."@en,
+        "OEM 공급(주문자상표부착)."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Organization ;
+    rdfs:subPropertyOf gvc:supplies .
+
+gvc:priceOf a owl:ObjectProperty ;
+    rdfs:label "priceOf"@en,
+        "가격대상"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:isPriceIndexOf."@en,
+        "폐기: gvc:isPriceIndexOf 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:isPriceIndexOf .
+
+gvc:producesProduct a owl:ObjectProperty ;
+    rdfs:label "producesProduct"@en,
+        "(기업)이 (품목)을 생산한다"@ko,
+        "생산품목"@ko ;
+    rdfs:comment "Product the firm produces."@en,
+        "기업이 생산하는 품목."@ko ;
+    rdfs:domain gvc:Company ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Product .
+
+gvc:providesInput a owl:ObjectProperty ;
+    rdfs:label "providesInput"@en,
+        "(기업·나라)가 (투입물)을 공급한다"@ko,
+        "투입공급"@ko ;
+    rdfs:comment "A firm or a country provides a specific input or equipment (ETO PROVIDES, with a share percentage). ETO providers include both firms and countries (a country row is the combined share of that country's firms). Edges carry providerType (organization | country)."@en,
+        "기업 또는 나라가 특정 투입재·장비를 공급함(ETO PROVIDES, share% 동반). ETO 의 공급자(provider)는 기업과 나라를 함께 포함한다(나라 단위 행 = 그 나라 기업 전체의 공급 비중). 간선의 providerType(organization | country)으로 구분한다."@ko ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( gvc:Company core:Country gvc:UnattributedProviderGroup ) ] ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Product .
+
+gvc:reroutedSupplies a owl:ObjectProperty ;
+    rdfs:label "reroutedSupplies"@en,
+        "우회공급"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:suppliesViaReroute."@en,
+        "폐기: gvc:suppliesViaReroute 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:suppliesViaReroute .
+
+gvc:supplier a owl:ObjectProperty ;
+    rdfs:label "supplier"@en,
+        "공급자"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:hasSupplier."@en,
+        "폐기: gvc:hasSupplier 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:hasSupplier .
+
+gvc:suppliesProduct a owl:ObjectProperty ;
+    rdfs:label "suppliesProduct"@en,
+        "공급품목"@ko ;
+    rdfs:comment "Deprecated: renamed to gvc:hasSuppliedProduct."@en,
+        "폐기: gvc:hasSuppliedProduct 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    owl:deprecated true ;
+    owl:equivalentProperty gvc:hasSuppliedProduct .
+
+gvc:tradeQuantity a owl:DatatypeProperty ;
+    rdfs:label "tradeQuantity"@en,
+        "무역수량"@ko ;
+    rdfs:comment "Quantity of the trade flow."@en,
+        "무역흐름 수량."@ko ;
+    rdfs:domain gvc:TradeFlow ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range xsd:decimal .
+
+gvc:tradeValueUSD a owl:DatatypeProperty ;
+    rdfs:label "tradeValueUSD"@en,
+        "무역액USD"@ko ;
+    rdfs:comment "Value of the trade flow in USD."@en,
+        "무역흐름 금액(USD)."@ko ;
+    rdfs:domain gvc:TradeFlow ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range xsd:decimal .
+
+gvc:UnattributedProviderGroup a owl:Class ;
+    rdfs:label "Unattributed provider group"@en,
+        "귀속 미상 공급자 묶음"@ko ;
+    rdfs:comment "The 'Various companies', 'Various countries' and 2022-edition 'Various' rows of the ETO provider table. They pool several companies or countries, so the supply cannot be attributed to one. Disjoint with gvc:Company and core:Country so that they are never counted as a company or a country."@en,
+        "ETO 공급자 표의 「Various companies」·「Various countries」·2022 판 「Various」. 여러 기업이나 나라를 한데 적은 줄이라 어느 기업·나라의 공급인지 가를 수 없다. 기업·나라로 세지 않도록 gvc:Company·core:Country 와 겹치지 않는다."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:subClassOf core:Entity ;
+    owl:disjointWith core:Country,
+        gvc:Company .
+
+gvc:hasCustomer a owl:ObjectProperty ;
+    rdfs:label "has customer"@en,
+        "(공급관계)가 (기업)을 수요자로 가진다"@ko ;
+    rdfs:comment "Customer side of a supply relation, an organization."@en,
+        "공급관계의 수요 측 조직."@ko ;
+    rdfs:domain gvc:SupplyEdge ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Organization .
+
+gvc:hasDependentActor a owl:ObjectProperty ;
+    rdfs:label "has dependent actor"@en,
+        "(의존 관계)가 (기업·국가)를 의존 주체로 가진다"@ko ;
+    rdfs:comment "Actor that depends (firm or country)."@en,
+        "의존하는 주체(기업·국가)."@ko ;
+    rdfs:domain gvc:Dependency ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Entity .
+
+gvc:hasSuppliedProduct a owl:ObjectProperty ;
+    rdfs:label "has supplied product"@en,
+        "(공급관계)가 (품목)을 공급 품목으로 가진다"@ko ;
+    rdfs:comment "Product of the supply relation."@en,
+        "공급관계의 대상 품목."@ko ;
+    rdfs:domain gvc:SupplyEdge ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Product .
+
+gvc:hasSupplier a owl:ObjectProperty ;
+    rdfs:label "has supplier"@en,
+        "(공급관계)가 (기업)을 공급자로 가진다"@ko ;
+    rdfs:comment "Supplier side of a supply relation, an organization."@en,
+        "공급관계의 공급 측 조직."@ko ;
+    rdfs:domain gvc:SupplyEdge ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Organization .
+
+gvc:isDestinedForCountry a owl:ObjectProperty ;
+    rdfs:label "is destined for country"@en,
+        "(교역 흐름)이 (나라)로 간다"@ko ;
+    rdfs:comment "Importing (destination) country of the trade flow."@en,
+        "무역흐름의 수입(도착)국."@ko ;
+    rdfs:domain gvc:TradeFlow ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Country .
+
+gvc:isPriceIndexOf a owl:ObjectProperty ;
+    rdfs:label "is price index of"@en,
+        "(가격지수)가 (품목)의 가격을 나타낸다"@ko ;
+    rdfs:comment "Product the price index refers to."@en,
+        "가격지수가 가리키는 품목."@ko ;
+    rdfs:domain gvc:PriceIndex ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Product .
+
+gvc:originatesFromCountry a owl:ObjectProperty ;
+    rdfs:label "originates from country"@en,
+        "(교역 흐름)이 (나라)에서 출발한다"@ko ;
+    rdfs:comment "Exporting (origin) country of the trade flow."@en,
+        "무역흐름의 수출(원산)국."@ko ;
+    rdfs:domain gvc:TradeFlow ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Country .
+
+gvc:suppliesViaReroute a owl:ObjectProperty ;
+    rdfs:label "supplies via reroute"@en,
+        "(기업)이 (기업)에 우회해 공급한다"@ko ;
+    rdfs:comment "Rerouted supply (via third countries or intermediaries); a circumvention screening signal."@en,
+        "우회 공급(제3국·경유 우회). 우회 스크리닝 신호."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Organization ;
+    rdfs:subPropertyOf gvc:supplies .
+
+gvc:tradesProduct a owl:ObjectProperty ;
+    rdfs:label "trades product"@en,
+        "(교역 흐름)이 (품목)을 거래한다"@ko ;
+    rdfs:comment "Product (HS) of the trade flow."@en,
+        "무역흐름의 대상 품목(HS)."@ko ;
+    rdfs:domain gvc:TradeFlow ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Product .
+
+gvc:PriceIndex a owl:Class ;
+    rdfs:label "PriceIndex"@en,
+        "가격지수"@ko ;
+    rdfs:comment "Price index time series for memory products (for example the ECOS DRAM export price index)."@en,
+        "메모리 가격 시계열 지수(ECOS D램 수출물가지수 등)."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:subClassOf core:Entity .
+
+gvc:Company a owl:Class ;
+    rdfs:label "Company"@en,
+        "기업"@ko ;
+    rdfs:comment "Firm as a supply chain actor. Subclass of core:Organization. A firm that is also a sanctioned entity (intl:SanctionedEntity) is written as one resource with both types, or as two resources that are matched by their LEI."@en,
+        "공급사슬 행위자로서의 기업. core:Organization 의 하위. 제재 대상(intl:SanctionedEntity)이기도 한 기업은 두 유형을 함께 가진 자원 하나로 적거나, LEI 로 맞추는 자원 둘로 적는다."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:subClassOf core:Organization .
+
+gvc:Dependency a owl:Class ;
+    rdfs:label "Dependency"@en,
+        "의존관계"@ko ;
+    rdfs:comment "Reified dependency of an actor on a product or supplier (single-sourcing, high concentration), carrying an HHI value. Subject of exposes."@en,
+        "특정 품목·공급원에 대한 의존(단일의존·고집중) reification. HHI 보유. exposes 의 주체."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:subClassOf core:Entity .
+
+gvc:SupplyEdge a owl:Class ;
+    rdfs:label "SupplyEdge"@en,
+        "공급관계"@ko ;
+    rdfs:comment "Reified organization-to-organization supply relation carrying direction, time and confidence. Transaction values are not assigned for lack of disclosure; only direction and existence. Object of affects. Supplier and customer are core:Organization."@en,
+        "조직→조직 공급관계의 reification 노드(방향성·시점·신뢰도 보유). 거래액은 공시 부재로 미부여(방향성·존재성만). affects 의 대상. 공급자·수요자는 core:Organization."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:subClassOf core:Entity .
+
+gvc:supplies a owl:ObjectProperty ;
+    rdfs:label "supplies"@en,
+        "(기업)이 (기업)에 공급한다"@ko,
+        "공급"@ko ;
+    rdfs:comment "Organization-to-organization supply (the superproperty of the supply family); named counterparties from DART business reports. Endpoints are core:Organization, including universities, research institutes and government bodies besides firms. For firm-only analysis, filter endpoints whose core:organizationType is Corporation."@en,
+        "조직→조직 공급(상위 공급 관계). DART 사업의 내용 실명 거래처. 끝점은 core:Organization(기업 밖 대학·연구소·정부 기관 포함). 기업만 볼 때는 core:organizationType 이 Corporation 인 끝점으로 거른다."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Organization .
+
+gvc:TradeFlow a owl:Class ;
+    rdfs:label "TradeFlow"@en,
+        "무역흐름"@ko ;
+    rdfs:comment "Reified country-to-country trade flow per product (HS code, value, quantity), built from UN Comtrade and BACI. Object of disrupts."@en,
+        "국가→국가 품목별 무역 흐름(HS·금액·수량) reification 노드. Comtrade·BACI 기반. disrupts 의 대상."@ko ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:subClassOf core:Entity .
+
+ssk:gvc a owl:Ontology ;
+    dcterms:title "SSK-GAIN export control ontology: gvc module (companies, supply and trade)"@en,
+        "SSK 온톨로지: gvc 모듈 (반도체 소부장 GVC)"@ko ;
+    owl:imports ssk:core ;
+    owl:versionInfo "0.9.0" .
+

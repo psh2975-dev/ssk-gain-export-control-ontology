@@ -1,0 +1,7 @@
+# How many listings took effect from 2018 on, compared with 2008 to 2017?
+PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+SELECT ?period (COUNT(DISTINCT ?listing) AS ?listings) WHERE {
+  ?listing a intl:SanctionListing ; core:validFrom ?from . FILTER(YEAR(?from) >= 2008)
+  BIND(IF(YEAR(?from) >= 2018, "2018 on", "2008-2017") AS ?period)
+} GROUP BY ?period

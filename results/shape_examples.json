@@ -1,0 +1,8 @@
+{
+ "shapes": 56,
+ "constraints": 261,
+ "faulty_examples": 153,
+ "examples_with_the_expected_results": 153,
+ "constraints_that_report_a_fault": 261,
+ "constraints_without_an_example": []
+}

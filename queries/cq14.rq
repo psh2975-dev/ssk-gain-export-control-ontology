@@ -1,0 +1,10 @@
+# Which measures are in force on a given day? The day is set in BIND.
+PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?measure ?from WHERE {
+  BIND("2024-01-01"^^xsd:date AS ?day)
+  VALUES ?class { intl:Sanction intl:FinancialSanction intl:TechTransferBan intl:InvestmentRestriction intl:ExportControl intl:TradeMeasure }
+  ?measure a ?class ; core:validFrom ?from . FILTER(?from <= ?day)
+  FILTER NOT EXISTS { ?measure core:validTo ?to . FILTER(?to < ?day) }
+}

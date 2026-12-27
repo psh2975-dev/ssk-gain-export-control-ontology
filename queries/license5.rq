@@ -1,0 +1,9 @@
+# Which requirements give their destinations in words, without a Country Chart column that decides?
+# This includes a requirement whose column comes with a special provision for some countries.
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT DISTINCT ?eccn ?reason ?text WHERE {
+  ?row bridge:restricts ?eccn ; intl:destinationText ?text . FILTER NOT EXISTS { ?row intl:usesCountryChartColumn ?column }
+  # The reason is a code, or the wording of a reason that has no code.
+  OPTIONAL { ?row intl:appliesForReason ?code } OPTIONAL { ?row intl:reasonLabel ?wording } BIND(COALESCE(?code, ?wording, "not stated") AS ?reason)
+}

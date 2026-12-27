@@ -1,0 +1,482 @@
+@prefix core: <https://w3id.org/ssk-gain/ontology/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ssk: <https://w3id.org/ssk-gain/ontology/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+core:Component a owl:Class ;
+    rdfs:label "Component"@en,
+        "부품"@ko ;
+    rdfs:comment "Semiconductor components and memory (HS 8541, 8542). Subclass of Product."@en,
+        "반도체 부품·메모리 등 (HS 8541·8542). Product의 하위."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Product .
+
+core:Equipment a owl:Class ;
+    rdfs:label "Equipment"@en,
+        "장비"@ko ;
+    rdfs:comment "Semiconductor manufacturing equipment (HS 8486). Subclass of Product."@en,
+        "반도체 제조장비 (HS 8486). Product의 하위."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Product .
+
+core:Material a owl:Class ;
+    rdfs:label "Material"@en,
+        "소재"@ko ;
+    rdfs:comment "Semiconductor materials (HS 2804, 2811, 3707). Subclass of Product."@en,
+        "반도체 소재 (HS 2804·2811·3707). Product의 하위."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Product .
+
+core:Person a owl:Class ;
+    rdfs:label "Person"@en,
+        "개인"@ko ;
+    rdfs:comment "A natural person. Used when the defendant or respondent of an enforcement case, or the exporter, intermediary or end user of an export route, is an individual rather than a legal entity. No standard identifier exists, so a curation key serves as a provisional identifier (core:identifierStatus provisional). The name is not an identity criterion."@en,
+        "자연인. 집행 사건의 피고·처분 대상이나 수출 경로의 수출자·중개자·최종 사용자가 법인이 아닌 개인일 때 쓴다. 표준 식별자가 없으므로 큐레이션 키를 잠정 식별자로 둔다(core:identifierStatus provisional). 이름은 동일성 기준이 아니다."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Entity ;
+    owl:disjointWith core:Country,
+        core:Event,
+        core:Location,
+        core:Organization,
+        core:Policy,
+        core:Product .
+
+core:alternateId a owl:DatatypeProperty ;
+    rdfs:label "alternateId"@en,
+        "별칭식별자"@ko ;
+    rdfs:comment "Secondary identifier that is not the canonical one. It preserves the source key from before a merge so that provenance remains traceable, and it is not used to decide identity."@en,
+        "정준 식별자가 아닌 보조 식별자. 병합 이전의 소스 키를 보존해 추적을 가능하게 하되, 동일성 판단에는 쓰지 않는다."@ko ;
+    rdfs:domain core:Entity ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:associatedWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "associatedWith"@en,
+        "연관"@ko ;
+    rdfs:comment "Deprecated: renamed to core:isAssociatedWith."@en,
+        "폐기: core:isAssociatedWith 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    owl:deprecated true ;
+    owl:equivalentProperty core:isAssociatedWith .
+
+core:canonicalId a owl:DatatypeProperty ;
+    rdfs:label "canonicalId"@en,
+        "정규식별자"@ko ;
+    rdfs:comment "Canonical identifier of an entity (the generic slot for the canonical-identifier scheme)."@en,
+        "엔티티 정규 식별자(접점 명세 canonical_id 규칙의 일반 슬롯)."@ko ;
+    rdfs:domain core:Entity ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:collectedDate a owl:DatatypeProperty ;
+    rdfs:label "collectedDate"@en,
+        "수집일"@ko ;
+    rdfs:comment "Date the record was collected; reproducibility and lineage tag."@en,
+        "데이터 수집일. 재현성·계보 태그."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf prov:generatedAtTime .
+
+core:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en,
+        "신뢰도"@ko ;
+    rdfs:comment "Confidence of the record or triple, from 0 to 1. The ontology sets no cut-off."@en,
+        "기록이나 트리플의 신뢰도(0~1). 어느 값부터 쓸지는 온톨로지가 정하지 않는다."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:decimal .
+
+core:correspondsToHSCode a owl:ObjectProperty ;
+    rdfs:label "correspondsToHSCode"@en,
+        "HS판대응"@ko ;
+    rdfs:comment "The HS2017 commodity to which an HS2022 commodity corresponds in the UNSD 'HS2022 to HS2017' correlation table (both six-digit subheadings). The relationship type is recorded in intl:correspondenceRelationship (1:1, 1:n, n:1, n:n) and the edition of the correlation table in core:source. Subproperty of skos:mappingRelation."@en,
+        "HS2022 품목이 UNSD 「HS2022 to HS2017」 상관표에서 대응되는 HS2017 품목(둘 다 6자리 소호). 관계 유형은 intl:correspondenceRelationship(1:1·1:n·n:1·n:n), 상관표 판은 core:source. skos:mappingRelation 의 하위 속성."@ko ;
+    rdfs:domain core:Product ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range core:Product ;
+    rdfs:subPropertyOf skos:mappingRelation .
+
+core:coverageEnd a owl:DatatypeProperty ;
+    rdfs:label "coverageEnd"@en,
+        "커버리지종료"@ko ;
+    rdfs:comment "End year of the period for which the source was collected."@en,
+        "이 출처를 수집한 대상 기간의 종료 연도."@ko ;
+    rdfs:domain core:SourceCoverage ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:gYear .
+
+core:coverageStart a owl:DatatypeProperty ;
+    rdfs:label "coverageStart"@en,
+        "커버리지시작"@ko ;
+    rdfs:comment "Start year of the period for which the source was collected."@en,
+        "이 출처를 수집한 대상 기간의 시작 연도."@ko ;
+    rdfs:domain core:SourceCoverage ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:gYear .
+
+core:declaresCoverage a owl:ObjectProperty ;
+    rdfs:label "declaresCoverage"@en,
+        "(자료)가 (출처별 범위)를 선언한다"@ko,
+        "커버리지선언"@ko ;
+    rdfs:comment "Links a dataset or module to its per-source coverage declaration."@en,
+        "데이터셋/모듈이 소스별 커버리지 선언을 갖는다."@ko ;
+    rdfs:domain core:Entity ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range core:SourceCoverage .
+
+core:endYear a owl:DatatypeProperty ;
+    rdfs:label "endYear"@en,
+        "종료연도"@ko ;
+    rdfs:comment "End year of the relation."@en,
+        "관계 종료 연도."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:gYear .
+
+core:evidenceType a owl:DatatypeProperty ;
+    rdfs:label "evidenceType"@en,
+        "근거유형"@ko ;
+    rdfs:comment "Distinguishes observed from inferred evidence; uncertainty tag."@en,
+        "관측(observed) vs 추론(inferred) 구분, 불확실성 태그."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:hasBroaderHSCode a owl:ObjectProperty ;
+    rdfs:label "has broader HS code"@en,
+        "(HS 품목)이 (상위 HS 품목) 아래에 든다"@ko ;
+    rdfs:comment "The HS commodity one level above, to which an HS commodity belongs (for example subheading 854231 -> heading 8542). The tail's hsCode equals the leading digits of the head's hsCode and has fewer digits. It is determined by the leading digits of the code within the same HS edition (head and tail have the same hsVersion). Subproperty of skos:broader."@en,
+        "HS 품목이 속하는 한 단계 위 HS 품목(예: 소호 854231 -> 호 8542). 꼬리의 hsCode 는 머리 hsCode 의 앞자리와 같고 자릿수가 더 짧다. 같은 HS 판 안에서 부호의 앞자리로 정해진다(머리와 꼬리의 hsVersion 이 같다). skos:broader 의 하위 속성."@ko ;
+    rdfs:domain core:Product ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range core:Product ;
+    rdfs:subPropertyOf skos:broader .
+
+core:hasIdentifier a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hasIdentifier"@en,
+        "(개체)가 (식별자)를 가진다"@ko,
+        "식별자보유"@ko ;
+    rdfs:comment "The standard identifier an entity bears. The property is inverse functional, so two entities pointing at the same identifier individual are the same entity. This axis is the logical warrant for the cross-domain join."@en,
+        "엔티티가 보유한 표준 식별자. 역함수적이므로 같은 식별자 개체를 가리키는 두 엔티티는 동일하다. 이 연결이 교차 도메인 결합의 논리적 근거다."@ko ;
+    rdfs:domain core:Entity ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range core:Identifier .
+
+core:hasTemporalScope a owl:ObjectProperty ;
+    rdfs:label "hasTemporalScope"@en,
+        "(개체)가 (시간 범위)를 가진다"@ko,
+        "시간범위가짐"@ko ;
+    rdfs:comment "Links an entity or relation to its validity interval."@en,
+        "엔티티/관계의 유효 시간범위 연결."@ko ;
+    rdfs:domain core:Entity ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range core:TemporalScope .
+
+core:hsCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "hsCode"@en,
+        "HS코드"@ko ;
+    rdfs:comment "WCO HS code; canonical product identifier (six digits, HS10 where finer)."@en,
+        "WCO HS code. 품목 canonical_id(6자리), 정밀은 HS10."@ko ;
+    rdfs:domain core:Product ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:identifierScheme a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "identifierScheme"@en,
+        "식별체계"@ko ;
+    rdfs:comment "The registry scheme that issued the identifier (LEI, ISO 3166-1 alpha-3, HS, Wikidata)."@en,
+        "식별자를 발급한 등록 체계(LEI·ISO3166-1-alpha-3·HS·Wikidata)."@ko ;
+    rdfs:domain core:Identifier ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:identifierStatus a owl:DatatypeProperty ;
+    rdfs:label "identifierStatus"@en,
+        "식별자상태"@ko ;
+    rdfs:comment "Warrant of the canonical identifier: authoritative for a standard register (LEI, ISO, HS), provisional for a curation key where no standard identifier exists."@en,
+        "정준 식별자의 근거. authoritative=표준 등록부(LEI·ISO·HS), provisional=큐레이션 키(표준 식별자 미보유)."@ko ;
+    rdfs:domain core:Entity ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:identifierValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "identifierValue"@en,
+        "식별자값"@ko ;
+    rdfs:comment "The string value of the identifier. The pair of scheme and value determines the identifier individual."@en,
+        "식별자의 문자열 값. 체계와 값의 쌍이 식별자 개체를 결정한다."@ko ;
+    rdfs:domain core:Identifier ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:isoAlpha3 a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "isoAlpha3"@en,
+        "ISO3166-1 alpha-3"@ko ;
+    rdfs:comment "ISO 3166-1 alpha-3 country code (KOR, USA, CHN, JPN, NLD); canonical identifier."@en,
+        "국가 ISO 3166-1 alpha-3 코드(KOR·USA·CHN·JPN·NLD). canonical_id."@ko ;
+    rdfs:domain core:Country ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:label a owl:DatatypeProperty ;
+    rdfs:label "name"@en,
+        "명칭"@ko ;
+    rdfs:comment "Display name of the entity (including the source surface form)."@en,
+        "엔티티 표기명(추출 원문 표면형 포함)."@ko ;
+    rdfs:domain core:Entity ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:lei a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "lei"@en,
+        "LEI"@ko ;
+    rdfs:comment "GLEIF Legal Entity Identifier (ISO 17442, 20 characters); canonical firm identifier."@en,
+        "GLEIF Legal Entity Identifier (ISO 17442, 20자). 기업 canonical_id."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:observedCount a owl:DatatypeProperty ;
+    rdfs:label "observedCount"@en,
+        "관측수"@ko ;
+    rdfs:comment "Number of records found in the source for the coverage period. A low number or zero means that the source was searched and holds few or no records. It does not show that nothing exists outside the source."@en,
+        "대상 기간에 그 출처에서 찾은 기록의 수. 적거나 0 이면 출처를 찾아보았으나 기록이 적거나 없다는 뜻이다. 출처 밖에도 없다는 뜻은 아니다."@ko ;
+    rdfs:domain core:SourceCoverage ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:integer .
+
+core:organizationType a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "organization type"@en,
+        "조직 유형"@ko ;
+    rdfs:comment "Type of organization. Values are schema.org Organization subtype names as written (https://schema.org/Organization, More specific Types): Corporation | GovernmentOrganization | NGO | ResearchOrganization | EducationalOrganization, or Undetermined. State-owned enterprises are Corporation; ownership is expressed separately. Firm-only analyses use Corporation and count undetermined separately."@en,
+        "조직의 유형. 값은 schema.org Organization 의 하위 유형 이름 그대로(https://schema.org/Organization 「More specific Types」): Corporation | GovernmentOrganization | NGO | ResearchOrganization | EducationalOrganization, 정하지 못하면 Undetermined. 국유 기업은 Corporation(소유는 소유 관계로 따로 나타남). 회사만 분석은 Corporation 만 쓰고 Undetermined 는 따로 센다."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:organizationTypeBasis a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "organization type basis"@en,
+        "조직 유형 근거"@ko ;
+    rdfs:comment "Where core:organizationType was decided: the stage and its evidence (GLEIF EntityCategory, ETO providerType, judgment by a person, name rule, Wikidata P31). A type requires a basis."@en,
+        "core:organizationType 을 어디서 정했는지(정하는 단계 이름과 근거: GLEIF EntityCategory, ETO providerType, 사람의 판정, 이름 규칙, Wikidata P31). 유형이 있으면 근거도 있어야 한다."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:recordOf a owl:ObjectProperty ;
+    rdfs:label "recordOf"@en,
+        "레코드대상"@ko ;
+    rdfs:comment "Deprecated: renamed to core:isRecordOf."@en,
+        "폐기: core:isRecordOf 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    owl:deprecated true ;
+    owl:equivalentProperty core:isRecordOf .
+
+core:registrationStatus a owl:DatatypeProperty ;
+    rdfs:label "registrationStatus"@en,
+        "등록상태"@ko ;
+    rdfs:comment "The registration status reported by the issuing registry (ISSUED, LAPSED, RETIRED and the like). Lapsed registrations are common among sanctioned organizations, so currency is recorded separately from the value."@en,
+        "발급 등록부가 보고하는 등록 상태(ISSUED·LAPSED·RETIRED 등). 제재 대상 기업에서 실효 등록이 흔하므로, 식별자의 현재성을 값과 분리해 기록한다."@ko ;
+    rdfs:domain core:Identifier ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:source a owl:DatatypeProperty ;
+    rdfs:label "source"@en,
+        "출처"@ko ;
+    rdfs:comment "Data source name; provenance tag."@en,
+        "데이터 출처(소스명). provenance 태그."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dcterms:source .
+
+core:startYear a owl:DatatypeProperty ;
+    rdfs:label "startYear"@en,
+        "시작연도"@ko ;
+    rdfs:comment "Start year of the relation (temporal vocabulary for supply, contracts and similar)."@en,
+        "관계 시작 연도(공급·계약 등 시간 어휘)."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:gYear .
+
+core:tier a owl:DatatypeProperty ;
+    rdfs:label "tier"@en,
+        "공식성등급"@ko ;
+    rdfs:comment "How official the source is. T1: official sources, that is governments, international organizations, public registers and disclosures required by law. T2: semi-official sources such as exchanges and industry associations. T3: analyses and data compiled by research institutes or other curators. T4: auxiliary sources such as automatically coded news events."@en,
+        "출처의 공식성. T1: 공식 출처(정부, 국제기구, 공적 등록부, 법이 정한 공시). T2: 준공식 출처(거래소, 산업협회 등). T3: 연구기관 등이 분석하거나 정리한 자료. T4: 자동으로 부호화한 뉴스 사건 같은 보조 자료."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:validFrom a owl:DatatypeProperty ;
+    rdfs:label "validFrom"@en,
+        "유효시작"@ko ;
+    rdfs:comment "Start of valid time; used for temporal alignment of all nodes and edges."@en,
+        "valid_time 시작일. 모든 노드/엣지 시점 대조에 사용."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:date .
+
+core:validTo a owl:DatatypeProperty ;
+    rdfs:label "validTo"@en,
+        "유효종료"@ko ;
+    rdfs:comment "End of valid time."@en,
+        "valid_time 종료일."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:date .
+
+core:wikidataQID a owl:DatatypeProperty ;
+    rdfs:label "wikidataQID"@en,
+        "Wikidata QID"@ko ;
+    rdfs:comment "Wikidata QID; fallback identifier for organizations without an LEI, and canonical identifier for spatial nodes."@en,
+        "Wikidata QID. LEI 미매칭 시 기업 fallback 식별자."@ko ;
+    rdfs:domain core:Entity ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range xsd:string .
+
+core:Location a owl:Class ;
+    rdfs:label "Location"@en,
+        "지점"@ko ;
+    rdfs:comment "Geographic location (facility, port, coordinates); basis for GIS spatial joins."@en,
+        "지리적 위치(시설·항만·좌표). GIS 공간조인 기반."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Entity ;
+    owl:disjointWith core:Country,
+        core:Event,
+        core:Organization,
+        core:Policy,
+        core:Product .
+
+core:Record a owl:Class ;
+    rdfs:label "Record"@en,
+        "자료레코드"@ko ;
+    rdfs:comment "A data record left by one source about some domain object. Collection date, source, tier, license and the PROV lineage attach here rather than to the object itself."@en,
+        "어떤 도메인 대상에 관해 한 출처가 남긴 자료 레코드. 수집일·출처·등급·라이선스와 PROV 계보가 여기에 붙는다."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf prov:Entity,
+        core:Entity .
+
+core:TemporalScope a owl:Class ;
+    rdfs:label "TemporalScope"@en,
+        "시간범위"@ko ;
+    rdfs:comment "Reification node expressing a validity interval (valid-time start and end)."@en,
+        "valid_time(시작·종료) 등 시간 유효구간을 표현하는 reification 노드."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf time:TemporalEntity,
+        core:Entity .
+
+core:isAssociatedWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "is associated with"@en,
+        "(사건·정책)이 (사건·정책)과 연관된다(대칭)"@ko ;
+    rdfs:comment "Documented association between a geopolitical event and a policy (sanction, export control, trade measure). Symmetric; carries no causal claim. Example: linking a policy event with the sanction that accompanied it."@en,
+        "지정학 이벤트와 정책(제재·수출통제·무역조치)의 문서화된 연관. 무방향(대칭). 인과 불포함(인과 추정은 별도 분석의 몫). 예: 정책 이벤트와 그에 수반된 제재의 연결."@ko ;
+    rdfs:domain _:cb1bfb1b64dd5a4a1bb4ecf0428601981c62f2a89aa672b9efeb584f7504d75a9b5 ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range _:cb1bfb1b64dd5a4a1bb4ecf0428601981c62f2a89aa672b9efeb584f7504d75a9b5 .
+
+core:isRecordOf a owl:ObjectProperty ;
+    rdfs:label "is record of"@en,
+        "(기록)이 (대상)에 관한 기록이다"@ko ;
+    rdfs:comment "The domain object this record states something about."@en,
+        "이 레코드가 진술하는 도메인 대상."@ko ;
+    rdfs:domain core:Record ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:range core:Entity .
+
+core:Policy a owl:Class ;
+    rdfs:label "Policy"@en,
+        "정책"@ko ;
+    rdfs:comment "Statute or measure of a government or international body; specialized by the international relations module."@en,
+        "정부·국제기구의 법령·조치. 국제관계 모듈이 세분."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Entity ;
+    owl:disjointWith core:Country,
+        core:Event,
+        core:Organization,
+        core:Product .
+
+core:Event a owl:Class ;
+    rdfs:label "Event"@en,
+        "사건"@ko ;
+    rdfs:comment "Occurrence with a time point or interval; specialized by the international relations module as GeopoliticalEvent."@en,
+        "시점·기간을 갖는 사건. 국제관계 모듈이 GeopoliticalEvent로 세분."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Entity ;
+    owl:disjointWith core:Country,
+        core:Organization,
+        core:Product .
+
+core:Identifier a owl:Class ;
+    rdfs:label "Identifier"@en,
+        "식별자"@ko ;
+    rdfs:comment "An identifier issued by a standard registry. It is raised to an individual rather than left as a value, so that identity inference runs over an object property rather than a data property and stays within OWL 2 DL."@en,
+        "표준 등록부가 발급한 식별자. 값이 아니라 개체로 세워, 동일성 추론이 데이터 속성이 아닌 객체 속성 위에서 이루어지게 한다."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Entity .
+
+core:SourceCoverage a owl:Class ;
+    rdfs:label "SourceCoverage"@en,
+        "소스커버리지"@ko ;
+    rdfs:comment "Record of the period for which a source was collected and of how many records it holds. Few records inside the period mean that the source holds few, not that the source was not searched."@en,
+        "한 출처를 수집한 대상 기간과 찾은 기록의 수를 적는 마디. 기간 안의 기록이 적으면 출처에 기록이 적다는 뜻이지, 찾아보지 않았다는 뜻이 아니다."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Entity .
+
+core:Country a owl:Class ;
+    rdfs:label "Country"@en,
+        "국가"@ko ;
+    rdfs:comment "Country or territory, including every destination named in the Commerce Country Chart (for example Macau or Aruba). Canonical identifier: ISO 3166-1 alpha-3, or XKX for Kosovo, which has no ISO code."@en,
+        "나라 또는 지역. 미국 상무부 국가 차트에 적힌 목적지(마카오, 아루바 등)를 모두 포함한다. 기준 식별자는 ISO 3166-1 alpha-3 부호이고, ISO 부호가 없는 코소보는 XKX 를 쓴다."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Entity ;
+    owl:disjointWith core:Product .
+
+core:Organization a owl:Class ;
+    rdfs:label "Organization"@en,
+        "조직"@ko ;
+    rdfs:comment "Legal person, firm or institution. The canonical identifier is the LEI (GLEIF, ISO 17442) where one exists; otherwise the pair of jurisdiction and registration number; failing both, a curation key marked as provisional through core:identifierStatus. A name is not an identity criterion."@en,
+        "법인·기업·기관. 정준 식별자는 LEI(GLEIF, ISO 17442)를 우선한다. LEI 미보유 법인은 관할과 등록번호의 결합을 쓰며, 둘 다 없으면 큐레이션 키를 잠정 식별자로 둔다(core:identifierStatus 로 표시). 이름은 동일성 기준이 아니다."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf org:Organization,
+        core:Entity ;
+    owl:disjointWith core:Country,
+        core:Product .
+
+core:Product a owl:Class ;
+    rdfs:label "Product"@en,
+        "품목"@ko ;
+    rdfs:comment "HS commodity in trade statistics (a position in the commodity classification: two-digit chapter, four-digit heading, six-digit subheading). canonical_id = HS<edition>:<code> (for example HS17:854231; one node per HS edition). Not a direct object of legal control; designated items are represented by intl:ControlledItem."@en,
+        "무역 통계의 HS 품목(상품 분류 위치: 2자리 류·4자리 호·6자리 소호). canonical_id = HS<판>:<부호>(예: HS17:854231, HS 판마다 노드를 따로 둠). 법적 통제의 직접 대상이 아니며, 지정 품목은 intl:ControlledItem 이 표현한다."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf core:Entity .
+
+core:Entity a owl:Class ;
+    rdfs:label "Entity"@en,
+        "엔티티"@ko ;
+    rdfs:comment "Top-level class of every first-class individual in the knowledge graph."@en,
+        "KG의 모든 1급 개체의 최상위 클래스."@ko ;
+    rdfs:isDefinedBy ssk:core ;
+    rdfs:subClassOf owl:Thing .
+
+ssk:core a owl:Ontology ;
+    dcterms:created "2026-08-04"^^xsd:date ;
+    dcterms:title "SSK-GAIN export control ontology: core module (shared classes, identifiers, time)"@en,
+        "SSK 온톨로지: core 모듈 (공유 상위·LEI·시공간)"@ko ;
+    owl:versionInfo "0.9.0" .
+
+_:cb19e296e2d8c9150a2e46fb1fcd3e8aef7bbbf8cf44ef46aadf386bd2507584bbe rdf:first core:Event ;
+    rdf:rest ( core:Policy ) .
+
+_:cb1bfb1b64dd5a4a1bb4ecf0428601981c62f2a89aa672b9efeb584f7504d75a9b5 a owl:Class ;
+    owl:unionOf _:cb19e296e2d8c9150a2e46fb1fcd3e8aef7bbbf8cf44ef46aadf386bd2507584bbe .
+

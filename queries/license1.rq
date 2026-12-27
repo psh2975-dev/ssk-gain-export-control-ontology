@@ -1,0 +1,14 @@
+# Which reasons for control apply to an item? "undetermined" means that the text sets a condition the item number does not settle.
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT DISTINCT ?item ?reason ?covers WHERE {
+  ?row bridge:restricts ?eccn .
+  # The reason is a code, or the wording of a reason that has no code.
+  OPTIONAL { ?row intl:appliesForReason ?code } OPTIONAL { ?row intl:reasonLabel ?wording } BIND(COALESCE(?code, ?wording, "not stated") AS ?reason)
+  # Which rows cover the item? "undetermined": the row states a condition, or covers a part of the item only.
+  { ?row intl:scopeType "entire_entry" . ?item intl:isParagraphOf? ?eccn . BIND("yes" AS ?covers) }
+  UNION { ?row intl:scopeType "sub_items" ; intl:appliesToParagraph ?top . ?item intl:isSubparagraphOf* ?top . BIND("yes" AS ?covers) }
+  UNION { ?row intl:appliesToParagraph ?top . FILTER NOT EXISTS { ?row intl:scopeType "entire_entry" } FILTER NOT EXISTS { ?row intl:scopeType "sub_items" } ?item intl:isSubparagraphOf* ?top . BIND("undetermined" AS ?covers) }
+  UNION { ?row bridge:restricts ?eccn . FILTER NOT EXISTS { ?row intl:scopeType "entire_entry" } FILTER NOT EXISTS { ?row intl:appliesToParagraph ?none } ?item intl:isParagraphOf? ?eccn . BIND("undetermined" AS ?covers) }
+  UNION { ?row intl:appliesToParagraph ?part . ?part (intl:isSubparagraphOf+)|intl:isParagraphOf ?item . BIND("undetermined" AS ?covers) }
+}

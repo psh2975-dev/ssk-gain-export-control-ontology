@@ -1,0 +1,9 @@
+# Is there a route through a third country, and is there trade on it?
+# The trade is that of the country of the intermediate firm, to other countries, in the products of the first firm.
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+SELECT ?origin ?via ?viaCountry ?product ?destination (SUM(?value) AS ?trade) WHERE {
+  ?origin gvc:suppliesViaReroute ?via ; intl:isHeadquarteredIn ?originCountry . ?via intl:isHeadquarteredIn ?viaCountry . FILTER(?viaCountry != ?originCountry)
+  OPTIONAL { ?origin gvc:producesProduct ?product . ?flow gvc:tradesProduct ?product ; gvc:originatesFromCountry ?viaCountry ; gvc:isDestinedForCountry ?destination ; gvc:tradeValueUSD ?value .
+             FILTER(?destination != ?originCountry) }
+} GROUP BY ?origin ?via ?viaCountry ?product ?destination

@@ -1,0 +1,10 @@
+# Which dependencies are concentrated on a single supplier or a risk node?
+# A single supplier means a concentration index (HHI) of 1.
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT ?actor ?product ?supplier ?hhi ?risk WHERE {
+  ?dependency a gvc:Dependency ; gvc:hasDependentActor ?actor .
+  OPTIONAL { ?dependency gvc:dependsOnProduct ?product } OPTIONAL { ?dependency gvc:dependsOnSupplier ?supplier }
+  OPTIONAL { ?dependency gvc:hhi ?hhi } OPTIONAL { ?dependency bridge:exposes ?risk }
+  FILTER(BOUND(?risk) || (BOUND(?hhi) && ?hhi = 1))
+}

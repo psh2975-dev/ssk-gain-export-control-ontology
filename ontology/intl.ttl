@@ -1,0 +1,915 @@
+@prefix bridge: <https://w3id.org/ssk-gain/ontology/bridge#> .
+@prefix core: <https://w3id.org/ssk-gain/ontology/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix intl: <https://w3id.org/ssk-gain/ontology/intl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ssk: <https://w3id.org/ssk-gain/ontology/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+intl:acquired a owl:ObjectProperty ;
+    rdfs:label "acquired"@en,
+        "인수합병"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:hasAcquired."@en,
+        "폐기: intl:hasAcquired 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:hasAcquired .
+
+intl:appliesForReason a owl:ObjectProperty ;
+    rdfs:label "applies for reason"@en,
+        "(허가 요건)이 (통제 사유)로 적용된다"@ko ;
+    rdfs:comment "Reason for control of a license requirement row (at most one)."@en,
+        "허가 요건 행의 통제 사유(최대 1)."@ko ;
+    rdfs:domain intl:LicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ReasonForControl .
+
+intl:appliesToDestination a owl:ObjectProperty ;
+    rdfs:label "applies to destination"@en,
+        "(허가 요건)이 (목적지 나라)에 적용된다"@ko ;
+    rdfs:comment "A country to which a license requirement row applies, resolved from the destination statement of the row (intl:destinationText), e.g. a named country, a Country Group or all destinations. A license is required for that country for the reason and scope of the row, unless a license exception applies. Recorded only when every destination of the statement has been resolved; a row with a destination statement and no recorded country is undecided, not license-free. Country Groups change between editions, so the edition used is recorded as for intl:requiresLicenseFor. Rows that name a Country Chart column use intl:usesCountryChartColumn instead, unless the regulation makes a special provision for some countries of that column and for the items of the row; the countries are then named here, those with the special provision in a requirement of their own."@en,
+        "허가 요건 행이 적용되는 나라. 행의 목적지 문구(intl:destinationText)에 적힌 나라 이름, 국가군, 모든 목적지를 나라로 푼 것이다. 허가 예외가 없다면 그 행의 사유와 범위로 그 나라에 허가가 필요하다. 문구의 목적지를 모두 풀었을 때만 적는다. 문구는 있는데 나라가 없는 행은 허가가 필요 없다는 뜻이 아니라 아직 정해지지 않은 것이다. 국가군은 판마다 바뀌므로 푼 판을 intl:requiresLicenseFor 와 같은 방식으로 남긴다. 국가 차트 열을 적은 행은 intl:usesCountryChartColumn 을 쓴다. 다만 그 행의 품목에 대해 규정이 열의 일부 나라에 특례를 두었으면 나라를 여기에 적고, 특례가 있는 나라는 요건을 따로 둔다."@ko ;
+    rdfs:domain intl:LicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Country .
+
+intl:appliesToParagraph a owl:ObjectProperty ;
+    rdfs:label "appliesToParagraph"@en,
+        "(허가 요건)이 (하위 항목)에 적용된다"@ko,
+        "적용항목"@ko ;
+    rdfs:comment "An item that the requirement covers, together with everything below it, when it does not cover the whole entry. Items that the text excludes (\"except\") are never given here; the items that remain are listed instead."@en,
+        "요건이 번호 전체가 아니라 일부 항목에 걸릴 때 그 항목. 그 아래 항목까지 포함한다. 문구가 제외한 항목(except)은 적지 않고, 제외하고 남은 항목을 적는다."@ko ;
+    rdfs:domain intl:LicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ECCNParagraph .
+
+intl:approximatedByHSCode a owl:ObjectProperty ;
+    rdfs:label "approximatedByHSCode"@en,
+        "HS근사"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isApproximatedByHSCode."@en,
+        "폐기: intl:isApproximatedByHSCode 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isApproximatedByHSCode .
+
+intl:bansTechTransferTo a owl:ObjectProperty ;
+    rdfs:label "bansTechTransferTo"@en,
+        "(기술이전 금지)가 (조직)에 기술 이전을 금한다"@ko,
+        "기술이전금지대상"@ko ;
+    rdfs:comment "Organization to which a technology transfer ban applies."@en,
+        "기술이전금지가 적용되는 조직."@ko ;
+    rdfs:domain intl:TechTransferBan ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:cclCategory a owl:DatatypeProperty ;
+    rdfs:label "cclCategory"@en,
+        "CCL범주"@ko ;
+    rdfs:comment "First character of the ECCN (category 0-9)."@en,
+        "ECCN 첫 자리(범주 0~9)."@ko ;
+    rdfs:domain intl:ECCN ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:cclGroup a owl:DatatypeProperty ;
+    rdfs:label "cclGroup"@en,
+        "CCL군"@ko ;
+    rdfs:comment "Second character of the ECCN (product group A-E)."@en,
+        "ECCN 둘째 자리(제품군 A~E)."@ko ;
+    rdfs:domain intl:ECCN ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:columnId a owl:DatatypeProperty ;
+    rdfs:label "columnId"@en,
+        "열식별자"@ko ;
+    rdfs:comment "Country Chart column identifier (e.g. NS1)."@en,
+        "국가 차트 열 식별자(예: NS1)."@ko ;
+    rdfs:domain intl:CountryChartColumn ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:controlScope a owl:DatatypeProperty ;
+    rdfs:label "controlScope"@en,
+        "통제범위"@ko ;
+    rdfs:comment "Scope of an export control (product families, countries and similar)."@en,
+        "수출통제 범위(품목군·국가 등)."@ko ;
+    rdfs:domain intl:ExportControl ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:correspondenceBasis a owl:DatatypeProperty ;
+    rdfs:label "correspondenceBasis"@en,
+        "근사근거"@ko ;
+    rdfs:comment "Basis of an HS correspondence edge (intl:isApproximatedByHSCode): official_table (official EU dual-use CN correlation table, ECCN side) | description_candidate (candidate from comparing wording) | official_hs_list (the measure's announcement publishes the items together with an HS list, e.g. Japan 2019) | description_human_reviewed (a candidate from comparing the description with HS wording, confirmed by a person; ETO inputs and ECCNs)."@en,
+        "HS 대응 간선(intl:isApproximatedByHSCode)의 근사 근거: official_table(EU 이중용도 CN 공식 대응표, ECCN 쪽) | description_candidate(문언 대조 후보) | official_hs_list(조치 발표문이 품목과 HS 목록을 함께 실은 경우, 예: 일본 2019) | description_human_reviewed(설명과 HS 문언을 대조한 후보를 사람이 확인, ETO 투입물·ECCN)."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:correspondenceLevel a owl:DatatypeProperty ;
+    rdfs:label "correspondenceLevel"@en,
+        "대응수준"@ko ;
+    rdfs:comment "Level of the HS product targeted by an HS correspondence edge: HS6 (subheading) | HS4 (heading). HS4 is used when the HS6 is ambiguous but the heading is fixed (ETO inputs)."@en,
+        "HS 대응 간선이 가리키는 HS 품목의 수준: HS6(소호) | HS4(호). HS6 가 갈리지만 호는 하나로 정해질 때 HS4 로 잇는다(ETO 투입물)."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:correspondenceNote a owl:DatatypeProperty ;
+    rdfs:label "correspondenceNote"@en,
+        "대응근거설명"@ko ;
+    rdfs:comment "Explanatory note on the basis of an HS correspondence edge (a gloss of the coded correspondenceBasis)."@en,
+        "HS 대응 간선의 근거 설명 문구(부호형 correspondenceBasis 의 풀이)."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:correspondenceRelationship a owl:DatatypeProperty ;
+    rdfs:label "correspondenceRelationship"@en,
+        "대응관계유형"@ko ;
+    rdfs:comment "Relationship type, taken from the UNSD correlation table, of an HS edition correspondence edge (core:correspondsToHSCode): 1:1 | 1:n | n:1 | n:n (left side HS2022, right side HS2017)."@en,
+        "HS 판 대응 간선(core:correspondsToHSCode)의 UNSD 상관표 관계 유형: 1:1 | 1:n | n:1 | n:n (왼쪽이 HS2022, 오른쪽이 HS2017)."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:coveredItemScope a owl:DatatypeProperty ;
+    rdfs:label "covered item scope"@en,
+        "적용 품목 범위"@ko ;
+    rdfs:comment "all_subject_items | ccl_items | other. all_subject_items: every item subject to the EAR. ccl_items: every item on the Commerce Control List, whatever is said about items outside it. other: the text sets a further condition (an end use, an exception, part of the list), so this record alone does not decide whether a license is required; the text is in intl:requirementText."@en,
+        "all_subject_items | ccl_items | other. all_subject_items: EAR 의 대상이 되는 모든 품목. ccl_items: 통제 목록(CCL)에 있는 모든 품목(목록 밖 품목에 관한 말은 원문에 둔다). other: 문구에 용도, 예외, 목록의 일부 같은 조건이 더 붙어 있어 이 기록만으로는 허가가 필요한지 정하지 않는다. 문구는 intl:requirementText 에 있다."@ko ;
+    rdfs:domain intl:ListingLicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:derivationBasis a owl:DatatypeProperty ;
+    rdfs:label "derivationBasis"@en,
+        "도출근거"@ko ;
+    rdfs:comment "Basis for creating bridge:restricts from a measure other than a license requirement row. The only value is official_hs_list (the measure's announcement publishes the designated items together with an HS list, as in Japan 2019). The HS approximation of such an item is recorded with intl:isApproximatedByHSCode (correspondenceBasis = official_hs_list)."@en,
+        "bridge:restricts 를 허가 요건 행이 아닌 조치에서 만들 때 그 근거. 값은 official_hs_list(일본 2019 처럼 조치 발표문이 지정 품목과 HS 목록을 함께 싣는 경우) 하나다. 그 지정 품목의 HS 근사는 intl:isApproximatedByHSCode (correspondenceBasis = official_hs_list)로 적는다."@ko ;
+    rdfs:domain intl:ExportControl ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:destinationText a owl:DatatypeProperty ;
+    rdfs:label "destinationText"@en,
+        "목적지문구"@ko ;
+    rdfs:comment "Text of the Country chart cell of a license requirement row (destination statement)."@en,
+        "허가 요건 행의 「Country chart」 칸 원문(목적지 문구)."@ko ;
+    rdfs:domain intl:LicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:eccn a owl:DatatypeProperty ;
+    rdfs:label "eccn"@en,
+        "ECCN"@ko ;
+    rdfs:comment "Export Control Classification Number (ECCN). A control classification distinct from HS, so it is a property of the designated item, not an identifier axis of the commodity group (core:Product)."@en,
+        "수출통제 분류번호(ECCN). HS 와 별개인 통제 분류 체계이므로 지정 품목의 속성이다. 품목군(core:Product)의 식별자 기준이 아니다."@ko ;
+    rdfs:domain intl:ControlledItem ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:eccnHeading a owl:DatatypeProperty ;
+    rdfs:label "eccnHeading"@en,
+        "ECCN표제"@ko ;
+    rdfs:comment "Heading of the ECCN entry (latest edition)."@en,
+        "ECCN 조항 표제(최신 판)."@ko ;
+    rdfs:domain intl:ECCN ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf intl:designationWording .
+
+intl:enactedBy a owl:ObjectProperty ;
+    rdfs:label "enactedBy"@en,
+        "제정주체"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isEnactedBy."@en,
+        "폐기: intl:isEnactedBy 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isEnactedBy .
+
+intl:eventDate a owl:DatatypeProperty ;
+    rdfs:label "eventDate"@en,
+        "사건일"@ko ;
+    rdfs:comment "Date of the geopolitical event."@en,
+        "지정학 사건 발생일."@ko ;
+    rdfs:domain intl:GeopoliticalEvent ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:date .
+
+intl:exportControlledBy a owl:ObjectProperty ;
+    rdfs:label "exportControlledBy"@en,
+        "수출통제대상"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isExportControlledBy."@en,
+        "폐기: intl:isExportControlledBy 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isExportControlledBy .
+
+intl:financiallySanctions a owl:ObjectProperty ;
+    rdfs:label "financiallySanctions"@en,
+        "(금융제재)가 (조직)을 제재한다"@ko,
+        "금융제재함"@ko ;
+    rdfs:comment "A financial sanction targets the organization."@en,
+        "금융제재가 조직을 대상으로 함."@ko ;
+    rdfs:domain intl:FinancialSanction ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:hasProductionFacility a owl:ObjectProperty ;
+    rdfs:label "hasProductionFacility"@en,
+        "(조직)이 (지점)에 생산시설을 가진다"@ko,
+        "생산시설"@ko ;
+    rdfs:comment "Location of the organization's production facility."@en,
+        "조직의 생산시설 위치(지리: 생산시설)."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Location .
+
+intl:headquarteredIn a owl:ObjectProperty ;
+    rdfs:label "headquarteredIn"@en,
+        "본사위치"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isHeadquarteredIn."@en,
+        "폐기: intl:isHeadquarteredIn 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isHeadquarteredIn .
+
+intl:hsVersion a owl:DatatypeProperty ;
+    rdfs:label "hsVersion"@en,
+        "HS판"@ko ;
+    rdfs:comment "HS edition in which an intl:isApproximatedByHSCode edge holds: HS2022 | HS2017. The edition of an edition-specific HS commodity node (core:Product) is also recorded with this property (one value per node). On an edge whose code is the same in both editions, both values are given. The edition of the correspondence table is recorded in core:source."@en,
+        "intl:isApproximatedByHSCode 간선이 성립하는 HS 판: HS2022 | HS2017. 판별 HS 품목 노드(core:Product)의 판도 이 속성으로 적는다(노드는 값 하나). 간선에서 부호가 두 판에서 같으면 두 값을 함께 둔다. 대응표 판은 core:source."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:imposes a owl:ObjectProperty ;
+    rdfs:label "imposes"@en,
+        "(나라)가 (무역조치)를 부과한다"@ko,
+        "조치부과"@ko ;
+    rdfs:comment "The country imposes a trade measure."@en,
+        "국가가 무역조치를 부과함."@ko ;
+    rdfs:domain core:Country ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:TradeMeasure .
+
+intl:imposesLicenseRequirement a owl:ObjectProperty ;
+    rdfs:label "imposes license requirement"@en,
+        "(등재)가 (허가 요건)을 부과한다"@ko ;
+    rdfs:comment "The license requirement stated in the entry of the listing. Differs from intl:isBasedOnMeasure, which gives the measure under which the organization was listed. A listing without this property has no recorded requirement; it is not license-free."@en,
+        "명단의 그 항목에 적힌 허가 요건. 등재의 근거가 된 조치를 가리키는 intl:isBasedOnMeasure 와 다르다. 이 관계가 없는 등재는 허가가 필요 없다는 뜻이 아니라 요건을 아직 적지 않은 것이다."@ko ;
+    rdfs:domain intl:SanctionListing ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ListingLicenseRequirement .
+
+intl:incorporatedIn a owl:ObjectProperty ;
+    rdfs:label "incorporatedIn"@en,
+        "법인설립국"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isIncorporatedIn."@en,
+        "폐기: intl:isIncorporatedIn 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isIncorporatedIn .
+
+intl:isColumnOfReason a owl:ObjectProperty ;
+    rdfs:label "is column of reason"@en,
+        "(국가표 열)이 (통제 사유)에 속한다"@ko ;
+    rdfs:comment "Reason for control to which a Country Chart column belongs (exactly one, e.g. NS1 -> NS)."@en,
+        "국가 차트 열이 속한 통제 사유(정확히 1, 예: NS1 -> NS)."@ko ;
+    rdfs:domain intl:CountryChartColumn ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ReasonForControl .
+
+intl:isControlledForReason a owl:ObjectProperty ;
+    rdfs:label "is controlled for reason"@en,
+        "(ECCN)이 (통제 사유)로 통제된다"@ko ;
+    rdfs:comment "Derived relation: ?lr bridge:restricts ?eccn ; intl:appliesForReason ?r => ?eccn intl:isControlledForReason ?r. Created by rule from license requirement rows. The scope and the exceptions of the row are not carried over."@en,
+        "파생 관계: ?lr bridge:restricts ?eccn ; intl:appliesForReason ?r => ?eccn intl:isControlledForReason ?r. 허가 요건 행에서 규칙으로 만든다. 행의 적용 범위와 예외는 옮기지 않는다."@ko ;
+    rdfs:domain intl:ECCN ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ReasonForControl .
+
+intl:isControlledUnderColumn a owl:ObjectProperty ;
+    rdfs:label "is controlled under column"@en,
+        "(ECCN)이 (국가표 열)로 통제된다"@ko ;
+    rdfs:comment "Derived relation: ?lr bridge:restricts ?eccn ; intl:usesCountryChartColumn ?c => ?eccn intl:isControlledUnderColumn ?c. The scope and the exceptions of the row are not carried over, so whether a license is required is read from the license requirement rows, not from this relation."@en,
+        "파생 관계: ?lr bridge:restricts ?eccn ; intl:usesCountryChartColumn ?c => ?eccn intl:isControlledUnderColumn ?c. 행의 적용 범위와 예외는 옮기지 않으므로, 허가가 필요한지는 이 관계가 아니라 허가 요건 행에서 읽는다."@ko ;
+    rdfs:domain intl:ECCN ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:CountryChartColumn .
+
+intl:isParagraphOf a owl:ObjectProperty ;
+    rdfs:label "is paragraph of"@en,
+        "(하위 항목)이 (ECCN)에 속한다"@ko ;
+    rdfs:comment "The ECCN entry to which the paragraph belongs."@en,
+        "항목이 속한 ECCN 조항."@ko ;
+    rdfs:domain intl:ECCNParagraph ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ECCN .
+
+intl:isRestrictedBy a owl:ObjectProperty ;
+    rdfs:label "isRestrictedBy"@en,
+        "(통제 품목)이 (수출통제)로 통제된다"@ko,
+        "제한받음"@ko ;
+    rdfs:comment "Explicit link from a designated item to the export control restricting it. Inverse of bridge:restricts, emitted at materialization so that shape validation can count it under the open-world assumption."@en,
+        "지정 품목이 어느 수출통제로 제한되는지의 명시 연결. bridge:restricts 의 역관계이며, 개방세계에서 형태 검증이 셀 수 있도록 실체화 시 함께 발행한다."@ko ;
+    rdfs:domain intl:ControlledItem ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ExportControl ;
+    owl:inverseOf bridge:restricts .
+
+intl:isSubparagraphOf a owl:AsymmetricProperty,
+        owl:FunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is subparagraph of"@en,
+        "(항목)이 (바로 위 항목)에 속한다"@ko ;
+    rdfs:comment "The paragraph immediately above this paragraph in the List of Items Controlled (e.g. 3B001.c.1 for 3B001.c.1.a). Follow the property repeatedly to reach all enclosing paragraphs."@en,
+        "통제 품목 목록에서 바로 위에 있는 항목(예: 3B001.c.1.a 의 위는 3B001.c.1). 더 위의 항목은 이 관계를 거듭 따라가 찾는다."@ko ;
+    rdfs:domain intl:ECCNParagraph ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ECCNParagraph .
+
+intl:itemsInHeading a owl:DatatypeProperty ;
+    rdfs:label "itemsInHeading"@en,
+        "표제내항목"@ko ;
+    rdfs:comment "Whether the published text notes that the list of items is in the heading."@en,
+        "항목 목록이 표제에 들어 있다는 원문 주기 유무."@ko ;
+    rdfs:domain intl:ECCN ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:boolean .
+
+intl:jointVentureWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "jointVentureWith"@en,
+        "합작법인"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:hasJointVentureWith."@en,
+        "폐기: intl:hasJointVentureWith 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:hasJointVentureWith .
+
+intl:listAuthority a owl:ObjectProperty ;
+    rdfs:label "listAuthority"@en,
+        "발령기관"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isIssuedBy."@en,
+        "폐기: intl:isIssuedBy 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isIssuedBy .
+
+intl:listedOrganization a owl:ObjectProperty ;
+    rdfs:label "listedOrganization"@en,
+        "등재조직"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:listsOrganization."@en,
+        "폐기: intl:listsOrganization 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:listsOrganization .
+
+intl:listsEntity a owl:ObjectProperty ;
+    rdfs:label "listsEntity"@en,
+        "(명단)이 (제재 대상·개인)을 올린다"@ko,
+        "제재등재"@ko ;
+    rdfs:comment "The sanction measure lists a sanctioned entity (organization) or a person. Organizations are typed intl:SanctionedEntity and natural persons core:Person; the two are disjoint."@en,
+        "제재 조치가 제재대상(조직) 또는 개인을 등재함. 조직은 intl:SanctionedEntity, 자연인은 core:Person 으로 둔다(둘은 서로 배타)."@ko ;
+    rdfs:domain intl:Sanction ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( intl:SanctionedEntity core:Person ) ] .
+
+intl:ownedBy a owl:ObjectProperty ;
+    rdfs:label "ownedBy"@en,
+        "피소유"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isOwnedBy."@en,
+        "폐기: intl:isOwnedBy 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isOwnedBy .
+
+intl:ownedOrganization a owl:ObjectProperty ;
+    rdfs:label "ownedOrganization"@en,
+        "피소유조직"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:hasOwnedOrganization."@en,
+        "폐기: intl:hasOwnedOrganization 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:hasOwnedOrganization .
+
+intl:owner a owl:ObjectProperty ;
+    rdfs:label "owner"@en,
+        "소유자"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:hasOwner."@en,
+        "폐기: intl:hasOwner 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:hasOwner .
+
+intl:ownershipPct a owl:DatatypeProperty ;
+    rdfs:label "ownershipPct"@en,
+        "지분율"@ko ;
+    rdfs:comment "Ownership share in percent. An attribute of the ownership assertion individual, not of an organization."@en,
+        "소유 지분율(%). 소유관계진술 개체의 속성이며 조직의 속성이 아니다."@ko ;
+    rdfs:domain intl:OwnershipAssertion ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:decimal .
+
+intl:owns a owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "owns"@en,
+        "(조직)이 (조직)을 소유한다"@ko,
+        "소유"@ko ;
+    rdfs:comment "Equity ownership. The base edge on which ownership paths, and hence circumvention, are traced. Irreflexive: a legal person does not own itself."@en,
+        "지분 소유(OWNS). 소유경로(circumvents)의 기반 엣지. 비반사적: 법인은 자기 자신을 소유하지 않는다."@ko ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( core:Organization core:Person ) ] ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization ;
+    owl:inverseOf intl:isOwnedBy .
+
+intl:paragraphId a owl:DatatypeProperty ;
+    rdfs:label "paragraphId"@en,
+        "항목번호"@ko ;
+    rdfs:comment "Paragraph number without the entry number and without the leading period (e.g. a, b.2 for 3A001.b.2)."@en,
+        "번호와 맨 앞 점을 뺀 항목 번호(예: a, 3A001.b.2 는 b.2)."@ko ;
+    rdfs:domain intl:ECCNParagraph ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:paragraphText a owl:DatatypeProperty ;
+    rdfs:label "paragraphText"@en,
+        "항목문언"@ko ;
+    rdfs:comment "Paragraph wording (first 240 characters)."@en,
+        "항목 문언(앞 240자)."@ko ;
+    rdfs:domain intl:ECCNParagraph ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf intl:designationWording .
+
+intl:pathEnd a owl:ObjectProperty ;
+    rdfs:label "pathEnd"@en,
+        "경로끝"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:endsAtOrganization."@en,
+        "폐기: intl:endsAtOrganization 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:endsAtOrganization .
+
+intl:pathStart a owl:ObjectProperty ;
+    rdfs:label "pathStart"@en,
+        "경로시작"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:startsAtEntity."@en,
+        "폐기: intl:startsAtEntity 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:startsAtEntity .
+
+intl:reasonCode a owl:DatatypeProperty ;
+    rdfs:label "reasonCode"@en,
+        "사유부호"@ko ;
+    rdfs:comment "Reason for control code (e.g. NS)."@en,
+        "통제 사유 부호(예: NS)."@ko ;
+    rdfs:domain intl:ReasonForControl ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:reasonLabel a owl:DatatypeProperty ;
+    rdfs:label "reasonLabel"@en,
+        "사유표기"@ko ;
+    rdfs:comment "Wording of a reason for control that has no code, as published (e.g. foreign policy)."@en,
+        "부호가 없는 통제 사유의 원문 표기(예: foreign policy)."@ko ;
+    rdfs:domain intl:LicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:relatedControls a owl:DatatypeProperty ;
+    rdfs:label "relatedControls"@en,
+        "관련통제"@ko ;
+    rdfs:comment "Related Controls text as published. References between ECCNs are kept only in this property and are not amendment relations."@en,
+        "Related Controls 원문. ECCN 끼리의 참조는 개정 관계가 아니라 이 속성으로만 둔다."@ko ;
+    rdfs:domain intl:ECCN ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:requirementText a owl:DatatypeProperty ;
+    rdfs:label "requirement text"@en,
+        "요건 문언"@ko ;
+    rdfs:comment "Text of the license requirement in the entry of the list, as published."@en,
+        "명단의 그 항목에 적힌 허가 요건의 원문."@ko ;
+    rdfs:domain intl:ListingLicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:requiresLicenseFor a owl:ObjectProperty ;
+    rdfs:label "requires license for"@en,
+        "(국가표 열)이 (나라)에 허가를 요구한다"@ko ;
+    rdfs:comment "An X in a cell of the Commerce Country Chart (a license is required for that country for the reason of that column). Checked per edition of Supplement No. 1 to Part 738; the edition used is given in core:source. It is not the start of valid time (core:validFrom). The absence of this relation does not always mean that no license is required: the chart refers some destinations to other sections, in the row of the country (Cuba, Iran, North Korea and Syria) or in a footnote (Russia and Belarus, for example)."@en,
+        "Commerce Country Chart 의 칸에 X 가 있음(그 열의 사유로 그 나라에 허가 필요). 제738부 부록 1 판마다 확인하며, 쓴 판은 core:source 에 적는다. 효력의 시작(core:validFrom)이 아니다. 이 관계가 없다고 늘 허가가 필요 없다는 뜻은 아니다. 차트가 다른 조항으로 보내는 목적지가 있다. 나라의 줄에 적기도 하고(쿠바, 이란, 북한, 시리아) 각주에 적기도 한다(러시아, 벨라루스 등)."@ko ;
+    rdfs:domain intl:CountryChartColumn ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Country .
+
+intl:reserved a owl:DatatypeProperty ;
+    rdfs:label "reserved"@en,
+        "예비항목"@ko ;
+    rdfs:comment "Whether the paragraph is [Reserved]."@en,
+        "[Reserved] 항목 여부."@ko ;
+    rdfs:domain intl:ECCNParagraph ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:boolean .
+
+intl:restrictsInvestmentIn a owl:ObjectProperty ;
+    rdfs:label "restrictsInvestmentIn"@en,
+        "(투자 제한)이 (조직)에 대한 투자를 제한한다"@ko,
+        "투자제한대상"@ko ;
+    rdfs:comment "Organization to which an investment restriction applies."@en,
+        "투자제한이 적용되는 조직."@ko ;
+    rdfs:domain intl:InvestmentRestriction ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:sanctionDate a owl:DatatypeProperty ;
+    rdfs:label "sanctionDate"@en,
+        "제재일"@ko ;
+    rdfs:comment "Effective date of the sanction (approximation basis for valid time)."@en,
+        "제재 발효일(valid_time 근사 기준)."@ko ;
+    rdfs:domain intl:Sanction ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:date .
+
+intl:scopeText a owl:DatatypeProperty ;
+    rdfs:label "scopeText"@en,
+        "적용범위문언"@ko ;
+    rdfs:comment "Text of the Control(s) cell of a license requirement row (e.g. 3A090.a). Used instead of intl:controlScope."@en,
+        "허가 요건 행의 「Control(s)」 칸 원문(예: 3A090.a). intl:controlScope 대신 쓴다."@ko ;
+    rdfs:domain intl:LicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:scopeType a owl:DatatypeProperty ;
+    rdfs:label "scopeType"@en,
+        "적용범위유형"@ko ;
+    rdfs:comment "What the requirement covers: entire_entry | sub_items | technology_or_software_for | other. entire_entry: every item of the entry, without exception. sub_items: the items given with intl:appliesToParagraph and everything below them; also used when the text makes an exception, with the items that remain. technology_or_software_for: technology or software for other items. other: the text sets a further condition, so this record alone does not decide whether a license is required; the text is in intl:scopeText. Every license requirement has one of these values."@en,
+        "요건이 걸리는 범위: entire_entry | sub_items | technology_or_software_for | other. entire_entry: 예외 없이 그 번호의 모든 항목. sub_items: intl:appliesToParagraph 로 적은 항목과 그 아래 모두. 문구에 예외가 있을 때도 이 값을 쓰고, 제외하고 남은 항목을 적는다. technology_or_software_for: 다른 품목을 위한 기술이나 소프트웨어. other: 문구에 조건이 더 붙어 있어 이 기록만으로는 허가가 필요한지 정하지 않는다. 문구는 intl:scopeText 에 있다. 모든 허가 요건은 이 값을 하나 가진다."@ko ;
+    rdfs:domain intl:LicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:strategicAllianceWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "strategicAllianceWith"@en,
+        "전략적제휴"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:hasStrategicAllianceWith."@en,
+        "폐기: intl:hasStrategicAllianceWith 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:hasStrategicAllianceWith .
+
+intl:subsidiaryOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "subsidiaryOf"@en,
+        "자회사"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isSubsidiaryOf."@en,
+        "폐기: intl:isSubsidiaryOf 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isSubsidiaryOf .
+
+intl:underSanction a owl:ObjectProperty ;
+    rdfs:label "underSanction"@en,
+        "근거조치"@ko ;
+    rdfs:comment "Deprecated: renamed to intl:isBasedOnMeasure."@en,
+        "폐기: intl:isBasedOnMeasure 로 이름을 바꿈."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    owl:deprecated true ;
+    owl:equivalentProperty intl:isBasedOnMeasure .
+
+intl:usesCountryChartColumn a owl:ObjectProperty ;
+    rdfs:label "uses country chart column"@en,
+        "(허가 요건)이 (국가표 열)을 쓴다"@ko ;
+    rdfs:comment "Country Chart columns referenced by a license requirement row (0..n). Where there is none, a destination statement is present. When the regulation makes a special provision for some countries of a column and for the items of the requirement (RS 1 of 0A919, for example), the column is not given and the countries are named with intl:appliesToDestination."@en,
+        "허가 요건 행이 가리키는 국가 차트 열(0..n). 없으면 목적지 문구가 있다. 그 요건의 품목에 대해 규정이 열의 일부 나라에 특례를 두었으면(예: 0A919 의 RS 1) 열을 적지 않고, 나라를 intl:appliesToDestination 으로 적는다."@ko ;
+    rdfs:domain intl:LicenseRequirement ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:CountryChartColumn .
+
+intl:FinancialSanction a owl:Class ;
+    rdfs:label "FinancialSanction"@en,
+        "금융제재"@ko ;
+    rdfs:comment "Financial sanction such as an asset or transaction freeze."@en,
+        "자금·거래 동결 등 금융제재."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf intl:Sanction .
+
+intl:GeopoliticalEvent a owl:Class ;
+    rdfs:label "GeopoliticalEvent"@en,
+        "지정학사건"@ko ;
+    rdfs:comment "Geopolitical occurrence such as a conflict, tariff or policy shift. Subject of disrupts."@en,
+        "분쟁·관세·정책 변화 등 지정학적 사건. disrupts 의 주체."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Event .
+
+intl:InvestmentRestriction a owl:Class ;
+    rdfs:label "InvestmentRestriction"@en,
+        "투자제한"@ko ;
+    rdfs:comment "Restriction on equity investment or acquisition."@en,
+        "지분투자·인수 제한."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf intl:Sanction .
+
+intl:TechTransferBan a owl:Class ;
+    rdfs:label "TechTransferBan"@en,
+        "기술이전금지"@ko ;
+    rdfs:comment "Prohibition on transferring technology or know-how."@en,
+        "기술·지식 이전 금지."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf intl:Sanction .
+
+intl:TradeMeasure a owl:Class ;
+    rdfs:label "TradeMeasure"@en,
+        "무역조치"@ko ;
+    rdfs:comment "Trade policy intervention (GTA records, WTO anti-dumping, countervailing duties, non-tariff measures)."@en,
+        "무역정책 개입(GTA·WTO 반덤핑·상계관세·NTM)."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Policy .
+
+intl:endsAtOrganization a owl:ObjectProperty ;
+    rdfs:label "ends at organization"@en,
+        "(소유 경로)가 (조직)에서 끝난다"@ko ;
+    rdfs:comment "End of the ownership path (the non-sanctioned legal person)."@en,
+        "소유경로의 끝(비제재 법인)."@ko ;
+    rdfs:domain intl:OwnershipPath ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:hasAcquired a owl:ObjectProperty ;
+    rdfs:label "has acquired"@en,
+        "(조직)이 (조직)을 인수했다"@ko ;
+    rdfs:comment "Acquisition or merger between firms."@en,
+        "인수·합병(기업: 인수합병)."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:hasJointVentureWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "has joint venture with"@en,
+        "(조직)이 (조직)과 합작법인을 둔다"@ko ;
+    rdfs:comment "Joint venture relation between firms."@en,
+        "합작법인 관계(기업: 합작법인)."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:hasOwnedOrganization a owl:ObjectProperty ;
+    rdfs:label "has owned organization"@en,
+        "(소유 주장)이 (조직)을 피소유 조직으로 가진다"@ko ;
+    rdfs:comment "The organization whose equity is held."@en,
+        "지분이 보유된 조직."@ko ;
+    rdfs:domain intl:OwnershipAssertion ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:hasOwner a owl:ObjectProperty ;
+    rdfs:label "has owner"@en,
+        "(소유 주장)이 (조직)을 소유자로 가진다"@ko ;
+    rdfs:comment "The organization holding the equity share."@en,
+        "지분을 보유한 조직."@ko ;
+    rdfs:domain intl:OwnershipAssertion ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:hasStrategicAllianceWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "has strategic alliance with"@en,
+        "(조직)이 (조직)과 전략적 제휴를 맺는다"@ko ;
+    rdfs:comment "Strategic alliance between firms."@en,
+        "전략적 제휴(기업: 전략적제휴)."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:isApproximatedByHSCode a owl:ObjectProperty ;
+    rdfs:label "is approximated by HS code"@en,
+        "(통제 품목)이 (HS 품목)으로 근사된다"@ko ;
+    rdfs:comment "The HS commodity group by which a controlled item is approximated in trade statistics. One item may be approximated by several groups, and a group is a broader aggregation unit than the designation wording."@en,
+        "통제 대상 품목이 무역 통계에서 근사되는 HS 품목군. 하나의 품목이 여러 품목군에 근사될 수 있고, 품목군은 지정 문언보다 넓은 집계 단위다."@ko ;
+    rdfs:domain intl:ControlledItem ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Product ;
+    rdfs:subPropertyOf skos:mappingRelation .
+
+intl:isBasedOnMeasure a owl:ObjectProperty ;
+    rdfs:label "is based on measure"@en,
+        "(등재)가 (제재·수출통제 조치)에 근거한다"@ko ;
+    rdfs:comment "The measure underlying the listing (a financial sanction or an export control)."@en,
+        "등재의 근거가 되는 조치(금융제재 또는 수출통제)."@ko ;
+    rdfs:domain intl:SanctionListing ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( intl:Sanction intl:ExportControl ) ] .
+
+intl:isEnactedBy a owl:ObjectProperty ;
+    rdfs:label "is enacted by"@en,
+        "(정책)이 (나라)에 의해 제정된다"@ko ;
+    rdfs:comment "Country that enacted the policy."@en,
+        "정책을 제정한 국가."@ko ;
+    rdfs:domain core:Policy ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Country .
+
+intl:isExportControlledBy a owl:ObjectProperty ;
+    rdfs:label "is export controlled by"@en,
+        "(품목)이 (수출통제)의 대상이다"@ko ;
+    rdfs:comment "The commodity group falls within the approximated scope of a control (an HS-level aggregate statement). The direct object at designation level is expressed by ControlledItem and restricts."@en,
+        "품목군이 통제의 근사 범위에 든다(HS 수준 집계 서술). 지정 문언 수준의 직접 대상은 ControlledItem 과 restricts 가 표현한다."@ko ;
+    rdfs:domain core:Product ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:ExportControl .
+
+intl:isHeadquarteredIn a owl:ObjectProperty ;
+    rdfs:label "is headquartered in"@en,
+        "(조직)이 (나라)에 본사를 둔다"@ko ;
+    rdfs:comment "Country of the organization's headquarters. The evidence is a source that states the headquarters address (GLEIF headquartersAddress, the head-office address in a filing). Sanctions-list addresses do not say whether they are headquarters, so they are not expressed with this relation. The ETO provider country (headquarters of the ultimate parent) is not expressed with this relation either."@en,
+        "조직의 본사 소재 국가(지리: 본사위치). 근거는 본사 주소를 밝힌 원천(GLEIF headquartersAddress, 공시의 본사 주소)이다. 제재 명단의 주소는 본사인지 밝히지 않으므로 이 관계로 두지 않는다. ETO 공급자의 나라(최종 모회사 본사)도 이 관계로 두지 않는다."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Country .
+
+intl:isIncorporatedIn a owl:ObjectProperty ;
+    rdfs:label "is incorporated in"@en,
+        "(조직)이 (나라)에 설립되어 있다"@ko ;
+    rdfs:comment "Country of incorporation of the organization. The evidence is the jurisdiction of formation (GLEIF entity.jurisdiction) first, with the country of the legal address (GLEIF legalAddress) kept as secondary evidence."@en,
+        "조직의 법인 설립국(지리: 법인설립국). 근거는 설립 관할(GLEIF entity.jurisdiction)을 먼저 쓰고 법적 주소(GLEIF legalAddress)의 나라를 보조로 남긴다."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Country .
+
+intl:isIssuedBy a owl:ObjectProperty ;
+    rdfs:label "is issued by"@en,
+        "(등재)가 (기관)에 의해 발령된다"@ko ;
+    rdfs:comment "The authority that issued the listing, or the jurisdiction of the register. The subject may also be a whole list (intl:Sanction); the relation then gives the authority that issued the list (for example OFAC or BIS)."@en,
+        "등재를 발령한 기관 또는 목록 관할. 주어는 명단 전체(intl:Sanction)일 수도 있다. 그때는 명단을 발령한 기관(예: OFAC, BIS)을 나타낸다."@ko ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( intl:SanctionListing intl:Sanction ) ] ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:isSubsidiaryOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "is subsidiary of"@en,
+        "(조직)이 (조직)의 자회사다"@ko ;
+    rdfs:comment "Subsidiary relation, from GLEIF Level-2 and ICIJ ownership structures. Transitive, but the transitivity is that of control and not of equity share: aggregate shareholding is computed separately from the share carried on the ownership assertion. An organization cannot be its own subsidiary; this constraint is checked by a SHACL cycle shape, because OWL 2 DL does not allow a transitive property to be declared irreflexive."@en,
+        "자회사 관계(기업: 자회사). GLEIF L2·ICIJ 소유구조. 이행적이되 이는 지배 관계의 이행성이며 지분율의 이행성이 아니다. 합산 지분 판정은 소유관계진술의 지분율로 별도 계산한다. 법인은 자기 자신의 자회사가 될 수 없으며, 이 제약은 SHACL 순환 형태가 검사한다."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:listsOrganization a owl:ObjectProperty ;
+    rdfs:label "lists organization"@en,
+        "(등재)가 (조직)을 올린다"@ko ;
+    rdfs:comment "The organization the listing refers to."@en,
+        "등재 사실이 가리키는 조직."@ko ;
+    rdfs:domain intl:SanctionListing ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Organization .
+
+intl:startsAtEntity a owl:ObjectProperty ;
+    rdfs:label "starts at entity"@en,
+        "(소유 경로)가 (제재 대상)에서 시작한다"@ko ;
+    rdfs:comment "Start of the ownership path (the sanctioned entity)."@en,
+        "소유경로의 시작(제재대상)."@ko ;
+    rdfs:domain intl:OwnershipPath ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range intl:SanctionedEntity .
+
+intl:OwnershipPath a owl:Class ;
+    rdfs:label "OwnershipPath"@en,
+        "소유경로"@ko ;
+    rdfs:comment "Ownership chain from a sanctioned entity through one to three ownership hops to a non-sanctioned legal person. Subject of circumvents (reification of a suspected circumvention path)."@en,
+        "제재대상→(OWNS*1-3)→비제재 법인으로 이어지는 소유 연쇄. circumvents 의 주체(우회 의심 경로 reification)."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Entity .
+
+intl:SanctionedEntity a owl:Class ;
+    rdfs:label "SanctionedEntity"@en,
+        "제재대상"@ko ;
+    rdfs:comment "Organization listed on a sanctions or control register (OFAC SDN, BIS Entity List, China UEL and similar). Subclass of core:Organization. A sanctioned entity that is also a supply chain actor (gvc:Company) is written as one resource with both types, or as two resources that are matched by their LEI. Listing is a revocable status, so this class is a derived classification for querying current listings; the listing fact itself is carried by intl:SanctionListing."@en,
+        "제재·통제 리스트에 등재된 조직(OFAC SDN·BIS Entity·중국 UEL 등). core:Organization 의 하위. 공급사슬 행위자(gvc:Company)이기도 한 제재 대상은 두 유형을 함께 가진 자원 하나로 적거나, LEI 로 맞추는 자원 둘로 적는다. 등재는 해제 가능한 상태이므로 이 분류는 현행 등재 조회용 파생 분류이며, 등재 사실 자체는 intl:SanctionListing 이 담는다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Organization .
+
+intl:designationWording a owl:DatatypeProperty ;
+    rdfs:label "designationWording"@en,
+        "지정문언"@ko ;
+    rdfs:comment "The designation wording by which the issuing control document specifies the item; the second half of the identity criterion. Items whose source ships no wording leave it absent, reported at warning level by shape validation (documented exception)."@en,
+        "발령 통제 문서가 품목을 특정하는 지정 문언. 동일성 기준의 후반부다. 원문이 문언을 싣지 않은 항목은 부재로 두며 형태 검증이 경고 수준으로 보고한다(예외 문서화)."@ko ;
+    rdfs:domain intl:ControlledItem ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range xsd:string .
+
+intl:isOwnedBy a owl:ObjectProperty ;
+    rdfs:label "is owned by"@en,
+        "(조직)이 (조직)에 소유된다"@ko ;
+    rdfs:comment "Inverse of the ownership relation."@en,
+        "소유의 역관계."@ko ;
+    rdfs:domain core:Organization ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( core:Organization core:Person ) ] .
+
+intl:ListingLicenseRequirement a owl:Class ;
+    rdfs:label "listing license requirement"@en,
+        "등재 허가 요건"@ko ;
+    rdfs:comment "The license requirement that a listing imposes on transactions to which the listed organization is a party, as stated in the entry of the list, for example the License Requirement column of the BIS Entity List (Supplement No. 4 to Part 744 of the EAR). It applies whatever the destination and in addition to the license requirements of the control list (intl:LicenseRequirement), which follow from the item and the destination. Belongs to exactly one listing."@en,
+        "등재 하나가 정한 허가 요건. 등재된 조직이 거래의 당사자일 때 걸리며, 명단의 그 항목에 적힌 내용이다(예: BIS Entity List, 곧 EAR 제744부 부록 4의 허가 요건 칸). 목적지와 관계없이 걸리고, 품목과 목적지에서 나오는 통제 목록의 허가 요건(intl:LicenseRequirement)에 더해진다. 등재 하나에만 속한다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf intl:ExportControl ;
+    owl:disjointWith intl:LicenseRequirement .
+
+intl:OwnershipAssertion a owl:Class ;
+    rdfs:label "OwnershipAssertion"@en,
+        "소유관계진술"@ko ;
+    rdfs:comment "Reified equity ownership relation between two organizations. The share, the period of validity and the source are asserted on this individual."@en,
+        "두 조직 사이의 지분 소유 관계를 개체로 재화한 것. 지분율·유효기간·출처를 이 개체에 부여한다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Entity .
+
+intl:ReasonForControl a owl:Class ;
+    rdfs:label "Reason for Control"@en,
+        "통제 사유"@ko ;
+    rdfs:comment "One code of the Reason(s) for Control (15 CFR 738.2(d)(2)(ii)): NS, MT, NP, CB, CC, CW, RS, SL, SS, UN, AT, FC, EI, SI. A reason without a code, such as foreign policy, is not an individual; it stays as intl:reasonLabel on the license requirement row."@en,
+        "Reason(s) for Control(15 CFR 제738.2조(d)(2)(ii)) 의 부호 하나(NS·MT·NP·CB·CC·CW·RS·SL·SS·UN·AT·FC·EI·SI). 부호가 없는 「foreign policy」는 개체로 두지 않고 허가 요건 행의 intl:reasonLabel 로 남긴다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Entity .
+
+intl:SanctionListing a owl:Class ;
+    rdfs:label "SanctionListing"@en,
+        "제재등재사실"@ko ;
+    rdfs:comment "The fact of being listed on a given sanctions register for a given period, carrying the listed organization, the underlying measure, the issuing authority, the period of effect and the source."@en,
+        "특정 제재 목록에 특정 기간 등재된 사실. 등재 조직·근거 조치·발령 기관·효력기간·출처를 함께 담는다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Entity .
+
+intl:CountryChartColumn a owl:Class ;
+    rdfs:label "Country Chart column"@en,
+        "국가 차트 열"@ko ;
+    rdfs:comment "Column identifier of the Commerce Country Chart (15 CFR 738.3(c), header row of Supplement No. 1 to Part 738): CB1-3, NP1-2, NS1-2, MT1, RS1-2, FC1, CC1-3, AT1-2."@en,
+        "Commerce Country Chart 의 열 식별자(15 CFR 제738.3조(c), 제738부 부록 1 머리행): CB1~3, NP1~2, NS1~2, MT1, RS1~2, FC1, CC1~3, AT1~2."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Entity .
+
+intl:ControlledItem a owl:Class ;
+    rdfs:label "ControlledItem"@en,
+        "통제대상품목"@ko ;
+    rdfs:comment "Kind of item designated by an export control (material, equipment or technology). Identity criterion: the issuing control together with its designation wording. Connection to trade statistics is by approximation to HS commodity groups via intl:isApproximatedByHSCode."@en,
+        "수출통제가 지정하는 통제 대상 품목의 종류(물질·장비·기술). 동일성 기준은 발령 통제와 그 지정 문언이다. 무역 통계와의 연결은 intl:isApproximatedByHSCode 로 HS 품목군에 근사한다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Entity .
+
+intl:ECCNParagraph a owl:Class ;
+    rdfs:label "ECCN paragraph"@en,
+        "ECCN 항목"@ko ;
+    rdfs:comment "Paragraph of the List of Items Controlled (15 CFR 738.2(d)(2)(iv), e.g. 3A090.a). canonicalId = eccn:<number>.<paragraph>. The ECCN it belongs to is given by intl:isParagraphOf. Modeled as a node because Federal Register amendments and HS6 approximations arrive at paragraph level."@en,
+        "List of Items Controlled 의 항목(15 CFR 제738.2조(d)(2)(iv), 예: 3A090.a). canonicalId = eccn:<번호>.<항목>. 소속 ECCN 은 intl:isParagraphOf. 연방관보 개정과 HS6 근사가 항목 단위로 오기 때문에 노드로 둔다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf intl:ControlledItem .
+
+intl:ExportControl a owl:Class ;
+    rdfs:label "ExportControl"@en,
+        "수출통제"@ko ;
+    rdfs:comment "Export control measure (BIS rules, China dual-use rules, the 2019 Japanese export controls). Subject of restricts."@en,
+        "수출통제 조치(BIS·중국 양용물품·일본 수출규제). restricts 의 주체."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Policy .
+
+intl:Sanction a owl:Class ;
+    rdfs:label "Sanction"@en,
+        "제재"@ko ;
+    rdfs:comment "Sanction measure (financial, investment, technology transfer). Object of circumvents."@en,
+        "제재 조치(금융·투자·기술이전). circumvents 의 대상."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf core:Policy .
+
+intl:ECCN a owl:Class ;
+    rdfs:label "ECCN"@en,
+        "수출통제분류번호"@ko ;
+    rdfs:comment "Export Control Classification Number (15 CFR 738.2(d)(1)). The category of controlled items defined by one entry of the Commerce Control List (Supplement No. 1 to 15 CFR Part 774). canonicalId = eccn:<number>; intl:eccn is the unique key. The designation wording is the heading (intl:eccnHeading). Built only by rule from the official CCL. EAR99 is not a CCL entry and is therefore not an instance of this class."@en,
+        "Export Control Classification Number(15 CFR 제738.2조(d)(1)). CCL(15 CFR 제774부 부록 1)의 한 조항이 정의하는 통제 대상 품목 범주. canonicalId = eccn:<번호>, intl:eccn 이 고유 키. 지정 문언은 표제(intl:eccnHeading). 공식 CCL 에서 규칙으로만 만든다. EAR99 는 CCL 조항이 아니므로 이 클래스의 개체가 아니다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf intl:ControlledItem .
+
+intl:LicenseRequirement a owl:Class ;
+    rdfs:label "License Requirement row"@en,
+        "허가 요건 행"@ko ;
+    rdfs:comment "One license requirement of the control list, usually one row of the License Requirements table of an ECCN entry (15 CFR 738.2(d)(2)(ii)): one reason for control, a scope, and a Country Chart column or a destination statement. A row that covers some items without and others with a further condition is written as two requirements. A requirement that the regulation states outside the table, for example in a footnote of the Country Chart, is written in the same way. Rows identical across editions in ECCN, reason, scope and destination statement are merged. Points to exactly one ECCN through bridge:restricts."@en,
+        "통제 목록의 허가 요건 하나. 보통 ECCN 한 조항의 License Requirements 표 한 행이다(15 CFR 제738.2조(d)(2)(ii)): 통제 사유 하나, 적용 범위, 국가 차트 열 또는 목적지 문구. 조건 없이 적용되는 항목과 조건이 붙은 항목이 섞인 행은 요건 둘로 나누어 적는다. 국가 차트의 각주처럼 표 밖에 적힌 요건도 같은 방식으로 적는다. 판 사이에 ECCN·사유·적용 범위·목적지 문구가 같은 행은 하나로 합친다. bridge:restricts 로 ECCN 하나를 가리킨다."@ko ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:subClassOf intl:ExportControl .
+
+ssk:intl a owl:Ontology ;
+    dcterms:title "SSK-GAIN export control ontology: intl module (sanctions and export controls)"@en,
+        "SSK 온톨로지: intl 모듈 (국제관계)"@ko ;
+    owl:imports ssk:core ;
+    owl:versionInfo "0.9.0" .
+

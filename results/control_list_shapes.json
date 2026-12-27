@@ -1,0 +1,15 @@
+{
+ "individuals": {
+  "ECCN": 378,
+  "ECCNParagraph": 3470,
+  "LicenseRequirement": 1466,
+  "CountryChartColumn": 16,
+  "ReasonForControl": 13,
+  "Country": 200
+ },
+ "triples": 44021,
+ "violations": 0,
+ "results": {
+  "Warning | Designation wording absent (sources that ship no wording are a documented exception).": 16
+ }
+}

@@ -1,0 +1,12 @@
+# For how many reasons does the item of a supply relation certainly require a license? The destination is set in VALUES, because a supply relation carries none.
+# Undetermined requirements are not counted; license3.rq names them. A supply relation without a certain requirement gives no line.
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT ?edge (COUNT(DISTINCT ?reason) AS ?reasons) WHERE {
+  VALUES ?destination { <https://example.org/cq/CountryB> }
+  ?edge bridge:hasSuppliedControlledItem ?item . ?row bridge:restricts ?eccn .
+  # The reason is a code, or the wording of a reason that has no code.
+  OPTIONAL { ?row intl:appliesForReason ?code } OPTIONAL { ?row intl:reasonLabel ?wording } BIND(COALESCE(?code, ?wording, "not stated") AS ?reason)
+  { ?row intl:scopeType "entire_entry" . ?item intl:isParagraphOf? ?eccn } UNION { ?row intl:scopeType "sub_items" ; intl:appliesToParagraph ?top . ?item intl:isSubparagraphOf* ?top }
+  ?row (intl:usesCountryChartColumn/intl:requiresLicenseFor)|intl:appliesToDestination ?destination .
+} GROUP BY ?edge

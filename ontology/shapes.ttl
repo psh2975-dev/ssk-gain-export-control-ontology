@@ -1,0 +1,1271 @@
+@prefix bridge: <https://w3id.org/ssk-gain/ontology/bridge#> .
+@prefix core: <https://w3id.org/ssk-gain/ontology/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gvc: <https://w3id.org/ssk-gain/ontology/gvc#> .
+@prefix intl: <https://w3id.org/ssk-gain/ontology/intl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://w3id.org/ssk-gain/ontology/shapes#> .
+@prefix ssk: <https://w3id.org/ssk-gain/ontology/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ssk:shapes a owl:Ontology ;
+    dcterms:created "2026-08-01"^^xsd:date ;
+    dcterms:title "SSK-GAIN export control ontology: SHACL shapes"@en,
+        "SSK 온톨로지 SHACL 제약(shapes)"@ko ;
+    owl:versionInfo "0.9.0" .
+
+shapes:AffectsShape a sh:NodeShape ;
+    rdfs:label "Affects shape"@en,
+        "affects 제약"@ko ;
+    sh:property [ sh:message "Range of affects must be Company or SupplyEdge."@en,
+                "affects 의 range 는 Company 또는 SupplyEdge."@ko ;
+            sh:name "affects"@en,
+                "affects"@ko ;
+            sh:or ( [ sh:class gvc:Company ] [ sh:class gvc:SupplyEdge ] ) ;
+            sh:path bridge:affects ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 1 ;
+            sh:message "riskScore must be 0 to 1."@en,
+                "riskScore 는 0~1."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "riskScore"@en,
+                "위험점수"@ko ;
+            sh:path bridge:riskScore ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:SanctionedEntity .
+
+shapes:ApproximatedByHSCodeHeadShape a sh:NodeShape ;
+    rdfs:label "Approximated by HS code head shape"@en,
+        "isApproximatedByHSCode 머리 = 지정 품목"@ko ;
+    sh:class intl:ControlledItem ;
+    sh:message "The head of isApproximatedByHSCode must be a designated item (ControlledItem, including ECCN and ECCN paragraph). Correspondences between HS products are not expressed with this relation."@en,
+        "isApproximatedByHSCode 의 머리는 지정 품목(ControlledItem, ECCN·ECCN 항목 포함). HS 품목끼리의 대응은 이 관계로 두지 않는다."@ko ;
+    sh:property [ sh:in ( "official_table" "description_candidate" "official_hs_list" "description_human_reviewed" ) ;
+            sh:maxCount 1 ;
+            sh:name "correspondenceBasis"@en,
+                "근사근거"@ko ;
+            sh:path intl:correspondenceBasis ;
+            sh:severity sh:Violation ],
+        [ sh:in ( "HS2022" "HS2017" ) ;
+            sh:name "hsVersion"@en,
+                "HS판"@ko ;
+            sh:path intl:hsVersion ;
+            sh:severity sh:Violation ],
+        [ sh:in ( "HS6" "HS4" ) ;
+            sh:message "The level of an HS correspondence is HS6 or HS4."@en,
+                "HS 대응 수준은 HS6 이나 HS4 다."@ko ;
+            sh:name "correspondenceLevel"@en,
+                "대응수준"@ko ;
+            sh:path intl:correspondenceLevel ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:targetSubjectsOf intl:isApproximatedByHSCode .
+
+shapes:BroaderHSCodeShape a sh:NodeShape ;
+    rdfs:label "Broader HS code shape"@en,
+        "상위 HS 품목 형태"@ko ;
+    sh:property [ sh:class core:Product ;
+            sh:maxCount 1 ;
+            sh:message "The broader HS product is a Product; at most one."@en,
+                "상위 HS 품목은 Product 이고 최대 1개."@ko ;
+            sh:name "has broader HS code"@en,
+                "상위HS품목"@ko ;
+            sh:path core:hasBroaderHSCode ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ sh:message "The HS edition (hsVersion) of the broader HS product differs from that of the subject. The relation links products of the same edition only."@en,
+                "상위 HS 품목의 판(hsVersion)이 머리와 다르다(판별 노드는 같은 판 안에서만 상하위로 잇는다)."@ko ;
+            sh:select """
+        SELECT $this ?value WHERE {
+          $this <https://w3id.org/ssk-gain/ontology/core#hasBroaderHSCode> ?value ; <https://w3id.org/ssk-gain/ontology/intl#hsVersion> ?v1 .
+          ?value <https://w3id.org/ssk-gain/ontology/intl#hsVersion> ?v2 .
+          FILTER (STR(?v1) != STR(?v2))
+        }""" ],
+        [ sh:message "The hsCode of the broader HS product is not a leading part of the subject's hsCode or is not shorter (for example the broader product of 854231 is 8542)."@en,
+                "상위 HS 품목의 hsCode 가 머리 hsCode 의 앞자리가 아니거나 자릿수가 짧지 않다(예: 854231 의 상위는 8542)."@ko ;
+            sh:select """
+        SELECT $this ?value WHERE {
+          $this <https://w3id.org/ssk-gain/ontology/core#hasBroaderHSCode> ?value ; <https://w3id.org/ssk-gain/ontology/core#hsCode> ?h .
+          ?value <https://w3id.org/ssk-gain/ontology/core#hsCode> ?b .
+          FILTER (!STRSTARTS(STR(?h), STR(?b)) || STRLEN(STR(?b)) >= STRLEN(STR(?h)))
+        }""" ] ;
+    sh:targetSubjectsOf core:hasBroaderHSCode .
+
+shapes:CircumventsShape a sh:NodeShape ;
+    rdfs:label "Circumvents shape"@en,
+        "circumvents 제약"@ko ;
+    sh:property [ sh:class intl:Sanction ;
+            sh:message "Range of circumvents must be Sanction; at least one."@en,
+                "circumvents 의 range 는 Sanction, 1개 이상."@ko ;
+            sh:minCount 1 ;
+            sh:name "circumvents"@en,
+                "circumvents"@ko ;
+            sh:path bridge:circumvents ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxInclusive 3 ;
+            sh:message "Circumvention path hops must be 1 to 3 (required)."@en,
+                "circumvents 소유경로 hop 은 1~3 (필수)."@ko ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:name "hops"@en,
+                "경로길이"@ko ;
+            sh:path bridge:hops ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxInclusive 1 ;
+            sh:message "Circumvention suspicion must be 0 to 1."@en,
+                "circumvents 의심도는 0~1."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "suspicion"@en,
+                "의심도"@ko ;
+            sh:path bridge:suspicion ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:OwnershipPath .
+
+shapes:CompanyOrganizationTypeShape a sh:NodeShape ;
+    rdfs:label "Company organization type shape"@en,
+        "기업 표지와 조직 유형 일치"@ko ;
+    sh:property [ sh:in ( "Corporation" "Undetermined" ) ;
+            sh:message "A firm (gvc:Company) carries a non-firm organization type (other than Corporation or undetermined). Type such a node as core:Organization instead of gvc:Company."@en,
+                "기업(gvc:Company)에 기업 밖 기관 유형(Corporation·Undetermined 밖)이 붙었다. 이런 노드는 gvc:Company 가 아니라 core:Organization 으로 적는다."@ko ;
+            sh:name "organization type"@en,
+                "조직 유형(기업)"@ko ;
+            sh:path core:organizationType ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass gvc:Company .
+
+shapes:ControlledItemHSApproxShape a sh:NodeShape ;
+    rdfs:label "Controlled item HS approx shape"@en,
+        "ControlledItem HS 근사 최소치"@ko ;
+    sh:message "A designated item must have at least one HS approximation (ECCN and ECCN paragraph excepted)."@en,
+        "지정 품목은 HS 품목군 근사를 1개 이상 가져야 한다(ECCN·ECCN 항목은 예외)."@ko ;
+    sh:or ( [ sh:class intl:ECCN ] [ sh:class intl:ECCNParagraph ] [ sh:minCount 1 ;
+                sh:path intl:isApproximatedByHSCode ] ) ;
+    sh:severity sh:Violation ;
+    sh:targetClass intl:ControlledItem .
+
+shapes:ControlledItemIssuingControlShape a sh:NodeShape ;
+    rdfs:label "Controlled item issuing control shape"@en,
+        "ControlledItem 발령 통제 최소치"@ko ;
+    sh:message "A designated item must have at least one link to the issuing export control (ECCN and ECCN paragraph excepted)."@en,
+        "지정 품목은 발령 수출통제 연결을 1개 이상 가져야 한다(ECCN·ECCN 항목은 예외)."@ko ;
+    sh:or ( [ sh:class intl:ECCN ] [ sh:class intl:ECCNParagraph ] [ sh:minCount 1 ;
+                sh:path intl:isRestrictedBy ] ) ;
+    sh:severity sh:Violation ;
+    sh:targetClass intl:ControlledItem .
+
+shapes:ControlledItemShape a sh:NodeShape ;
+    rdfs:label "Controlled item shape"@en,
+        "ControlledItem 제약"@ko ;
+    sh:property [ sh:message "Designation wording absent (sources that ship no wording are a documented exception)."@en,
+                "지정 문언 부재(소스가 문언을 싣지 않는 예외는 문서화)."@ko ;
+            sh:minCount 1 ;
+            sh:name "designationWording"@en,
+                "designationWording"@ko ;
+            sh:path intl:designationWording ;
+            sh:severity sh:Warning ],
+        [ sh:class intl:ExportControl ;
+            sh:message "The issuing control linked from a designated item must be an ExportControl."@en,
+                "지정 품목의 발령 통제 연결 대상은 ExportControl."@ko ;
+            sh:name "isRestrictedBy"@en,
+                "isRestrictedBy"@ko ;
+            sh:path intl:isRestrictedBy ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Product ;
+            sh:message "The HS approximation target of a designated item must be a Product."@en,
+                "지정 품목의 HS 근사 대상은 Product."@ko ;
+            sh:name "is approximated by HS code"@en,
+                "isApproximatedByHSCode"@ko ;
+            sh:path intl:isApproximatedByHSCode ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:ControlledItem .
+
+shapes:CorrespondsToHSCodeShape a sh:NodeShape ;
+    rdfs:label "Corresponds to HS code shape"@en,
+        "HS 판 대응 형태"@ko ;
+    sh:property [ sh:class core:Product ;
+            sh:message "The object of correspondsToHSCode is a Product."@en,
+                "HS 판 대응 대상은 Product."@ko ;
+            sh:name "correspondsToHSCode"@en,
+                "HS판대응"@ko ;
+            sh:path core:correspondsToHSCode ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ sh:message "A correspondence between HS editions links a six-digit HS2022 product to a six-digit HS2017 product only."@en,
+                "HS 판 대응은 HS2022 6자리 품목에서 HS2017 6자리 품목으로만 잇는다."@ko ;
+            sh:select """
+        SELECT $this ?value WHERE {
+          $this <https://w3id.org/ssk-gain/ontology/core#correspondsToHSCode> ?value ; <https://w3id.org/ssk-gain/ontology/intl#hsVersion> ?v1 ; <https://w3id.org/ssk-gain/ontology/core#hsCode> ?h1 .
+          ?value <https://w3id.org/ssk-gain/ontology/intl#hsVersion> ?v2 ; <https://w3id.org/ssk-gain/ontology/core#hsCode> ?h2 .
+          FILTER (STR(?v1) != "HS2022" || STR(?v2) != "HS2017" || STRLEN(STR(?h1)) != 6 || STRLEN(STR(?h2)) != 6)
+        }""" ] ;
+    sh:targetSubjectsOf core:correspondsToHSCode .
+
+shapes:CountryChartColumnShape a sh:NodeShape ;
+    rdfs:label "Country chart column shape"@en,
+        "국가 차트 열 형태"@ko ;
+    sh:property [ sh:class core:Country ;
+            sh:name "requires license for"@en,
+                "허가필요국"@ko ;
+            sh:path intl:requiresLicenseFor ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:ReasonForControl ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "is column of reason"@en,
+                "열의사유"@ko ;
+            sh:path intl:isColumnOfReason ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A Country Chart column must be one of CB1-3, NP1-2, NS1-2, MT1, RS1-2, FC1, CC1-3, AT1-2."@en,
+                "국가 차트 열은 CB1~3·NP1~2·NS1~2·MT1·RS1~2·FC1·CC1~3·AT1~2 중 하나."@ko ;
+            sh:minCount 1 ;
+            sh:name "columnId"@en,
+                "열식별자"@ko ;
+            sh:path intl:columnId ;
+            sh:pattern "^(CB[1-3]|NP[12]|NS[12]|MT1|RS[12]|FC1|CC[1-3]|AT[12])$" ;
+            sh:severity sh:Violation ] ;
+    sh:sparql [ sh:message "The leading letters of the Country Chart column differ from the code of its reason for control (e.g. NS1 belongs to NS)."@en,
+                "국가 차트 열의 앞 글자와 소속 통제 사유 부호가 다르다(예: NS1 은 NS)."@ko ;
+            sh:select """
+        SELECT $this ?value WHERE {
+          $this <https://w3id.org/ssk-gain/ontology/intl#columnId> ?cid ; <https://w3id.org/ssk-gain/ontology/intl#isColumnOfReason> ?r .
+          ?r <https://w3id.org/ssk-gain/ontology/intl#reasonCode> ?value .
+          FILTER (!STRSTARTS(STR(?cid), STR(?value)))
+        }""" ] ;
+    sh:targetClass intl:CountryChartColumn .
+
+shapes:CountryShape a sh:NodeShape ;
+    rdfs:label "Country shape"@en,
+        "국가 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A country's canonical identifier must be ISO 3166-1 alpha-3 (three uppercase letters)."@en,
+                "국가의 정준 식별자는 ISO 3166-1 alpha-3(대문자 3자)."@ko ;
+            sh:minCount 1 ;
+            sh:name "canonicalId"@en,
+                "정준 식별자"@ko ;
+            sh:path core:canonicalId ;
+            sh:pattern "^[A-Z]{3}$" ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A country must carry exactly one ISO 3166-1 alpha-3 code (three uppercase letters)."@en,
+                "국가는 ISO 3166-1 alpha-3(대문자 3자) 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "isoAlpha3"@en,
+                "ISO3 코드"@ko ;
+            sh:path core:isoAlpha3 ;
+            sh:pattern "^[A-Z]{3}$" ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:Country .
+
+shapes:DependencyShape a sh:NodeShape ;
+    rdfs:label "Dependency shape"@en,
+        "의존관계 형태"@ko ;
+    sh:property [ sh:message "A dependency must have at least one dependent actor."@en,
+                "의존관계는 의존주체 1개 이상."@ko ;
+            sh:minCount 1 ;
+            sh:name "has dependent actor"@en,
+                "의존주체"@ko ;
+            sh:nodeKind sh:IRI ;
+            sh:path gvc:hasDependentActor ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 1 ;
+            sh:message "HHI must be 0 to 1 (sum of squared shares)."@en,
+                "HHI 는 0~1 (점유율 제곱합)."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "hhi"@en,
+                "HHI"@ko ;
+            sh:path gvc:hhi ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass gvc:Dependency .
+
+shapes:DisruptsShape a sh:NodeShape ;
+    rdfs:label "Disrupts shape"@en,
+        "disrupts 제약"@ko ;
+    sh:property [ sh:class gvc:TradeFlow ;
+            sh:message "Range of disrupts must be TradeFlow."@en,
+                "disrupts 의 range 는 TradeFlow."@ko ;
+            sh:name "disrupts"@en,
+                "disrupts"@ko ;
+            sh:path bridge:disrupts ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:GeopoliticalEvent .
+
+shapes:ECCNParagraphShape a sh:NodeShape ;
+    rdfs:label "ECCN paragraph shape"@en,
+        "ECCN 항목 형태"@ko ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:name "reserved"@en,
+                "예비항목"@ko ;
+            sh:path intl:reserved ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "paragraphId"@en,
+                "항목번호"@ko ;
+            sh:path intl:paragraphId ;
+            sh:severity sh:Violation ],
+        [ sh:message "The HS approximation of an ECCN paragraph must be a product with a six-digit HS code."@en,
+                "ECCN 항목의 HS 근사 대상은 HS 6자리 코드를 가진 품목."@ko ;
+            sh:name "is approximated by HS code"@en,
+                "HS근사(항목)"@ko ;
+            sh:node shapes:HS6ProductShape ;
+            sh:path intl:isApproximatedByHSCode ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:ECCN ;
+            sh:maxCount 1 ;
+            sh:message "A paragraph belongs to exactly one ECCN."@en,
+                "항목은 ECCN 하나에 속한다."@ko ;
+            sh:minCount 1 ;
+            sh:name "is paragraph of"@en,
+                "항목소속"@ko ;
+            sh:path intl:isParagraphOf ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:maxLength 240 ;
+            sh:name "paragraphText"@en,
+                "항목문언"@ko ;
+            sh:path intl:paragraphText ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:ECCNParagraph .
+
+shapes:ECCNShape a sh:NodeShape ;
+    rdfs:label "ECCN shape"@en,
+        "ECCN 형태"@ko ;
+    sh:property [ sh:in ( "T1" ) ;
+            sh:message "An ECCN node is built only from the official CCL (tier T1)."@en,
+                "ECCN 노드는 공식 CCL 에서만 만든다(tier T1)."@ko ;
+            sh:name "tier"@en,
+                "공식성등급"@ko ;
+            sh:path core:tier ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:CountryChartColumn ;
+            sh:name "is controlled under column"@en,
+                "통제열보유"@ko ;
+            sh:path intl:isControlledUnderColumn ;
+            sh:severity sh:Violation ],
+        [ sh:message "The HS approximation of an ECCN must be a product with a six-digit HS code."@en,
+                "ECCN 의 HS 근사 대상은 HS 6자리 코드를 가진 품목."@ko ;
+            sh:name "is approximated by HS code"@en,
+                "HS근사(ECCN)"@ko ;
+            sh:node shapes:HS6ProductShape ;
+            sh:path intl:isApproximatedByHSCode ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:ReasonForControl ;
+            sh:name "is controlled for reason"@en,
+                "통제사유보유"@ko ;
+            sh:path intl:isControlledForReason ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:message "An ECCN must have a heading."@en,
+                "ECCN 은 표제가 있어야 한다."@ko ;
+            sh:minCount 1 ;
+            sh:name "eccnHeading"@en,
+                "표제"@ko ;
+            sh:path intl:eccnHeading ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "An ECCN must have exactly one code of the form digit + A-E + three digits (e.g. 3A090). EAR99 is not a CCL entry and is not an ECCN node."@en,
+                "ECCN 은 「숫자 1 + A~E + 숫자 3」(예: 3A090) 정확히 1개. EAR99 는 CCL 조항이 아니므로 ECCN 노드로 두지 않는다."@ko ;
+            sh:minCount 1 ;
+            sh:name "eccn"@en,
+                "ECCN"@ko ;
+            sh:path intl:eccn ;
+            sh:pattern "^[0-9][A-E][0-9]{3}$" ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:ECCN .
+
+shapes:EdgeStatementShape a sh:NodeShape ;
+    rdfs:label "Edge statement shape"@en,
+        "간선 진술 형태(간선 하나 = 진술 노드 하나)"@ko ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "An edge carries at most one source and one tier. More than one means values of another edge were mixed in."@en,
+                "간선 하나에는 출처와 티어가 하나씩만 있다. 둘 이상이면 다른 간선의 값이 섞인 것이다."@ko ;
+            sh:name "tier"@en,
+                "간선 티어"@ko ;
+            sh:path core:tier ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:message "An edge statement points to exactly one subject, one predicate and one object. More than one means values of another edge were mixed into this statement."@en,
+                "간선 진술은 머리·관계·꼬리를 하나씩 가리킨다. 둘 이상이면 다른 간선의 값이 한 진술에 섞인 것이다."@ko ;
+            sh:minCount 1 ;
+            sh:name "edge subject"@en,
+                "간선 머리"@ko ;
+            sh:path rdf:subject ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:message "An edge statement points to exactly one subject, one predicate and one object. More than one means values of another edge were mixed into this statement."@en,
+                "간선 진술은 머리·관계·꼬리를 하나씩 가리킨다. 둘 이상이면 다른 간선의 값이 한 진술에 섞인 것이다."@ko ;
+            sh:minCount 1 ;
+            sh:name "edge object"@en,
+                "간선 꼬리"@ko ;
+            sh:path rdf:object ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:message "An edge carries at most one source and one tier. More than one means values of another edge were mixed in."@en,
+                "간선 하나에는 출처와 티어가 하나씩만 있다. 둘 이상이면 다른 간선의 값이 섞인 것이다."@ko ;
+            sh:name "source"@en,
+                "간선 출처"@ko ;
+            sh:path core:source ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:message "An edge statement points to exactly one subject, one predicate and one object. More than one means values of another edge were mixed into this statement."@en,
+                "간선 진술은 머리·관계·꼬리를 하나씩 가리킨다. 둘 이상이면 다른 간선의 값이 한 진술에 섞인 것이다."@ko ;
+            sh:minCount 1 ;
+            sh:name "edge relation"@en,
+                "간선 관계"@ko ;
+            sh:nodeKind sh:IRI ;
+            sh:path rdf:predicate ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ sh:message "The triple (subject, predicate, object) this edge statement points to is not in the graph, so values of another edge were attached here (a reification does not entail its triple, so the two are checked against each other)."@en,
+                "간선 진술이 가리키는 트리플(머리·관계·꼬리)이 그래프에 없다. 다른 간선의 값을 이 간선에 옮겨 단 것이다(reification 은 트리플을 함의하지 않으므로 따로 대조한다)."@ko ;
+            sh:select """
+        SELECT $this ?value WHERE {
+          $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> ?s ; <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> ?p ; <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> ?value .
+          FILTER NOT EXISTS { ?s ?p ?value }
+        }""" ] ;
+    sh:targetClass rdf:Statement .
+
+shapes:EdgeTierRequiredShape a sh:NodeShape ;
+    rdfs:label "Edge tier required shape"@en,
+        "EdgeTierRequiredShape"@ko ;
+    sh:property [ sh:message "Every edge must carry a tier, T1 to T4."@en,
+                "간선은 티어(T1~T4)가 있어야 한다."@ko ;
+            sh:minCount 1 ;
+            sh:path core:tier ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass rdf:Statement .
+
+shapes:ExportControlShape a sh:NodeShape ;
+    rdfs:label "Export control shape"@en,
+        "수출통제 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:name "controlScope"@en,
+                "통제범위"@ko ;
+            sh:path intl:controlScope ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:ExportControl .
+
+shapes:ExposesShape a sh:NodeShape ;
+    rdfs:label "Exposes shape"@en,
+        "exposes 제약"@ko ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Geopolitical risk must be non-negative."@en,
+                "지정학위험은 0 이상."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "geoRisk"@en,
+                "지정학위험"@ko ;
+            sh:path bridge:geoRisk ;
+            sh:severity sh:Violation ],
+        [ sh:class gvc:RiskNode ;
+            sh:message "Range of exposes must be RiskNode."@en,
+                "exposes 의 range 는 RiskNode."@ko ;
+            sh:name "exposes"@en,
+                "exposes"@ko ;
+            sh:path bridge:exposes ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass gvc:Dependency .
+
+shapes:GeopoliticalEventShape a sh:NodeShape ;
+    rdfs:label "Geopolitical event shape"@en,
+        "지정학사건 형태"@ko ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:message "A geopolitical event must carry exactly one event date."@en,
+                "지정학 사건은 사건일 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "eventDate"@en,
+                "사건일"@ko ;
+            sh:path intl:eventDate ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:GeopoliticalEvent .
+
+shapes:IdentifierWarrantShape a sh:NodeShape ;
+    rdfs:label "Identifier warrant shape"@en,
+        "식별자 근거 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "authoritative" "provisional" ) ;
+            sh:maxCount 1 ;
+            sh:message "The identifier warrant must be authoritative or provisional."@en,
+                "식별자 근거는 authoritative 또는 provisional 중 하나."@ko ;
+            sh:name "identifierStatus"@en,
+                "식별자상태"@ko ;
+            sh:path core:identifierStatus ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:Entity .
+
+shapes:IsIssuedBySubjectShape a sh:NodeShape ;
+    rdfs:label "Is issued by subject shape"@en,
+        "발령 기관 관계 주어 형태"@ko ;
+    sh:message "The subject of isIssuedBy is a listing fact (intl:SanctionListing) or a list (intl:Sanction)."@en,
+        "isIssuedBy 의 주어는 등재 사실(intl:SanctionListing) 또는 명단(intl:Sanction)."@ko ;
+    sh:or ( [ sh:class intl:SanctionListing ] [ sh:class intl:Sanction ] ) ;
+    sh:severity sh:Violation ;
+    sh:targetSubjectsOf intl:isIssuedBy .
+
+shapes:LicenseDestinationShape a sh:NodeShape ;
+    rdfs:label "License destination shape"@en,
+        "허가 요건 목적지 형태"@ko ;
+    sh:class intl:LicenseRequirement ;
+    sh:message "The subject of appliesToDestination is a license requirement row (intl:LicenseRequirement)."@en,
+        "목적지 관계의 주어는 허가 요건 행(intl:LicenseRequirement)."@ko ;
+    sh:property [ sh:class core:Country ;
+            sh:message "The object of appliesToDestination is a country (core:Country)."@en,
+                "목적지 관계의 대상은 나라(core:Country)."@ko ;
+            sh:name "applies to destination"@en,
+                "목적지"@ko ;
+            sh:path intl:appliesToDestination ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ sh:message "A license requirement row with a destination country needs its destination statement (destinationText)."@en,
+                "목적지 나라를 적은 허가 요건 행에는 목적지 문구(destinationText)가 있어야 한다."@ko ;
+            sh:select "SELECT $this ?value WHERE { $this <https://w3id.org/ssk-gain/ontology/intl#appliesToDestination> ?value . FILTER NOT EXISTS { $this <https://w3id.org/ssk-gain/ontology/intl#destinationText> ?t } }" ] ;
+    sh:targetSubjectsOf intl:appliesToDestination .
+
+shapes:LicenseRequirementShape a sh:NodeShape ;
+    rdfs:label "License requirement shape"@en,
+        "허가 요건 행 형태"@ko ;
+    sh:and ( [ sh:or ( [ sh:minCount 1 ;
+                            sh:path intl:usesCountryChartColumn ] [ sh:minCount 1 ;
+                            sh:path intl:destinationText ] ) ] ) ;
+    sh:or ( [ sh:minCount 1 ;
+                sh:path intl:appliesForReason ] [ sh:minCount 1 ;
+                sh:path intl:reasonLabel ] ) ;
+    sh:property [ sh:in ( "entire_entry" "sub_items" "technology_or_software_for" "other" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "scopeType"@en,
+                "적용범위유형"@ko ;
+            sh:path intl:scopeType ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:ECCNParagraph ;
+            sh:name "appliesToParagraph"@en,
+                "적용항목"@ko ;
+            sh:path intl:appliesToParagraph ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:CountryChartColumn ;
+            sh:name "uses country chart column"@en,
+                "국가차트열"@ko ;
+            sh:path intl:usesCountryChartColumn ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:ReasonForControl ;
+            sh:maxCount 1 ;
+            sh:name "applies for reason"@en,
+                "통제사유"@ko ;
+            sh:path intl:appliesForReason ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:ECCN ;
+            sh:maxCount 1 ;
+            sh:message "A license requirement row points to exactly one ECCN (restricts path 1)."@en,
+                "허가 요건 행은 ECCN 하나만 가리킨다(restricts 경로 1)."@ko ;
+            sh:minCount 1 ;
+            sh:name "restricts"@en,
+                "restricts"@ko ;
+            sh:path bridge:restricts ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:LicenseRequirement .
+
+shapes:ListingLicenseRequirementShape a sh:NodeShape ;
+    rdfs:label "Listing license requirement shape"@en,
+        "등재 허가 요건 형태"@ko ;
+    sh:message "A listing license requirement is not a row of the control list (intl:LicenseRequirement)."@en,
+        "등재 허가 요건은 통제 목록의 허가 요건 행(intl:LicenseRequirement)이 아니다."@ko ;
+    sh:not [ sh:class intl:LicenseRequirement ] ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "A listing license requirement belongs to exactly one listing fact."@en,
+                "등재 허가 요건은 등재 사실 정확히 1개에 속한다."@ko ;
+            sh:minCount 1 ;
+            sh:name "listing record"@en,
+                "등재 사실"@ko ;
+            sh:path [ sh:inversePath intl:imposesLicenseRequirement ] ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A listing license requirement has exactly one requirement text (requirementText)."@en,
+                "등재 허가 요건에는 원문(requirementText)이 정확히 1개 있어야 한다."@ko ;
+            sh:minCount 1 ;
+            sh:name "requirement text"@en,
+                "요건 문언"@ko ;
+            sh:path intl:requirementText ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "all_subject_items" "ccl_items" "other" ) ;
+            sh:maxCount 1 ;
+            sh:message "The covered item scope is exactly one of all_subject_items, ccl_items and other."@en,
+                "적용 품목 범위는 정확히 1개이고 정해진 부호(all_subject_items, ccl_items, other) 가운데 하나다."@ko ;
+            sh:minCount 1 ;
+            sh:name "covered item scope"@en,
+                "적용 품목 범위"@ko ;
+            sh:path intl:coveredItemScope ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:targetClass intl:ListingLicenseRequirement .
+
+shapes:ListingRequirementLinkShape a sh:NodeShape ;
+    rdfs:label "Listing requirement link shape"@en,
+        "등재 허가 요건 관계 형태"@ko ;
+    sh:class intl:SanctionListing ;
+    sh:message "The subject of imposesLicenseRequirement is a listing fact (intl:SanctionListing)."@en,
+        "등재 허가 요건 관계의 주어는 등재 사실(intl:SanctionListing)."@ko ;
+    sh:property [ sh:class intl:ListingLicenseRequirement ;
+            sh:message "The object of imposesLicenseRequirement is a listing license requirement (intl:ListingLicenseRequirement)."@en,
+                "등재 허가 요건 관계의 대상은 등재 허가 요건(intl:ListingLicenseRequirement)."@ko ;
+            sh:name "imposes license requirement"@en,
+                "등재 허가 요건"@ko ;
+            sh:path intl:imposesLicenseRequirement ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:targetSubjectsOf intl:imposesLicenseRequirement .
+
+shapes:LocationShape a sh:NodeShape ;
+    rdfs:label "Location shape"@en,
+        "공간노드 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A spatial node's QID must match Q followed by digits; at most one."@en,
+                "공간노드 QID 는 Q+숫자 형식 최대 1개."@ko ;
+            sh:name "wikidataQID"@en,
+                "Wikidata QID"@ko ;
+            sh:path core:wikidataQID ;
+            sh:pattern "^Q[0-9]+$" ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:Location .
+
+shapes:MarketShareShape a sh:NodeShape ;
+    rdfs:label "Market share shape"@en,
+        "시장점유율 값범위"@ko ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxInclusive 100 ;
+            sh:message "Market share must be 0 to 100."@en,
+                "시장점유율은 0~100."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "marketShare"@en,
+                "시장점유율"@ko ;
+            sh:path gvc:marketShare ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass gvc:Company .
+
+shapes:OrganizationShape a sh:NodeShape ;
+    rdfs:label "Organization shape"@en,
+        "조직 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "An organization should carry at least one name (recommended)."@en,
+                "조직은 명칭(name) 1개 이상 권고."@ko ;
+            sh:minCount 1 ;
+            sh:name "name"@en,
+                "명칭"@ko ;
+            sh:path core:label ;
+            sh:severity sh:Warning ],
+        [ sh:class core:Country ;
+            sh:message "The object of isHeadquarteredIn is a Country (more than one is allowed)."@en,
+                "본사위치 range 는 Country(여러 개 허용)."@ko ;
+            sh:name "is headquartered in"@en,
+                "본사위치"@ko ;
+            sh:path intl:isHeadquarteredIn ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Country ;
+            sh:maxCount 1 ;
+            sh:message "isIncorporatedIn must point to a Country; at most one."@en,
+                "법인설립국 range 는 Country, 최대 1개."@ko ;
+            sh:name "is incorporated in"@en,
+                "법인설립국"@ko ;
+            sh:path intl:isIncorporatedIn ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "LEI must follow ISO 17442 (20 alphanumeric characters); at most one."@en,
+                "LEI 는 ISO 17442 형식(20자 영숫자)이어야 하며 1개만 허용."@ko ;
+            sh:name "lei"@en,
+                "LEI"@ko ;
+            sh:path core:lei ;
+            sh:pattern "^[A-Z0-9]{18}[0-9]{2}$" ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:Organization .
+
+shapes:OrganizationTypeShape a sh:NodeShape ;
+    rdfs:label "Organization type shape"@en,
+        "조직 유형 형태"@ko ;
+    sh:message "An organization type requires its basis (core:organizationTypeBasis)."@en,
+        "조직 유형이 있으면 그 근거(core:organizationTypeBasis)도 있어야 한다."@ko ;
+    sh:or ( [ sh:maxCount 0 ;
+                sh:path core:organizationType ] [ sh:minCount 1 ;
+                sh:path core:organizationTypeBasis ] ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "At most one organization type basis, as a string."@en,
+                "조직 유형 근거는 문자열 최대 1개."@ko ;
+            sh:name "organization type basis"@en,
+                "조직 유형 근거"@ko ;
+            sh:path core:organizationTypeBasis ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:in ( "Corporation" "GovernmentOrganization" "NGO" "ResearchOrganization" "EducationalOrganization" "Undetermined" ) ;
+            sh:maxCount 1 ;
+            sh:message "Organization type is one of Corporation, GovernmentOrganization, NGO, ResearchOrganization, EducationalOrganization or Undetermined, using the schema.org names as written."@en,
+                "조직 유형은 Corporation·GovernmentOrganization·NGO·ResearchOrganization·EducationalOrganization·Undetermined 가운데 하나(schema.org 이름 그대로)."@ko ;
+            sh:name "organization type"@en,
+                "조직 유형"@ko ;
+            sh:path core:organizationType ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:Organization .
+
+shapes:OwnershipAssertionShape a sh:NodeShape ;
+    rdfs:label "Ownership assertion shape"@en,
+        "소유관계진술 형태"@ko ;
+    sh:property [ sh:class core:Organization ;
+            sh:maxCount 1 ;
+            sh:message "The owner of an ownership assertion must be exactly one Organization."@en,
+                "소유관계진술의 소유자는 Organization 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "has owner"@en,
+                "소유자"@ko ;
+            sh:path intl:hasOwner ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Organization ;
+            sh:maxCount 1 ;
+            sh:message "The owned organization of an ownership assertion must be exactly one Organization."@en,
+                "소유관계진술의 피소유조직은 Organization 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "has owned organization"@en,
+                "피소유조직"@ko ;
+            sh:path intl:hasOwnedOrganization ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 100 ;
+            sh:message "Ownership share must be 0 to 100, at most one."@en,
+                "지분율은 0~100, 최대 1개."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "ownershipPct"@en,
+                "지분율"@ko ;
+            sh:path intl:ownershipPct ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:OwnershipAssertion .
+
+shapes:OwnershipPathShape a sh:NodeShape ;
+    rdfs:label "Ownership path shape"@en,
+        "소유경로 형태"@ko ;
+    sh:property [ sh:class intl:SanctionedEntity ;
+            sh:maxCount 1 ;
+            sh:message "An ownership path must start at exactly one SanctionedEntity."@en,
+                "소유경로 시작은 SanctionedEntity 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "starts at entity"@en,
+                "경로시작"@ko ;
+            sh:path intl:startsAtEntity ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Organization ;
+            sh:maxCount 1 ;
+            sh:message "An ownership path must end at exactly one Organization."@en,
+                "소유경로 끝은 Organization 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "ends at organization"@en,
+                "경로끝"@ko ;
+            sh:path intl:endsAtOrganization ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:OwnershipPath .
+
+shapes:PriceIndexShape a sh:NodeShape ;
+    rdfs:label "Price index shape"@en,
+        "가격지수 형태"@ko ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:name "indexValue"@en,
+                "지수값"@ko ;
+            sh:path gvc:indexValue ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Product ;
+            sh:message "A price index must reference at least one product."@en,
+                "가격지수는 대상 품목 1개 이상."@ko ;
+            sh:minCount 1 ;
+            sh:name "is price index of"@en,
+                "가격대상"@ko ;
+            sh:path gvc:isPriceIndexOf ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass gvc:PriceIndex .
+
+shapes:ProductShape a sh:NodeShape ;
+    rdfs:label "Product shape"@en,
+        "품목 형태"@ko ;
+    sh:property [ sh:in ( "HS2022" "HS2017" ) ;
+            sh:maxCount 1 ;
+            sh:message "The edition of an HS product node is one value, HS2022 or HS2017."@en,
+                "HS 품목 노드의 판은 HS2022 또는 HS2017 하나."@ko ;
+            sh:name "hsVersion"@en,
+                "HS판(품목)"@ko ;
+            sh:path intl:hsVersion ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:message "An HS code has 2 (chapter), 4 (heading), 6 (subheading), 8 or 10 digits."@en,
+                "HS코드는 2(류)·4(호)·6(소호)·8·10자리 숫자."@ko ;
+            sh:name "hsCode"@en,
+                "HS코드"@ko ;
+            sh:path core:hsCode ;
+            sh:pattern "^([0-9]{2}|[0-9]{4}|[0-9]{6}|[0-9]{8}|[0-9]{10})$" ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:Product .
+
+shapes:ProvidesInputShape a sh:NodeShape ;
+    rdfs:label "Provides input shape"@en,
+        "투입 공급 형태"@ko ;
+    sh:message "The subject of providesInput is a company (gvc:Company), a country (core:Country) or an unattributed provider group (gvc:UnattributedProviderGroup)."@en,
+        "투입 공급의 주어는 기업(gvc:Company), 나라(core:Country), 귀속 미상 공급자 묶음(gvc:UnattributedProviderGroup) 가운데 하나."@ko ;
+    sh:or ( [ sh:class gvc:Company ] [ sh:class core:Country ] [ sh:class gvc:UnattributedProviderGroup ] ) ;
+    sh:property [ sh:message "The object of providesInput is an input (gvc:Input) or a product (core:Product)."@en,
+                "투입 공급의 대상은 투입물(gvc:Input) 또는 품목(core:Product)."@ko ;
+            sh:name "providesInput"@en,
+                "투입공급 대상"@ko ;
+            sh:or ( [ sh:class gvc:Input ] [ sh:class core:Product ] ) ;
+            sh:path gvc:providesInput ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:targetSubjectsOf gvc:providesInput .
+
+shapes:ReasonForControlShape a sh:NodeShape ;
+    rdfs:label "Reason for control shape"@en,
+        "통제 사유 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "NS" "MT" "NP" "CB" "CC" "CW" "RS" "SL" "SS" "UN" "AT" "FC" "EI" "SI" ) ;
+            sh:maxCount 1 ;
+            sh:message "A reason for control code must be one of NS, MT, NP, CB, CC, CW, RS, SL, SS, UN, AT, FC, EI, SI. A reason without a code, such as foreign policy, goes in reasonLabel of the license requirement row."@en,
+                "통제 사유 부호는 NS·MT·NP·CB·CC·CW·RS·SL·SS·UN·AT·FC·EI·SI 중 하나. foreign policy 처럼 부호가 없는 사유는 허가 요건 행의 reasonLabel 로."@ko ;
+            sh:minCount 1 ;
+            sh:name "reasonCode"@en,
+                "사유부호"@ko ;
+            sh:path intl:reasonCode ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:ReasonForControl .
+
+shapes:RestrictsDerivedTargetShape a sh:NodeShape ;
+    rdfs:label "Restricts derived target shape"@en,
+        "restricts 경로 (2) 치역 = HS 근사를 가진 지정 품목"@ko ;
+    sh:property [ sh:in ( "official_hs_list" ) ;
+            sh:maxCount 1 ;
+            sh:name "derivationBasis"@en,
+                "도출근거"@ko ;
+            sh:path intl:derivationBasis ;
+            sh:severity sh:Violation ],
+        [ sh:message "The target of a path (2) restricts must be a designated item with an HS approximation (isApproximatedByHSCode)."@en,
+                "경로 (2) 의 restricts 대상은 HS 근사(isApproximatedByHSCode)를 가진 지정 품목이어야 한다."@ko ;
+            sh:name "restricts"@en,
+                "restricts(경로 2)"@ko ;
+            sh:node [ sh:class intl:ControlledItem ;
+                    sh:property [ sh:minCount 1 ;
+                            sh:path intl:isApproximatedByHSCode ] ] ;
+            sh:path bridge:restricts ;
+            sh:severity sh:Violation ] ;
+    sh:targetSubjectsOf intl:derivationBasis .
+
+shapes:RestrictsProvenanceShape a sh:NodeShape ;
+    rdfs:label "Restricts provenance shape"@en,
+        "restricts 만드는 경로 제한"@ko ;
+    sh:message "restricts may only be created from an official CCL license requirement row (path 1) or from a measure whose derivationBasis is official_hs_list (path 2). restricts extracted from the Federal Register by a language model is not accepted."@en,
+        "restricts 는 공식 CCL 허가 요건 행(경로 1) 또는 derivationBasis 가 official_hs_list 인 조치(경로 2)에서만 만든다. 연방관보 LLM 추출 restricts 는 받지 않는다."@ko ;
+    sh:or ( [ sh:class intl:LicenseRequirement ] [ sh:in ( "official_hs_list" ) ;
+                sh:minCount 1 ;
+                sh:path intl:derivationBasis ] ) ;
+    sh:severity sh:Violation ;
+    sh:targetSubjectsOf bridge:restricts .
+
+shapes:RestrictsShape a sh:NodeShape ;
+    rdfs:label "Restricts shape"@en,
+        "restricts 제약"@ko ;
+    sh:property [ sh:class intl:ControlledItem ;
+            sh:message "The range of restricts is ControlledItem."@en,
+                "restricts 의 range 는 ControlledItem."@ko ;
+            sh:name "restricts"@en,
+                "restricts"@ko ;
+            sh:path bridge:restricts ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:ExportControl .
+
+shapes:SameLeiConsistentHeadquarters a sh:NodeShape ;
+    rdfs:label "Same LEI consistent headquarters shape"@en,
+        "같은 LEI 본사 소재국 일치"@ko ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Conflicts with another node carrying the same LEI on isHeadquarteredIn. Suspect a misassigned identifier or a wrong merge."@en,
+                "같은 LEI 를 가진 다른 노드와 본사 소재국이 어긋난다. 식별자 오부여 또는 오병합을 의심할 것."@ko ;
+            sh:prefixes shapes:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this core:lei ?lei . $this <https://w3id.org/ssk-gain/ontology/intl#isHeadquarteredIn> ?mine . ?other core:lei ?lei . ?other <https://w3id.org/ssk-gain/ontology/intl#isHeadquarteredIn> ?value . FILTER (?other != $this && ?value != ?mine) }" ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:Organization .
+
+shapes:SameLeiConsistentIncorporation a sh:NodeShape ;
+    rdfs:label "Same LEI consistent incorporation shape"@en,
+        "같은 LEI 법인설립국 일치"@ko ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "Conflicts with another node carrying the same LEI on isIncorporatedIn. Suspect a misassigned identifier or a wrong merge."@en,
+                "같은 LEI 를 가진 다른 노드와 법인설립국이 어긋난다. 식별자 오부여 또는 오병합을 의심할 것."@ko ;
+            sh:prefixes shapes:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this core:lei ?lei . $this <https://w3id.org/ssk-gain/ontology/intl#isIncorporatedIn> ?mine . ?other core:lei ?lei . ?other <https://w3id.org/ssk-gain/ontology/intl#isIncorporatedIn> ?value . FILTER (?other != $this && ?value != ?mine) }" ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:Organization .
+
+shapes:SanctionIdShape a sh:NodeShape ;
+    rdfs:label "Sanction id shape"@en,
+        "제재 식별 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A sanction measure must have exactly one canonical identifier."@en,
+                "제재 조치는 정준 식별자 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "canonicalId"@en,
+                "정준 식별자"@ko ;
+            sh:path core:canonicalId ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:Sanction .
+
+shapes:SanctionIssuerShape a sh:NodeShape ;
+    rdfs:label "Sanction issuer shape"@en,
+        "제재 명단 발령 기관 형태"@ko ;
+    sh:property [ sh:class core:Organization ;
+            sh:maxCount 1 ;
+            sh:message "The issuing authority of a list (intl:Sanction) is at most one organization (core:Organization)."@en,
+                "명단(intl:Sanction)의 발령 기관은 조직(core:Organization) 최대 1개."@ko ;
+            sh:name "is issued by"@en,
+                "발령기관"@ko ;
+            sh:path intl:isIssuedBy ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Country ;
+            sh:message "The country that enacted a list (intl:Sanction) is a country (core:Country)."@en,
+                "명단(intl:Sanction)을 제정한 나라는 나라(core:Country)."@ko ;
+            sh:name "is enacted by"@en,
+                "제정 나라"@ko ;
+            sh:path intl:isEnactedBy ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:Sanction .
+
+shapes:SanctionListingShape a sh:NodeShape ;
+    rdfs:label "Sanction listing shape"@en,
+        "제재등재사실 형태"@ko ;
+    sh:property [ sh:class core:Organization ;
+            sh:maxCount 1 ;
+            sh:message "The issuing authority must be an Organization, at most one."@en,
+                "발령기관은 Organization, 최대 1개."@ko ;
+            sh:name "is issued by"@en,
+                "발령기관"@ko ;
+            sh:path intl:isIssuedBy ;
+            sh:severity sh:Violation ],
+        [ sh:message "A listing fact must have at least one underlying measure (a sanction or an export control)."@en,
+                "등재 사실은 근거 조치(제재 또는 수출통제) 1개 이상."@ko ;
+            sh:minCount 1 ;
+            sh:name "is based on measure"@en,
+                "근거조치"@ko ;
+            sh:or ( [ sh:class intl:Sanction ] [ sh:class intl:ExportControl ] ) ;
+            sh:path intl:isBasedOnMeasure ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Organization ;
+            sh:maxCount 1 ;
+            sh:message "A listing fact must have exactly one listed organization."@en,
+                "등재 사실은 등재조직 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "lists organization"@en,
+                "등재조직"@ko ;
+            sh:path intl:listsOrganization ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:message "A listing fact should carry at least one source."@en,
+                "등재 사실은 출처 1개 이상 권고."@ko ;
+            sh:minCount 1 ;
+            sh:name "source"@en,
+                "출처"@ko ;
+            sh:path core:source ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass intl:SanctionListing .
+
+shapes:SanctionShape a sh:NodeShape ;
+    rdfs:label "Sanction shape"@en,
+        "제재 형태"@ko ;
+    sh:property [ sh:message "listsEntity must point to a SanctionedEntity or a Person."@en,
+                "제재 등재 대상은 SanctionedEntity 또는 Person."@ko ;
+            sh:name "listsEntity"@en,
+                "제재등재"@ko ;
+            sh:or ( [ sh:class intl:SanctionedEntity ] [ sh:class core:Person ] ) ;
+            sh:path intl:listsEntity ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:message "Sanction date must be xsd:date; at most one."@en,
+                "제재일은 xsd:date, 최대 1개."@ko ;
+            sh:name "sanctionDate"@en,
+                "제재일"@ko ;
+            sh:path intl:sanctionDate ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass intl:Sanction .
+
+shapes:SourceCoverageIdShape a sh:NodeShape ;
+    rdfs:label "Source coverage id shape"@en,
+        "커버리지 식별 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "A source coverage must have exactly one canonical identifier."@en,
+                "소스 커버리지는 정준 식별자 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "canonicalId"@en,
+                "정준 식별자"@ko ;
+            sh:path core:canonicalId ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:SourceCoverage .
+
+shapes:SourceCoverageShape a sh:NodeShape ;
+    rdfs:label "Source coverage shape"@en,
+        "소스 커버리지 형태"@ko ;
+    sh:property [ sh:datatype xsd:gYear ;
+            sh:maxCount 1 ;
+            sh:message "Coverage start must be at most one gYear (omitted for non-temporal sources)."@en,
+                "커버리지 시작은 gYear 최대 1개(무시간 소스는 생략 가능)."@ko ;
+            sh:name "coverageStart"@en,
+                "커버리지시작"@ko ;
+            sh:path core:coverageStart ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:gYear ;
+            sh:maxCount 1 ;
+            sh:message "Coverage end must be at most one gYear."@en,
+                "커버리지 종료는 gYear 최대 1개."@ko ;
+            sh:name "coverageEnd"@en,
+                "커버리지종료"@ko ;
+            sh:path core:coverageEnd ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:message "Observed count must be one non-negative integer (zero means that the source was searched and holds no records)."@en,
+                "관측수는 0 이상 정수 1개 필수(0 은 출처를 찾아보았고 기록이 없다는 뜻)."@ko ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:name "observedCount"@en,
+                "관측수"@ko ;
+            sh:path core:observedCount ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:message "A coverage declaration must carry exactly one source name."@en,
+                "커버리지 선언은 소스명 1개 필수."@ko ;
+            sh:minCount 1 ;
+            sh:name "source"@en,
+                "소스"@ko ;
+            sh:path core:source ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:SourceCoverage .
+
+shapes:SubparagraphShape a sh:NodeShape ;
+    rdfs:label "Subparagraph shape"@en,
+        "상위 항목 형태"@ko ;
+    sh:class intl:ECCNParagraph ;
+    sh:message "The subject of isSubparagraphOf is an ECCN paragraph (intl:ECCNParagraph)."@en,
+        "상위 항목 관계의 주어는 ECCN 항목(intl:ECCNParagraph)."@ko ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "A paragraph has at most one paragraph immediately above it."@en,
+                "바로 위 항목은 최대 1개."@ko ;
+            sh:name "is subparagraph of"@en,
+                "상위 항목 수"@ko ;
+            sh:path intl:isSubparagraphOf ;
+            sh:severity sh:Violation ],
+        [ sh:class intl:ECCNParagraph ;
+            sh:message "The object of isSubparagraphOf is an ECCN paragraph (intl:ECCNParagraph)."@en,
+                "상위 항목 관계의 대상은 ECCN 항목(intl:ECCNParagraph)."@ko ;
+            sh:name "is subparagraph of"@en,
+                "상위 항목"@ko ;
+            sh:path intl:isSubparagraphOf ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:sparql [ sh:message "A paragraph and the paragraph immediately above it belong to the same ECCN."@en,
+                "항목과 바로 위 항목은 같은 ECCN 에 속해야 한다."@ko ;
+            sh:select "SELECT $this ?value WHERE { $this <https://w3id.org/ssk-gain/ontology/intl#isSubparagraphOf> ?value ; <https://w3id.org/ssk-gain/ontology/intl#isParagraphOf> ?a . ?value <https://w3id.org/ssk-gain/ontology/intl#isParagraphOf> ?b . FILTER(?a != ?b) }" ],
+        [ sh:message "Following isSubparagraphOf leads back to the same paragraph (a cycle)."@en,
+                "상위 항목을 따라가면 자기 자신으로 돌아온다(순환)."@ko ;
+            sh:select "SELECT $this ?value WHERE { $this <https://w3id.org/ssk-gain/ontology/intl#isSubparagraphOf>+ $this . BIND($this AS ?value) }" ],
+        [ sh:message "A paragraph number starts with the number of the paragraph immediately above it followed by a full stop."@en,
+                "항목 번호는 바로 위 항목 번호에 점을 붙인 글자로 시작해야 한다."@ko ;
+            sh:select "SELECT $this ?value WHERE { $this <https://w3id.org/ssk-gain/ontology/intl#isSubparagraphOf> ?value ; <https://w3id.org/ssk-gain/ontology/intl#paragraphId> ?a . ?value <https://w3id.org/ssk-gain/ontology/intl#paragraphId> ?b . FILTER(!STRSTARTS(STR(?a), CONCAT(STR(?b), '.'))) }" ] ;
+    sh:targetSubjectsOf intl:isSubparagraphOf .
+
+shapes:SubsidiaryCycleShape a sh:NodeShape ;
+    rdfs:label "Subsidiary cycle shape"@en,
+        "자회사 순환 형태"@ko ;
+    sh:severity sh:Violation ;
+    sh:sparql [ sh:message "Following the subsidiary relation leads back to the same organization (a cycle)."@en,
+                "자회사 관계를 따라가면 자기 자신으로 돌아온다(순환)."@ko ;
+            sh:select "SELECT $this ?value WHERE { $this <https://w3id.org/ssk-gain/ontology/intl#isSubsidiaryOf>+ $this . BIND($this AS ?value) }" ] ;
+    sh:targetSubjectsOf intl:isSubsidiaryOf .
+
+shapes:SuppliedControlledItemShape a sh:NodeShape ;
+    rdfs:label "Supplied controlled item shape"@en,
+        "공급 통제 품목 형태"@ko ;
+    sh:class gvc:SupplyEdge ;
+    sh:message "The subject of hasSuppliedControlledItem is a supply relation (gvc:SupplyEdge)."@en,
+        "공급 통제 품목 관계의 주어는 공급관계(gvc:SupplyEdge)."@ko ;
+    sh:property [ sh:class intl:ControlledItem ;
+            sh:message "The object of hasSuppliedControlledItem is a controlled item (intl:ControlledItem)."@en,
+                "공급 통제 품목 관계의 대상은 통제 품목(intl:ControlledItem)."@ko ;
+            sh:name "has supplied controlled item"@en,
+                "공급 통제 품목"@ko ;
+            sh:path bridge:hasSuppliedControlledItem ;
+            sh:severity sh:Violation ] ;
+    sh:severity sh:Violation ;
+    sh:targetSubjectsOf bridge:hasSuppliedControlledItem .
+
+shapes:SupplyEdgeShape a sh:NodeShape ;
+    rdfs:label "Supply edge shape"@en,
+        "공급관계 형태"@ko ;
+    sh:property [ sh:class core:Organization ;
+            sh:maxCount 1 ;
+            sh:message "A supply edge must have exactly one customer (Organization)."@en,
+                "공급관계는 수요자(Organization) 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "has customer"@en,
+                "수요자"@ko ;
+            sh:path gvc:hasCustomer ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Product ;
+            sh:message "Range of hasSuppliedProduct must be Product."@en,
+                "공급품목 range 는 Product."@ko ;
+            sh:name "has supplied product"@en,
+                "공급품목"@ko ;
+            sh:path gvc:hasSuppliedProduct ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 1 ;
+            sh:message "Confidence must be 0 to 1."@en,
+                "신뢰도는 0~1."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "confidence"@en,
+                "신뢰도"@ko ;
+            sh:path core:confidence ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Organization ;
+            sh:maxCount 1 ;
+            sh:message "A supply edge must have exactly one supplier (Organization)."@en,
+                "공급관계는 공급자(Organization) 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "has supplier"@en,
+                "공급자"@ko ;
+            sh:path gvc:hasSupplier ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass gvc:SupplyEdge .
+
+shapes:TemporalScopeShape a sh:NodeShape ;
+    rdfs:label "Temporal scope shape"@en,
+        "시간범위 형태"@ko ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:name "validFrom"@en,
+                "유효시작"@ko ;
+            sh:path core:validFrom ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:name "validTo"@en,
+                "유효종료"@ko ;
+            sh:path core:validTo ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass core:TemporalScope .
+
+shapes:TierValueShape a sh:NodeShape ;
+    rdfs:label "Tier value shape"@en,
+        "티어 값 형태"@ko ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "T1" "T2" "T3" "T4" ) ;
+            sh:message "Tier is one of the strings T1 to T4 (numeric forms such as 1 or 2 are not allowed)."@en,
+                "티어는 「T1」~「T4」 문자(숫자 1·2 꼴 금지)."@ko ;
+            sh:name "tier"@en,
+                "티어"@ko ;
+            sh:path core:tier ;
+            sh:severity sh:Violation ] ;
+    sh:targetSubjectsOf core:tier .
+
+shapes:TradeFlowShape a sh:NodeShape ;
+    rdfs:label "Trade flow shape"@en,
+        "무역흐름 형태"@ko ;
+    sh:property [ sh:class core:Country ;
+            sh:maxCount 1 ;
+            sh:message "A trade flow must have exactly one origin Country."@en,
+                "무역흐름 수출국은 Country 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "originates from country"@en,
+                "수출국"@ko ;
+            sh:path gvc:originatesFromCountry ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "Trade value must be non-negative."@en,
+                "무역액은 0 이상."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "tradeValueUSD"@en,
+                "무역액USD"@ko ;
+            sh:path gvc:tradeValueUSD ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Country ;
+            sh:maxCount 1 ;
+            sh:message "A trade flow must have exactly one destination Country."@en,
+                "무역흐름 수입국은 Country 정확히 1개."@ko ;
+            sh:minCount 1 ;
+            sh:name "is destined for country"@en,
+                "수입국"@ko ;
+            sh:path gvc:isDestinedForCountry ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Product ;
+            sh:message "A trade flow must reference at least one Product."@en,
+                "무역흐름은 품목(Product) 1개 이상."@ko ;
+            sh:minCount 1 ;
+            sh:name "trades product"@en,
+                "무역품목"@ko ;
+            sh:path gvc:tradesProduct ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:message "Trade quantity must be non-negative."@en,
+                "무역수량은 0 이상."@ko ;
+            sh:minInclusive 0 ;
+            sh:name "tradeQuantity"@en,
+                "무역수량"@ko ;
+            sh:path gvc:tradeQuantity ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass gvc:TradeFlow .
+
+shapes:UnattributedProviderGroupShape a sh:NodeShape ;
+    rdfs:label "Unattributed provider group shape"@en,
+        "귀속 미상 공급자 묶음 형태"@ko ;
+    sh:message "An unattributed provider group is never also a company (gvc:Company) or a country (core:Country): it is not counted as either."@en,
+        "귀속 미상 공급자 묶음은 기업(gvc:Company)이나 나라(core:Country)를 겸하지 않는다(기업·나라로 세지 않음)."@ko ;
+    sh:not [ sh:class core:Country ],
+        [ sh:class gvc:Company ] ;
+    sh:severity sh:Violation ;
+    sh:targetClass gvc:UnattributedProviderGroup .
+
+shapes:HS6ProductShape a sh:NodeShape ;
+    rdfs:label "HS6 product shape"@en,
+        "HS6 품목(블록)"@ko ;
+    sh:class core:Product ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "The HS approximation target of an ECCN must be a product with a six-digit HS code (an ECCN node cannot be the target)."@en,
+                "ECCN 의 HS 근사 대상은 HS 6자리 코드를 가진 품목이어야 한다(ECCN 노드는 대상이 될 수 없다)."@ko ;
+            sh:minCount 1 ;
+            sh:name "hsCode"@en,
+                "HS6"@ko ;
+            sh:path core:hsCode ;
+            sh:pattern "^[0-9]{6}$" ;
+            sh:severity sh:Violation ] .
+
+shapes:prefixes a owl:Ontology ;
+    sh:declare [ sh:namespace "https://w3id.org/ssk-gain/ontology/core#"^^xsd:anyURI ;
+            sh:prefix "core" ],
+        [ sh:namespace "https://w3id.org/ssk-gain/ontology/intl#"^^xsd:anyURI ;
+            sh:prefix "intl" ] .
+

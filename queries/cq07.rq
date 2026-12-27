@@ -1,0 +1,10 @@
+# From where does a country import a product in a year, and how concentrated is it (HHI)?
+PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+SELECT ?country ?product ?year (GROUP_CONCAT(DISTINCT STR(?origin); separator=" | ") AS ?origins) (SUM((?value/?total)*(?value/?total)) AS ?hhi) WHERE {
+  { SELECT ?country ?product ?year (SUM(?v) AS ?total) WHERE {
+      ?f gvc:isDestinedForCountry ?country ; gvc:tradesProduct ?product ; core:validFrom ?s ; gvc:tradeValueUSD ?v . BIND(YEAR(?s) AS ?year) } GROUP BY ?country ?product ?year }
+  { SELECT ?country ?product ?importYear ?origin (SUM(?w) AS ?value) WHERE {
+      ?g gvc:isDestinedForCountry ?country ; gvc:tradesProduct ?product ; core:validFrom ?t ; gvc:originatesFromCountry ?origin ; gvc:tradeValueUSD ?w . BIND(YEAR(?t) AS ?importYear) } GROUP BY ?country ?product ?importYear ?origin }
+  FILTER(?importYear = ?year && ?total > 0)
+} GROUP BY ?country ?product ?year

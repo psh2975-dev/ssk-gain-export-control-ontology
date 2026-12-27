@@ -1,0 +1,22 @@
+# Which items under one entry differ in whether a license is required for the same destination? The destination is set in both VALUES lines.
+# ?needs is an item that a requirement names. ?doesNot is an item that no requirement reaches for that destination, not even an undetermined one.
+PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT DISTINCT ?eccn ?needs ?doesNot ?destination WHERE {
+  VALUES ?destination { <https://example.org/cq/CountryC> }
+  ?row bridge:restricts ?eccn ; intl:scopeType "sub_items" ; intl:appliesToParagraph ?needs ; (intl:usesCountryChartColumn/intl:requiresLicenseFor)|intl:appliesToDestination ?destination .
+  ?doesNot intl:isParagraphOf ?eccn .
+  MINUS {
+    VALUES ?destination { <https://example.org/cq/CountryC> }
+    ?other bridge:restricts ?eccn .
+    # the requirement reaches the destination, or leaves it open
+    { ?other (intl:usesCountryChartColumn/intl:requiresLicenseFor)|intl:appliesToDestination ?destination }
+    UNION { ?other bridge:restricts ?eccn . FILTER NOT EXISTS { ?other intl:usesCountryChartColumn ?c } FILTER NOT EXISTS { ?other intl:appliesToDestination ?d } }
+    UNION { ?other intl:usesCountryChartColumn ?column . ?destination a core:Country . FILTER NOT EXISTS { ?any intl:requiresLicenseFor ?destination } FILTER NOT EXISTS { ?other intl:appliesToDestination ?destination } }
+    # and covers the item, a part of it, or names no item
+    { ?other bridge:restricts ?eccn . FILTER NOT EXISTS { ?other intl:appliesToParagraph ?none } ?doesNot intl:isParagraphOf ?eccn }
+    UNION { ?other intl:appliesToParagraph ?top . ?doesNot intl:isSubparagraphOf* ?top }
+    UNION { ?other intl:appliesToParagraph ?part . ?part intl:isSubparagraphOf+ ?doesNot }
+  }
+}

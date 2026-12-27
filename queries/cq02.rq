@@ -1,0 +1,15 @@
+# How did bilateral trade in a product change before and after a policy event?
+# All recorded trade on either side of the event is added up, so compare the values only when the two spans are equally long.
+# A flow is placed by its first day, so the trade of the whole year in which the event falls counts as before it.
+PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
+PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>
+SELECT ?event ?product ?origin ?destination (SUM(?b) AS ?before) (SUM(?a) AS ?after) WHERE {
+  { SELECT DISTINCT ?event ?date ?product ?origin ?destination WHERE {
+      ?event a intl:GeopoliticalEvent ; intl:eventDate ?date ; bridge:disrupts ?disrupted .
+      ?disrupted gvc:tradesProduct ?product ; gvc:originatesFromCountry ?origin ; gvc:isDestinedForCountry ?destination } }
+  ?flow gvc:tradesProduct ?product ; gvc:originatesFromCountry ?origin ; gvc:isDestinedForCountry ?destination ;
+        gvc:tradeValueUSD ?value ; core:validFrom ?start .
+  BIND(IF(?start < ?date, ?value, 0) AS ?b) BIND(IF(?start >= ?date, ?value, 0) AS ?a)
+} GROUP BY ?event ?product ?origin ?destination

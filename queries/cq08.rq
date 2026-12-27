@@ -1,0 +1,5 @@
+# Which organizations with headquarters in a country are listed under a measure?
+PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
+SELECT ?country ?measure ?organization WHERE {
+  ?listing intl:listsOrganization ?organization ; intl:isBasedOnMeasure ?measure . ?organization intl:isHeadquarteredIn ?country .
+}
