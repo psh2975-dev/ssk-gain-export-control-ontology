@@ -11,6 +11,7 @@ It continues release 0.1.13 (https://doi.org/10.5281/zenodo.21808343). All 128 t
 still here: 100 unchanged in name and 28 as deprecated equivalents of a new name.
 
 Repository of this release: https://github.com/psh2975-dev/ssk-gain-export-control-ontology
+Archived copy: https://doi.org/10.5281/zenodo.25684664 (the content of the tag `v0.9.0`)
 Release 0.1.13 keeps its own repository: https://github.com/psh2975-dev/ssk-gain-ontology
 
 ## Contents
