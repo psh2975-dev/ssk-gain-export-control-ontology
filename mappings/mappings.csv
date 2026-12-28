@@ -1,0 +1,529 @@
+term,vocabulary,relation,counterpart,basis
+core:Component,followthemoney,none,,both judgments
+core:Component,coypu,broad,coy:Product,both judgments
+core:Component,tarrifiq,broad,tarrifiq:HSCode,in line with core:Product; its class of the same name means a part in a list of materials
+core:Country,followthemoney,broad,ftm:Territory,both judgments
+core:Country,coypu,close,coy:Country,both judgments
+core:Country,tarrifiq,close,tarrifiq:Country,closer
+core:Entity,followthemoney,narrow,ftm:Thing,definition: links and intervals stand outside it
+core:Entity,coypu,none,,both judgments
+core:Entity,tarrifiq,none,,both judgments
+core:Equipment,followthemoney,none,,both judgments
+core:Equipment,coypu,broad,coy:Product,both judgments
+core:Equipment,tarrifiq,broad,tarrifiq:HSCode + tarrifiq:Product,in line with core:Product
+core:Event,followthemoney,close,ftm:Event,both judgments
+core:Event,coypu,close,coy:Event,both judgments
+core:Event,tarrifiq,none,,both judgments
+core:Identifier,followthemoney,related,ftm:Identification,both judgments
+core:Identifier,coypu,none,,both judgments
+core:Identifier,tarrifiq,none,,both judgments
+core:Location,followthemoney,close,ftm:Address,both judgments
+core:Location,coypu,close,coy:Location,both judgments
+core:Location,tarrifiq,none,,both judgments
+core:Material,followthemoney,none,,both judgments
+core:Material,coypu,broad,coy:Material,both judgments
+core:Material,tarrifiq,broad,tarrifiq:HSCode,in line with core:Product
+core:Organization,followthemoney,close,ftm:Organization,both judgments
+core:Organization,coypu,narrow,coy:Company,both judgments
+core:Organization,tarrifiq,narrow,tarrifiq:Supplier,both judgments
+core:Person,followthemoney,exact,ftm:Person,both judgments
+core:Person,coypu,none,,both judgments
+core:Person,tarrifiq,none,,both judgments
+core:Policy,followthemoney,none,,both judgments
+core:Policy,coypu,narrow,gta:StateAct + gta:Intervention,definition: acts that change trade conditions only
+core:Policy,tarrifiq,narrow,tarrifiq:TradeRestriction,definition: restrictions of trade only
+core:Product,followthemoney,related,ftm:EconomicActivity:vedCode,"kind: a code on a declaration, no class of goods"
+core:Product,coypu,close,coy:Product,both judgments
+core:Product,tarrifiq,close,tarrifiq:HSCode,both judgments
+core:Record,followthemoney,related,ftm:Documentation,closer: a link to a document that gives evidence
+core:Record,coypu,related,coy:Feature,closer: annotation class for datasets
+core:Record,tarrifiq,none,,both judgments
+core:SourceCoverage,followthemoney,none,,both judgments
+core:SourceCoverage,coypu,none,,both judgments
+core:SourceCoverage,tarrifiq,none,,both judgments
+core:TemporalScope,followthemoney,related,ftm:Interval,both judgments
+core:TemporalScope,coypu,broad,coy:Timespan,definition: any period
+core:TemporalScope,tarrifiq,none,,both judgments
+core:alternateId,followthemoney,related,ftm:Interval:recordId,"subject: the key of the source record, stated on links"
+core:alternateId,coypu,broad,coy:hasId,both judgments
+core:alternateId,tarrifiq,none,,both judgments
+core:canonicalId,followthemoney,none,,both judgments
+core:canonicalId,coypu,close,coy:hasId,both judgments
+core:canonicalId,tarrifiq,none,,both judgments
+core:collectedDate,followthemoney,close,ftm:Interval:retrievedAt + ftm:Thing:retrievedAt,both targets say the same
+core:collectedDate,coypu,related,coy:hasCreationTimestamp,both judgments
+core:collectedDate,tarrifiq,none,,both judgments
+core:confidence,followthemoney,none,,definition: confidence that two entities are the same
+core:confidence,coypu,none,,both judgments
+core:confidence,tarrifiq,none,,both judgments
+core:correspondsToHSCode,followthemoney,none,,both judgments
+core:correspondsToHSCode,coypu,none,,both judgments
+core:correspondsToHSCode,tarrifiq,none,,both judgments
+core:coverageEnd,followthemoney,none,,both judgments
+core:coverageEnd,coypu,none,,both judgments
+core:coverageEnd,tarrifiq,none,,both judgments
+core:coverageStart,followthemoney,none,,both judgments
+core:coverageStart,coypu,none,,both judgments
+core:coverageStart,tarrifiq,none,,both judgments
+core:declaresCoverage,followthemoney,none,,both judgments
+core:declaresCoverage,coypu,none,,both judgments
+core:declaresCoverage,tarrifiq,none,,both judgments
+core:endYear,followthemoney,close,ftm:Interval:endDate,both judgments
+core:endYear,coypu,related,coy:hasEndDate,both judgments
+core:endYear,tarrifiq,none,,both judgments
+core:evidenceType,followthemoney,none,,both judgments
+core:evidenceType,coypu,none,,both judgments
+core:evidenceType,tarrifiq,none,,both judgments
+core:hasBroaderHSCode,followthemoney,none,,both judgments
+core:hasBroaderHSCode,coypu,none,,both judgments
+core:hasBroaderHSCode,tarrifiq,none,,both judgments
+core:hasIdentifier,followthemoney,related,ftm:Identification:holder,both judgments
+core:hasIdentifier,coypu,broad,coy:isIdentifiedBy,rule 2: any thing as object
+core:hasIdentifier,tarrifiq,none,,both judgments
+core:hasTemporalScope,followthemoney,related,ftm:Interval:startDate + ftm:Interval:endDate,both judgments
+core:hasTemporalScope,coypu,related,coy:hasTimespan,both judgments
+core:hasTemporalScope,tarrifiq,none,,both judgments
+core:hsCode,followthemoney,related,ftm:EconomicActivity:vedCode,both judgments
+core:hsCode,coypu,close,coy:hasHsCode,both judgments
+core:hsCode,tarrifiq,related,tarrifiq:CLASSIFIED_UNDER,both judgments
+core:identifierScheme,followthemoney,related,ftm:Identification:type,in line with core:Identifier
+core:identifierScheme,coypu,none,,both judgments
+core:identifierScheme,tarrifiq,none,,both judgments
+core:identifierStatus,followthemoney,none,,both judgments
+core:identifierStatus,coypu,none,,both judgments
+core:identifierStatus,tarrifiq,none,,both judgments
+core:identifierValue,followthemoney,related,ftm:Identification:number,in line with core:Identifier
+core:identifierValue,coypu,related,coy:hasId,subject: the identified thing
+core:identifierValue,tarrifiq,none,,both judgments
+core:isAssociatedWith,followthemoney,none,,both judgments
+core:isAssociatedWith,coypu,none,,both judgments
+core:isAssociatedWith,tarrifiq,none,,both judgments
+core:isRecordOf,followthemoney,related,ftm:Documentation:entity,in line with core:Record
+core:isRecordOf,coypu,none,,both judgments
+core:isRecordOf,tarrifiq,none,,both judgments
+core:isoAlpha3,followthemoney,related,ftm:Territory:territoryCode,both judgments
+core:isoAlpha3,coypu,close,coy:hasIsoCode,both judgments
+core:isoAlpha3,tarrifiq,none,,both judgments
+core:label,followthemoney,close,ftm:Thing:name,both judgments
+core:label,coypu,close,coy:hasName,both judgments
+core:label,tarrifiq,none,,both judgments
+core:lei,followthemoney,exact,ftm:LegalEntity:leiCode,both judgments
+core:lei,coypu,close,coy:hasLeiCode,both judgments
+core:lei,tarrifiq,none,,both judgments
+core:observedCount,followthemoney,none,,both judgments
+core:observedCount,coypu,none,,both judgments
+core:observedCount,tarrifiq,none,,both judgments
+core:organizationType,followthemoney,broad,ftm:LegalEntity:legalForm,"definition: any company or organization type, as text"
+core:organizationType,coypu,related,coy:hasLegalForm,both judgments
+core:organizationType,tarrifiq,none,,both judgments
+core:organizationTypeBasis,followthemoney,none,,both judgments
+core:organizationTypeBasis,coypu,none,,both judgments
+core:organizationTypeBasis,tarrifiq,none,,both judgments
+core:registrationStatus,followthemoney,related,ftm:LegalEntity:status,both judgments
+core:registrationStatus,coypu,related,coy:isActive,"closer: status of the company, not of its registration"
+core:registrationStatus,tarrifiq,none,,both judgments
+core:source,followthemoney,close,ftm:Thing:publisher + ftm:Interval:publisher,both judgments
+core:source,coypu,close,coy:hasSource,both judgments
+core:source,tarrifiq,none,,both judgments
+core:startYear,followthemoney,close,ftm:Interval:startDate,both judgments
+core:startYear,coypu,related,coy:hasStartDate,both judgments
+core:startYear,tarrifiq,none,,both judgments
+core:tier,followthemoney,none,,both judgments
+core:tier,coypu,none,,both judgments
+core:tier,tarrifiq,none,,both judgments
+core:validFrom,followthemoney,close,ftm:Interval:startDate,both judgments
+core:validFrom,coypu,related,coy:hasStartDate,both judgments
+core:validFrom,tarrifiq,none,,both judgments
+core:validTo,followthemoney,close,ftm:Interval:endDate,both judgments
+core:validTo,coypu,related,coy:hasEndDate,both judgments
+core:validTo,tarrifiq,none,,both judgments
+core:wikidataQID,followthemoney,exact,ftm:Thing:wikidataId,both judgments
+core:wikidataQID,coypu,none,,both judgments
+core:wikidataQID,tarrifiq,none,,both judgments
+intl:ControlledItem,followthemoney,none,,both judgments
+intl:ControlledItem,coypu,related,coy:Product,"definition: goods of the Harmonized System, without technology"
+intl:ControlledItem,tarrifiq,related,tarrifiq:ProhibitedProduct,both judgments
+intl:CountryChartColumn,followthemoney,none,,both judgments
+intl:CountryChartColumn,coypu,none,,both judgments
+intl:CountryChartColumn,tarrifiq,none,,both judgments
+intl:ECCN,followthemoney,none,,both judgments
+intl:ECCN,coypu,none,,both judgments
+intl:ECCN,tarrifiq,related,tarrifiq:ExportLicence,both judgments
+intl:ECCNParagraph,followthemoney,none,,both judgments
+intl:ECCNParagraph,coypu,none,,both judgments
+intl:ECCNParagraph,tarrifiq,related,tarrifiq:LegalClause,"closer: a clause, not a category of items"
+intl:ExportControl,followthemoney,related,"topic ""export.control""",both judgments
+intl:ExportControl,coypu,broad,gta:Intervention + gta:ExportAndImportPolicyInstruments,"kind: the second is a type of measures, not a measure"
+intl:ExportControl,tarrifiq,broad,tarrifiq:TradeRestriction,both judgments
+intl:FinancialSanction,followthemoney,related,ftm:Sanction,both judgments
+intl:FinancialSanction,coypu,broad,gta:Intervention,closer: any policy instrument
+intl:FinancialSanction,tarrifiq,broad,tarrifiq:Sanction,both judgments
+intl:GeopoliticalEvent,followthemoney,broad,ftm:Event,both judgments
+intl:GeopoliticalEvent,coypu,close,coy:SocioPoliticalEvent + coy:Event,closer: event of social and political weight
+intl:GeopoliticalEvent,tarrifiq,none,,both judgments
+intl:InvestmentRestriction,followthemoney,related,"topic ""invest.ban""",both judgments
+intl:InvestmentRestriction,coypu,broad,gta:Intervention + gta:ForeignInvestmentPolicy,kind: the second is a type of measures
+intl:InvestmentRestriction,tarrifiq,broad,tarrifiq:Sanction,both judgments
+intl:LicenseRequirement,followthemoney,none,,both judgments
+intl:LicenseRequirement,coypu,broad,gta:Intervention,both judgments
+intl:LicenseRequirement,tarrifiq,related,tarrifiq:ExportLicence,"definition: the authorization, without a rule on items and destinations"
+intl:ListingLicenseRequirement,followthemoney,related,ftm:Sanction:provisions,both judgments
+intl:ListingLicenseRequirement,coypu,broad,gta:Intervention,both judgments
+intl:ListingLicenseRequirement,tarrifiq,related,tarrifiq:ExportLicence,"definition: the authorization, not what a listing requires"
+intl:OwnershipAssertion,followthemoney,close,ftm:Ownership,both judgments
+intl:OwnershipAssertion,coypu,related,coy:hasLegalAffiliation,both judgments
+intl:OwnershipAssertion,tarrifiq,none,,both judgments
+intl:OwnershipPath,followthemoney,related,ftm:Thing:riskSource,both judgments
+intl:OwnershipPath,coypu,none,,both judgments
+intl:OwnershipPath,tarrifiq,none,,both judgments
+intl:ReasonForControl,followthemoney,none,,both judgments
+intl:ReasonForControl,coypu,none,,both judgments
+intl:ReasonForControl,tarrifiq,none,,both judgments
+intl:Sanction,followthemoney,related,ftm:Sanction,both judgments
+intl:Sanction,coypu,broad,gta:Intervention,closer: any policy instrument
+intl:Sanction,tarrifiq,close,tarrifiq:Sanction,both judgments
+intl:SanctionListing,followthemoney,close,ftm:Sanction,both judgments
+intl:SanctionListing,coypu,none,,both judgments
+intl:SanctionListing,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION + tarrifiq:Sanction,kind: a plain relation
+intl:SanctionedEntity,followthemoney,close,"topic ""sanction"" + topic ""export.control""","rule 1: another kind of term, but restated without loss"
+intl:SanctionedEntity,coypu,none,,both judgments
+intl:SanctionedEntity,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION,both judgments
+intl:TechTransferBan,followthemoney,related,ftm:Sanction,in line with intl:Sanction
+intl:TechTransferBan,coypu,broad,gta:Intervention,closer: any policy instrument
+intl:TechTransferBan,tarrifiq,broad,tarrifiq:Sanction + tarrifiq:TradeRestriction,definition: ours is a kind of sanction
+intl:TradeMeasure,followthemoney,none,,both judgments
+intl:TradeMeasure,coypu,close,gta:Intervention,both judgments
+intl:TradeMeasure,tarrifiq,narrow,tarrifiq:TradeRestriction,both judgments
+intl:appliesForReason,followthemoney,none,,both judgments
+intl:appliesForReason,coypu,none,,both judgments
+intl:appliesForReason,tarrifiq,none,,both judgments
+intl:appliesToDestination,followthemoney,none,,both judgments
+intl:appliesToDestination,coypu,broad,gta:hasAffectedJurisdiction,both judgments
+intl:appliesToDestination,tarrifiq,broad,tarrifiq:APPLIES_TO,both judgments
+intl:appliesToParagraph,followthemoney,none,,both judgments
+intl:appliesToParagraph,coypu,broad,gta:hasAffectedProduct,closer: used for this in our comparison of answers
+intl:appliesToParagraph,tarrifiq,broad,tarrifiq:APPLIES_TO,both judgments
+intl:bansTechTransferTo,followthemoney,related,ftm:Sanction:entity,both judgments
+intl:bansTechTransferTo,coypu,none,,both judgments
+intl:bansTechTransferTo,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION,direction: from the listed party to the measure
+intl:cclCategory,followthemoney,none,,both judgments
+intl:cclCategory,coypu,none,,both judgments
+intl:cclCategory,tarrifiq,none,,both judgments
+intl:cclGroup,followthemoney,none,,both judgments
+intl:cclGroup,coypu,none,,both judgments
+intl:cclGroup,tarrifiq,none,,both judgments
+intl:columnId,followthemoney,none,,both judgments
+intl:columnId,coypu,none,,both judgments
+intl:columnId,tarrifiq,none,,both judgments
+intl:controlScope,followthemoney,related,ftm:Sanction:provisions,both judgments
+intl:controlScope,coypu,none,,both judgments
+intl:controlScope,tarrifiq,related,tarrifiq:APPLIES_TO,"kind: a link, not a text"
+intl:correspondenceBasis,followthemoney,none,,both judgments
+intl:correspondenceBasis,coypu,none,,both judgments
+intl:correspondenceBasis,tarrifiq,none,,both judgments
+intl:correspondenceLevel,followthemoney,none,,both judgments
+intl:correspondenceLevel,coypu,none,,both judgments
+intl:correspondenceLevel,tarrifiq,none,,both judgments
+intl:correspondenceNote,followthemoney,none,,both judgments
+intl:correspondenceNote,coypu,none,,both judgments
+intl:correspondenceNote,tarrifiq,none,,both judgments
+intl:correspondenceRelationship,followthemoney,none,,both judgments
+intl:correspondenceRelationship,coypu,none,,both judgments
+intl:correspondenceRelationship,tarrifiq,none,,both judgments
+intl:coveredItemScope,followthemoney,related,ftm:Sanction:provisions,both judgments
+intl:coveredItemScope,coypu,none,,both judgments
+intl:coveredItemScope,tarrifiq,none,,both judgments
+intl:derivationBasis,followthemoney,none,,both judgments
+intl:derivationBasis,coypu,none,,both judgments
+intl:derivationBasis,tarrifiq,none,,both judgments
+intl:designationWording,followthemoney,none,,both judgments
+intl:designationWording,coypu,none,,rule 1: a general description field
+intl:designationWording,tarrifiq,none,,both judgments
+intl:destinationText,followthemoney,none,,both judgments
+intl:destinationText,coypu,none,,both judgments
+intl:destinationText,tarrifiq,none,,both judgments
+intl:eccn,followthemoney,none,,both judgments
+intl:eccn,coypu,none,,both judgments
+intl:eccn,tarrifiq,none,,both judgments
+intl:eccnHeading,followthemoney,none,,both judgments
+intl:eccnHeading,coypu,none,,both judgments
+intl:eccnHeading,tarrifiq,none,,both judgments
+intl:endsAtOrganization,followthemoney,related,ftm:Thing:riskSource,in line with intl:OwnershipPath
+intl:endsAtOrganization,coypu,none,,both judgments
+intl:endsAtOrganization,tarrifiq,none,,both judgments
+intl:eventDate,followthemoney,broad,ftm:Interval:date,rule 2: wider subject
+intl:eventDate,coypu,broad,coy:hasStartDate + coy:hasTimestamp,rule 2: wider subject
+intl:eventDate,tarrifiq,none,,both judgments
+intl:financiallySanctions,followthemoney,related,ftm:Sanction:entity,both judgments
+intl:financiallySanctions,coypu,none,,both judgments
+intl:financiallySanctions,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION,direction: from the listed party to the measure
+intl:hasAcquired,followthemoney,related,ftm:Succession + ftm:Ownership,"the first for a merger, the second for an acquisition"
+intl:hasAcquired,coypu,broad,coy:hasLegalAffiliation + coy:hasAffiliation,definition: the first is the nearer one
+intl:hasAcquired,tarrifiq,none,,both judgments
+intl:hasJointVentureWith,followthemoney,none,,both judgments
+intl:hasJointVentureWith,coypu,broad,coy:hasAffiliation,both judgments
+intl:hasJointVentureWith,tarrifiq,none,,both judgments
+intl:hasOwnedOrganization,followthemoney,broad,ftm:Ownership:asset,rule 2: any asset
+intl:hasOwnedOrganization,coypu,none,,both judgments
+intl:hasOwnedOrganization,tarrifiq,none,,both judgments
+intl:hasOwner,followthemoney,broad,ftm:Ownership:owner,rule 2: the owner of any asset
+intl:hasOwner,coypu,none,,both judgments
+intl:hasOwner,tarrifiq,none,,both judgments
+intl:hasProductionFacility,followthemoney,broad,ftm:Thing:addressEntity,closer: any address of an entity
+intl:hasProductionFacility,coypu,close,coy:hasFactory,both judgments
+intl:hasProductionFacility,tarrifiq,none,,both judgments
+intl:hasStrategicAllianceWith,followthemoney,none,,both judgments
+intl:hasStrategicAllianceWith,coypu,broad,coy:hasAffiliation,both judgments
+intl:hasStrategicAllianceWith,tarrifiq,none,,both judgments
+intl:hsVersion,followthemoney,none,,both judgments
+intl:hsVersion,coypu,none,,both judgments
+intl:hsVersion,tarrifiq,related,tarrifiq:RegulationVersion,both judgments
+intl:imposes,followthemoney,none,,both judgments
+intl:imposes,coypu,close,gta:hasImplementingJurisdiction,both judgments
+intl:imposes,tarrifiq,none,,both judgments
+intl:imposesLicenseRequirement,followthemoney,related,ftm:Sanction:provisions,both judgments
+intl:imposesLicenseRequirement,coypu,none,,both judgments
+intl:imposesLicenseRequirement,tarrifiq,related,tarrifiq:REQUIRES_LICENCE,rule 2: another subject
+intl:isApproximatedByHSCode,followthemoney,none,,both judgments
+intl:isApproximatedByHSCode,coypu,none,,both judgments
+intl:isApproximatedByHSCode,tarrifiq,related,tarrifiq:CLASSIFIED_UNDER,both judgments
+intl:isBasedOnMeasure,followthemoney,close,ftm:Sanction:program,both judgments
+intl:isBasedOnMeasure,coypu,none,,both judgments
+intl:isBasedOnMeasure,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION,subject: the listed party
+intl:isColumnOfReason,followthemoney,none,,both judgments
+intl:isColumnOfReason,coypu,none,,both judgments
+intl:isColumnOfReason,tarrifiq,none,,both judgments
+intl:isControlledForReason,followthemoney,none,,both judgments
+intl:isControlledForReason,coypu,none,,both judgments
+intl:isControlledForReason,tarrifiq,none,,both judgments
+intl:isControlledUnderColumn,followthemoney,none,,both judgments
+intl:isControlledUnderColumn,coypu,none,,both judgments
+intl:isControlledUnderColumn,tarrifiq,none,,both judgments
+intl:isEnactedBy,followthemoney,related,ftm:Sanction:country,both judgments
+intl:isEnactedBy,coypu,narrow,gta:hasImplementingJurisdiction,rule 2: narrower subject
+intl:isEnactedBy,tarrifiq,related,tarrifiq:GOVERNED_BY,closer
+intl:isExportControlledBy,followthemoney,none,,both judgments
+intl:isExportControlledBy,coypu,related,gta:hasAffectedProduct,direction: from the measure to the product
+intl:isExportControlledBy,tarrifiq,broad,tarrifiq:RESTRICTED_BY,both judgments
+intl:isHeadquarteredIn,followthemoney,broad,ftm:LegalEntity:mainCountry,both judgments
+intl:isHeadquarteredIn,coypu,broad,coy:hasCountryLocation,both judgments
+intl:isHeadquarteredIn,tarrifiq,none,,both judgments
+intl:isIncorporatedIn,followthemoney,related,ftm:LegalEntity:jurisdiction,definition: where the entity operates
+intl:isIncorporatedIn,coypu,related,coy:hasCountryLocation,definition: where the company is located
+intl:isIncorporatedIn,tarrifiq,none,,both judgments
+intl:isIssuedBy,followthemoney,close,ftm:Sanction:authority,both judgments
+intl:isIssuedBy,coypu,none,,both judgments
+intl:isIssuedBy,tarrifiq,related,tarrifiq:GOVERNED_BY,"definition: the authority that governs a thing, not the issuer of a listing"
+intl:isOwnedBy,followthemoney,close,ftm:Ownership,both judgments
+intl:isOwnedBy,coypu,related,coy:isPartOf + coy:hasLegalAffiliation,definition: neither says who owns whom
+intl:isOwnedBy,tarrifiq,none,,both judgments
+intl:isParagraphOf,followthemoney,none,,both judgments
+intl:isParagraphOf,coypu,none,,both judgments
+intl:isParagraphOf,tarrifiq,none,,both judgments
+intl:isRestrictedBy,followthemoney,none,,both judgments
+intl:isRestrictedBy,coypu,related,gta:hasAffectedProduct,both judgments
+intl:isRestrictedBy,tarrifiq,broad,tarrifiq:RESTRICTED_BY,both judgments
+intl:isSubparagraphOf,followthemoney,none,,both judgments
+intl:isSubparagraphOf,coypu,none,,both judgments
+intl:isSubparagraphOf,tarrifiq,none,,both judgments
+intl:isSubsidiaryOf,followthemoney,close,ftm:LegalEntity:parent,both judgments
+intl:isSubsidiaryOf,coypu,close,coy:isPartOf,closer: the group a company belongs to
+intl:isSubsidiaryOf,tarrifiq,none,,both judgments
+intl:itemsInHeading,followthemoney,none,,both judgments
+intl:itemsInHeading,coypu,none,,both judgments
+intl:itemsInHeading,tarrifiq,none,,both judgments
+intl:listsEntity,followthemoney,related,ftm:Sanction:entity,both judgments
+intl:listsEntity,coypu,none,,both judgments
+intl:listsEntity,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION,direction: from the listed party to the measure
+intl:listsOrganization,followthemoney,broad,ftm:Sanction:entity,rule 2: persons and other things too
+intl:listsOrganization,coypu,none,,both judgments
+intl:listsOrganization,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION,both judgments
+intl:listsPerson,followthemoney,broad,ftm:Sanction:entity,both judgments
+intl:listsPerson,coypu,none,,both judgments
+intl:listsPerson,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION,both judgments
+intl:ownershipPct,followthemoney,close,ftm:Ownership:percentage,both judgments
+intl:ownershipPct,coypu,none,,rule 1: any percentage of any thing
+intl:ownershipPct,tarrifiq,none,,both judgments
+intl:owns,followthemoney,close,ftm:Ownership,both judgments
+intl:owns,coypu,related,coy:hasLegalAffiliation,"definition: does not say who owns whom, and not for persons"
+intl:owns,tarrifiq,none,,both judgments
+intl:paragraphId,followthemoney,none,,both judgments
+intl:paragraphId,coypu,none,,both judgments
+intl:paragraphId,tarrifiq,none,,both judgments
+intl:paragraphText,followthemoney,none,,both judgments
+intl:paragraphText,coypu,none,,both judgments
+intl:paragraphText,tarrifiq,none,,both judgments
+intl:reasonCode,followthemoney,none,,both judgments
+intl:reasonCode,coypu,none,,both judgments
+intl:reasonCode,tarrifiq,none,,both judgments
+intl:reasonLabel,followthemoney,none,,both judgments
+intl:reasonLabel,coypu,none,,both judgments
+intl:reasonLabel,tarrifiq,none,,both judgments
+intl:relatedControls,followthemoney,none,,both judgments
+intl:relatedControls,coypu,none,,both judgments
+intl:relatedControls,tarrifiq,none,,both judgments
+intl:requirementText,followthemoney,related,ftm:Sanction:provisions,both judgments
+intl:requirementText,coypu,none,,both judgments
+intl:requirementText,tarrifiq,none,,both judgments
+intl:requiresLicenseFor,followthemoney,none,,both judgments
+intl:requiresLicenseFor,coypu,none,,both judgments
+intl:requiresLicenseFor,tarrifiq,related,tarrifiq:REQUIRES_LICENCE,both judgments
+intl:reserved,followthemoney,none,,both judgments
+intl:reserved,coypu,none,,both judgments
+intl:reserved,tarrifiq,none,,both judgments
+intl:restrictsInvestmentIn,followthemoney,related,"ftm:Sanction:entity + topic ""invest.ban""",both are needed
+intl:restrictsInvestmentIn,coypu,none,,both judgments
+intl:restrictsInvestmentIn,tarrifiq,related,tarrifiq:SUBJECT_TO_SANCTION,direction: from the listed party to the measure
+intl:sanctionDate,followthemoney,broad,ftm:Interval:startDate,rule 2: wider subject
+intl:sanctionDate,coypu,broad,gta:hasImplementationDate,rule 2: wider subject
+intl:sanctionDate,tarrifiq,none,,both judgments
+intl:scopeText,followthemoney,none,,both judgments
+intl:scopeText,coypu,none,,both judgments
+intl:scopeText,tarrifiq,none,,both judgments
+intl:scopeType,followthemoney,none,,both judgments
+intl:scopeType,coypu,none,,both judgments
+intl:scopeType,tarrifiq,none,,both judgments
+intl:startsAtEntity,followthemoney,related,ftm:Thing:riskSource,in line with intl:OwnershipPath
+intl:startsAtEntity,coypu,none,,both judgments
+intl:startsAtEntity,tarrifiq,none,,both judgments
+intl:usesCountryChartColumn,followthemoney,none,,both judgments
+intl:usesCountryChartColumn,coypu,none,,both judgments
+intl:usesCountryChartColumn,tarrifiq,none,,both judgments
+gvc:Company,followthemoney,close,ftm:Company,closer: any corporation
+gvc:Company,coypu,close,coy:Company,both judgments
+gvc:Company,tarrifiq,narrow,tarrifiq:Supplier,both judgments
+gvc:Dependency,followthemoney,none,,both judgments
+gvc:Dependency,coypu,related,coy:RegionalIndustryCoefficient,both judgments
+gvc:Dependency,tarrifiq,none,,both judgments
+gvc:Input,followthemoney,none,,both judgments
+gvc:Input,coypu,broad,coy:Material,definition: any material needed for other goods
+gvc:Input,tarrifiq,related,tarrifiq:Component,both judgments
+gvc:PriceIndex,followthemoney,none,,both judgments
+gvc:PriceIndex,coypu,related,coy:hasPrice,kind: a price on a product
+gvc:PriceIndex,tarrifiq,none,,both judgments
+gvc:RiskNode,followthemoney,related,ftm:Risk,both judgments
+gvc:RiskNode,coypu,none,,both judgments
+gvc:RiskNode,tarrifiq,none,,both judgments
+gvc:SupplyEdge,followthemoney,related,ftm:EconomicActivity,both judgments
+gvc:SupplyEdge,coypu,related,coy:hasSupplier + coy:isSupplierOf,kind: plain relations
+gvc:SupplyEdge,tarrifiq,related,tarrifiq:SUPPLIED_BY,both judgments
+gvc:TradeFlow,followthemoney,related,ftm:EconomicActivity,both judgments
+gvc:TradeFlow,coypu,close,vtf:Trade,"closer: no definition; it links product, place and value"
+gvc:TradeFlow,tarrifiq,related,tarrifiq:TradeCorridor,both judgments
+gvc:UnattributedProviderGroup,followthemoney,none,,both judgments
+gvc:UnattributedProviderGroup,coypu,none,,both judgments
+gvc:UnattributedProviderGroup,tarrifiq,none,,both judgments
+gvc:dependsOnProduct,followthemoney,none,,both judgments
+gvc:dependsOnProduct,coypu,none,,both judgments
+gvc:dependsOnProduct,tarrifiq,none,,both judgments
+gvc:dependsOnSupplier,followthemoney,none,,both judgments
+gvc:dependsOnSupplier,coypu,related,coy:hasRequirement,in line with gvc:Dependency
+gvc:dependsOnSupplier,tarrifiq,none,,both judgments
+gvc:directlySupplies,followthemoney,related,ftm:EconomicActivity,kind: a class for a consignment
+gvc:directlySupplies,coypu,broad,coy:isSupplierOf,both judgments
+gvc:directlySupplies,tarrifiq,related,tarrifiq:SUPPLIED_BY,both judgments
+gvc:disclosureResolution,followthemoney,none,,both judgments
+gvc:disclosureResolution,coypu,none,,both judgments
+gvc:disclosureResolution,tarrifiq,none,,both judgments
+gvc:hasCustomer,followthemoney,related,ftm:EconomicActivity:receiver,both judgments
+gvc:hasCustomer,coypu,related,coy:hasCustomer,both judgments
+gvc:hasCustomer,tarrifiq,none,,both judgments
+gvc:hasDependentActor,followthemoney,none,,both judgments
+gvc:hasDependentActor,coypu,related,coy:isRequiredBy,in line with gvc:Dependency
+gvc:hasDependentActor,tarrifiq,none,,both judgments
+gvc:hasSuppliedProduct,followthemoney,related,ftm:EconomicActivity:vedCode,both judgments
+gvc:hasSuppliedProduct,coypu,related,coy:hasProduct,subject: the company that makes it
+gvc:hasSuppliedProduct,tarrifiq,related,tarrifiq:SUPPLIED_BY,subject: the component
+gvc:hasSupplier,followthemoney,related,ftm:EconomicActivity:sender,both judgments
+gvc:hasSupplier,coypu,related,coy:hasSupplier,both judgments
+gvc:hasSupplier,tarrifiq,related,tarrifiq:SUPPLIED_BY,both judgments
+gvc:hasSupplyDestination,followthemoney,related,ftm:EconomicActivity:destinationCountry,both judgments
+gvc:hasSupplyDestination,coypu,none,,both judgments
+gvc:hasSupplyDestination,tarrifiq,related,tarrifiq:EXPORTS_TO,"closer: a relation of the two ends, without a supply relation"
+gvc:hhi,followthemoney,none,,both judgments
+gvc:hhi,coypu,none,,both judgments
+gvc:hhi,tarrifiq,none,,both judgments
+gvc:indexValue,followthemoney,none,,both judgments
+gvc:indexValue,coypu,related,coy:hasPrice,subject: a product
+gvc:indexValue,tarrifiq,none,,both judgments
+gvc:indirectlySupplies,followthemoney,none,,both judgments
+gvc:indirectlySupplies,coypu,broad,coy:isSupplierOf,both judgments
+gvc:indirectlySupplies,tarrifiq,none,,both judgments
+gvc:isDestinedForCountry,followthemoney,related,ftm:EconomicActivity:destinationCountry,both judgments
+gvc:isDestinedForCountry,coypu,related,cube:tradeCountry,both judgments
+gvc:isDestinedForCountry,tarrifiq,related,tarrifiq:EXPORTS_TO,both judgments
+gvc:isPriceIndexOf,followthemoney,none,,both judgments
+gvc:isPriceIndexOf,coypu,none,,both judgments
+gvc:isPriceIndexOf,tarrifiq,none,,both judgments
+gvc:marketShare,followthemoney,none,,both judgments
+gvc:marketShare,coypu,none,,both judgments
+gvc:marketShare,tarrifiq,none,,both judgments
+gvc:oemSupplies,followthemoney,none,,both judgments
+gvc:oemSupplies,coypu,broad,coy:isSupplierOf,both judgments
+gvc:oemSupplies,tarrifiq,none,,both judgments
+gvc:originatesFromCountry,followthemoney,related,ftm:EconomicActivity:departureCountry + ftm:EconomicActivity:originCountry,definition: the country from which the goods leave
+gvc:originatesFromCountry,coypu,related,cube:tradeCountry,both judgments
+gvc:originatesFromCountry,tarrifiq,related,tarrifiq:EXPORTS_TO + tarrifiq:ORIGINATES_IN,"subject: the exporting side, or the goods"
+gvc:producesProduct,followthemoney,none,,both judgments
+gvc:producesProduct,coypu,close,coy:hasProduct,both judgments
+gvc:producesProduct,tarrifiq,none,,both judgments
+gvc:providesInput,followthemoney,none,,both judgments
+gvc:providesInput,coypu,related,coy:hasProduct,both judgments
+gvc:providesInput,tarrifiq,related,tarrifiq:SUPPLIED_BY,direction: from the component to its supplier
+gvc:supplies,followthemoney,related,ftm:EconomicActivity,kind: a class for a consignment
+gvc:supplies,coypu,close,coy:isSupplierOf,both judgments
+gvc:supplies,tarrifiq,related,tarrifiq:SUPPLIED_BY,both judgments
+gvc:suppliesViaReroute,followthemoney,none,,both judgments
+gvc:suppliesViaReroute,coypu,broad,coy:isSupplierOf,both judgments
+gvc:suppliesViaReroute,tarrifiq,none,,both judgments
+gvc:tradeQuantity,followthemoney,none,,both judgments
+gvc:tradeQuantity,coypu,related,cube:weight,both judgments
+gvc:tradeQuantity,tarrifiq,none,,both judgments
+gvc:tradeValueUSD,followthemoney,related,ftm:EconomicActivity:customsAmount,both judgments
+gvc:tradeValueUSD,coypu,related,cube:value,both judgments
+gvc:tradeValueUSD,tarrifiq,none,,both judgments
+gvc:tradesProduct,followthemoney,related,ftm:EconomicActivity:vedCode,both judgments
+gvc:tradesProduct,coypu,close,vtf:hasTradeProduct,closer: in line with gvc:TradeFlow
+gvc:tradesProduct,tarrifiq,none,,both judgments
+bridge:affects,followthemoney,related,ftm:Thing:riskSource,direction: from the entity at risk to the designated one
+bridge:affects,coypu,none,,both judgments
+bridge:affects,tarrifiq,none,,both judgments
+bridge:bridgeRelation,followthemoney,none,,both judgments
+bridge:bridgeRelation,coypu,none,,both judgments
+bridge:bridgeRelation,tarrifiq,none,,both judgments
+bridge:circumvents,followthemoney,none,,both judgments
+bridge:circumvents,coypu,none,,both judgments
+bridge:circumvents,tarrifiq,none,,both judgments
+bridge:disrupts,followthemoney,none,,both judgments
+bridge:disrupts,coypu,broad,coy:hasImpactOn,both judgments
+bridge:disrupts,tarrifiq,none,,both judgments
+bridge:exposes,followthemoney,none,,both judgments
+bridge:exposes,coypu,none,,both judgments
+bridge:exposes,tarrifiq,none,,both judgments
+bridge:geoRisk,followthemoney,related,"topic ""geo.risk""","kind: a tag, not a value"
+bridge:geoRisk,coypu,related,coy:hasRiskLevel,both judgments
+bridge:geoRisk,tarrifiq,none,,both judgments
+bridge:hasSuppliedControlledItem,followthemoney,none,,both judgments
+bridge:hasSuppliedControlledItem,coypu,none,,both judgments
+bridge:hasSuppliedControlledItem,tarrifiq,none,,both judgments
+bridge:hops,followthemoney,none,,both judgments
+bridge:hops,coypu,none,,both judgments
+bridge:hops,tarrifiq,none,,both judgments
+bridge:lag,followthemoney,none,,both judgments
+bridge:lag,coypu,none,,both judgments
+bridge:lag,tarrifiq,none,,both judgments
+bridge:magnitude,followthemoney,none,,both judgments
+bridge:magnitude,coypu,none,,both judgments
+bridge:magnitude,tarrifiq,none,,both judgments
+bridge:restricts,followthemoney,none,,both judgments
+bridge:restricts,coypu,broad,gta:hasAffectedProduct,closer: used for this in our comparison of answers
+bridge:restricts,tarrifiq,related,tarrifiq:RESTRICTED_BY,direction: from the item to the measure
+bridge:riskScore,followthemoney,none,,both judgments
+bridge:riskScore,coypu,related,coy:hasRiskScore,both judgments
+bridge:riskScore,tarrifiq,none,,both judgments
+bridge:scope,followthemoney,none,,both judgments
+bridge:scope,coypu,none,,both judgments
+bridge:scope,tarrifiq,none,,both judgments
+bridge:suspicion,followthemoney,none,,both judgments
+bridge:suspicion,coypu,none,,both judgments
+bridge:suspicion,tarrifiq,none,,both judgments

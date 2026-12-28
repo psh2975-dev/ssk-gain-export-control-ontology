@@ -15,7 +15,7 @@ ssk:shapes a owl:Ontology ;
     dcterms:created "2026-08-01"^^xsd:date ;
     dcterms:title "SSK-GAIN export control ontology: SHACL shapes"@en,
         "SSK 온톨로지 SHACL 제약(shapes)"@ko ;
-    owl:versionInfo "0.9.0" .
+    owl:versionInfo "0.10.0" .
 
 shapes:AffectsShape a sh:NodeShape ;
     rdfs:label "Affects shape"@en,
@@ -729,13 +729,13 @@ shapes:OrganizationTypeShape a sh:NodeShape ;
 shapes:OwnershipAssertionShape a sh:NodeShape ;
     rdfs:label "Ownership assertion shape"@en,
         "소유관계진술 형태"@ko ;
-    sh:property [ sh:class core:Organization ;
-            sh:maxCount 1 ;
-            sh:message "The owner of an ownership assertion must be exactly one Organization."@en,
-                "소유관계진술의 소유자는 Organization 정확히 1개."@ko ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "The owner of an ownership assertion must be exactly one Organization or Person."@en,
+                "소유관계진술의 소유자는 Organization 또는 Person 정확히 1개."@ko ;
             sh:minCount 1 ;
             sh:name "has owner"@en,
                 "소유자"@ko ;
+            sh:or ( [ sh:class core:Organization ] [ sh:class core:Person ] ) ;
             sh:path intl:hasOwner ;
             sh:severity sh:Violation ],
         [ sh:class core:Organization ;
@@ -971,14 +971,27 @@ shapes:SanctionListingShape a sh:NodeShape ;
             sh:or ( [ sh:class intl:Sanction ] [ sh:class intl:ExportControl ] ) ;
             sh:path intl:isBasedOnMeasure ;
             sh:severity sh:Violation ],
-        [ sh:class core:Organization ;
-            sh:maxCount 1 ;
-            sh:message "A listing fact must have exactly one listed organization."@en,
-                "등재 사실은 등재조직 정확히 1개."@ko ;
+        [ sh:maxCount 1 ;
+            sh:message "A listing fact must have exactly one listed party, an organization or a person."@en,
+                "등재 사실의 대상은 조직과 개인을 합쳐 정확히 1개."@ko ;
             sh:minCount 1 ;
+            sh:name "listed party"@en,
+                "등재 대상"@ko ;
+            sh:path [ sh:alternativePath ( intl:listsOrganization intl:listsPerson ) ] ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Organization ;
+            sh:message "The object of listsOrganization is an Organization."@en,
+                "listsOrganization 의 대상은 Organization."@ko ;
             sh:name "lists organization"@en,
                 "등재조직"@ko ;
             sh:path intl:listsOrganization ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Person ;
+            sh:message "The object of listsPerson is a Person."@en,
+                "listsPerson 의 대상은 Person."@ko ;
+            sh:name "lists person"@en,
+                "등재 개인"@ko ;
+            sh:path intl:listsPerson ;
             sh:severity sh:Violation ],
         [ sh:datatype xsd:string ;
             sh:message "A listing fact should carry at least one source."@en,
@@ -1123,13 +1136,13 @@ shapes:SuppliedControlledItemShape a sh:NodeShape ;
 shapes:SupplyEdgeShape a sh:NodeShape ;
     rdfs:label "Supply edge shape"@en,
         "공급관계 형태"@ko ;
-    sh:property [ sh:class core:Organization ;
-            sh:maxCount 1 ;
-            sh:message "A supply edge must have exactly one customer (Organization)."@en,
-                "공급관계는 수요자(Organization) 정확히 1개."@ko ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "A supply edge must have exactly one customer (Organization or Person)."@en,
+                "공급관계는 수요자(Organization 또는 Person) 정확히 1개."@ko ;
             sh:minCount 1 ;
             sh:name "has customer"@en,
                 "수요자"@ko ;
+            sh:or ( [ sh:class core:Organization ] [ sh:class core:Person ] ) ;
             sh:path gvc:hasCustomer ;
             sh:severity sh:Violation ],
         [ sh:class core:Product ;
@@ -1149,16 +1162,36 @@ shapes:SupplyEdgeShape a sh:NodeShape ;
                 "신뢰도"@ko ;
             sh:path core:confidence ;
             sh:severity sh:Violation ],
-        [ sh:class core:Organization ;
-            sh:maxCount 1 ;
-            sh:message "A supply edge must have exactly one supplier (Organization)."@en,
-                "공급관계는 공급자(Organization) 정확히 1개."@ko ;
+        [ sh:maxCount 1 ;
+            sh:message "A supply edge must have exactly one supplier (Organization or Person)."@en,
+                "공급관계는 공급자(Organization 또는 Person) 정확히 1개."@ko ;
             sh:minCount 1 ;
             sh:name "has supplier"@en,
                 "공급자"@ko ;
+            sh:or ( [ sh:class core:Organization ] [ sh:class core:Person ] ) ;
             sh:path gvc:hasSupplier ;
+            sh:severity sh:Violation ],
+        [ sh:class core:Country ;
+            sh:maxCount 1 ;
+            sh:message "A supply edge has at most one destination (Country)."@en,
+                "공급관계의 목적지는 Country 최대 1개."@ko ;
+            sh:name "has supply destination"@en,
+                "목적지"@ko ;
+            sh:path gvc:hasSupplyDestination ;
             sh:severity sh:Violation ] ;
     sh:targetClass gvc:SupplyEdge .
+
+shapes:SupplyDestinationShape a sh:NodeShape ;
+    rdfs:label "Supply destination shape"@en,
+        "공급 목적지 형태"@ko ;
+    sh:property [ sh:message "A supply edge with a controlled item should state the country to which the goods go, because the license requirement depends on it."@en,
+                "통제 품목을 적은 공급관계에는 물품이 가는 나라도 적는다. 허가 요건이 목적지에 따라 달라지기 때문이다."@ko ;
+            sh:minCount 1 ;
+            sh:name "has supply destination"@en,
+                "목적지"@ko ;
+            sh:path gvc:hasSupplyDestination ;
+            sh:severity sh:Warning ] ;
+    sh:targetSubjectsOf bridge:hasSuppliedControlledItem .
 
 shapes:TemporalScopeShape a sh:NodeShape ;
     rdfs:label "Temporal scope shape"@en,

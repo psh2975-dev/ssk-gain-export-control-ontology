@@ -1,8 +1,8 @@
-# Is a firm exposed to a listed organization through an ownership chain?
+# Is a firm exposed to a listed organization or person through an ownership chain?
 # Ownership is read from the relation intl:owns and from ownership records (intl:OwnershipAssertion), whatever the share.
 # Records are read whatever their dates, so ended listings and holdings are included. cq14.rq shows how to ask for one day.
 PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
 PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
 SELECT DISTINCT ?firm ?listed WHERE {
-  ?listing intl:listsOrganization ?listed . ?listed (intl:owns|(^intl:hasOwner/intl:hasOwnedOrganization))+ ?firm . ?firm a gvc:Company .
+  ?listing intl:listsOrganization|intl:listsPerson ?listed . ?listed (intl:owns|(^intl:hasOwner/intl:hasOwnedOrganization))+ ?firm . ?firm a gvc:Company .
 }

@@ -1,0 +1,159 @@
+{
+ "edition": "2026-08-28",
+ "description": "Requirements of 15 CFR part 746 that follow from the item and the country alone. evaluation/regulation.py turns each into requirements of the entries it names. covers says which items: every item on the list; the items that a requirement of the entry covers with one of the named Country Chart columns, or the entries named; or the items that a requirement of the entry covers for one of the named reasons.",
+ "requirements": [
+  {
+   "id": "Cuba",
+   "section": "746.2(a)",
+   "countries": [
+    "Cuba"
+   ],
+   "covers": "every_item",
+   "quote": "you will need a license to export or reexport all items subject to the EAR (see part 734 of the EAR for the scope of items subject to the EAR) to Cuba"
+  },
+  {
+   "id": "North-Korea",
+   "section": "746.4(a)",
+   "countries": [
+    "Korea, North"
+   ],
+   "covers": "every_item",
+   "quote": "a license is required to export or reexport any item subject to the EAR (see part 734 of the EAR) to the Democratic People's Republic of Korea (North Korea), except food and medicines classified as EAR99"
+  },
+  {
+   "id": "Syria",
+   "section": "746.9(a)",
+   "countries": [
+    "Syria"
+   ],
+   "covers": "every_item",
+   "quote": "A license is required for the export or reexport to Syria of all items subject to the EAR, except food and medicine classified as EAR99"
+  },
+  {
+   "id": "Russia-Belarus",
+   "section": "746.8(a)(1)",
+   "countries": [
+    "Belarus",
+    "Russia"
+   ],
+   "covers": "every_item",
+   "quote": "A license is required to export, reexport, or transfer (in-country) to or within Russia or Belarus any item subject to the EAR and specified in any Export Control Classification Number (ECCN) on the CCL."
+  },
+  {
+   "id": "Iran",
+   "section": "746.7(a)(1)(i)",
+   "countries": [
+    "Iran"
+   ],
+   "covers": "columns_or_entries",
+   "columns": [
+    "CB1",
+    "CB2",
+    "CB3",
+    "NP1",
+    "NP2",
+    "NS1",
+    "NS2",
+    "MT1",
+    "RS1",
+    "RS2",
+    "CC1",
+    "CC2",
+    "CC3",
+    "AT1",
+    "AT2"
+   ],
+   "entries": {
+    "0A503": [],
+    "0A980": [],
+    "0A982": [],
+    "0A983": [],
+    "1C355": [],
+    "1C395": [],
+    "1C980": [],
+    "1C982": [],
+    "1C983": [],
+    "1C984": [],
+    "2A994": [],
+    "5A001": [
+     "f.1"
+    ],
+    "5A980": []
+   },
+   "quote": "A license is required under the EAR to export or reexport to Iran any item on the CCL containing a CB Column 1, CB Column 2, CB Column 3, NP Column 1, NP Column 2, NS Column 1, NS Column 2, MT Column 1, RS Column 1, RS Column 2, CC Column 1, CC Column 2, CC Column 3, AT Column 1 or AT Column 2 in the Country Chart Column of the License Requirements section of an ECCN or classified under ECCNs 0A503, 0A980, 0A982, 0A983, 0E982, 1C355, 1C395, 1C980, 1C982, 1C983, 1C984, 2A994, 2D994, 2E994, 5A001.f.1, 5A980"
+  },
+  {
+   "id": "Iraq",
+   "section": "746.3(a)(1)",
+   "countries": [
+    "Iraq"
+   ],
+   "covers": "reasons",
+   "reasons": [
+    "NS",
+    "MT",
+    "NP",
+    "CW",
+    "CB",
+    "RS",
+    "CC",
+    "EI",
+    "SI",
+    "SL"
+   ],
+   "quote": "A license is required for the export or reexport to Iraq or transfer within Iraq of any item controlled on the Commerce Control List for NS, MT, NP, CW, CB, RS, CC, EI, SI, or SL reasons.",
+   "undetermined_if_other_destinations_named": true,
+   "why": "The words reach every item with one of these reasons, whatever destination the row of the entry names. Some rows with the reason RS name other destinations only (China, Russia and Venezuela, or Pakistan). Whether their items count as controlled for RS reasons for Iraq can be read either way, so they stay undetermined unless another row of the entry decides"
+  }
+ ],
+ "united_nations": {
+  "section": "746.1(b)(2) and (3)",
+  "reason": "UN",
+  "countries": [
+   "Central African Republic",
+   "Congo (Democratic Republic of the)",
+   "Eritrea",
+   "Iran",
+   "Iraq",
+   "Lebanon",
+   "Libya",
+   "Korea, North",
+   "Somalia",
+   "Sudan"
+  ],
+  "quote": "A license is required to export or reexport items identified in part 774 as having a “UN” reason for control to countries identified in paragraph (b)(2) of this section.",
+  "quote_countries": "Central African Republic, Democratic Republic of the Congo, Eritrea, Iran, Iraq, Lebanon, Libya, North Korea, Somalia, and Sudan",
+  "how": "The rows of the list with the reason UN name this section instead of a destination. They now name these countries."
+ },
+ "settles": {
+  "F0": [
+   "Cuba",
+   "Korea, North",
+   "Syria"
+  ],
+  "F1": [
+   "Iraq"
+  ],
+  "F6": [
+   "Belarus",
+   "Russia"
+  ]
+ },
+ "left_open": {
+  "Iran": "Items that section 746.7(a)(1)(i) does not reach stay undetermined, because section 746.7(a)(1)(ii) requires a license for goods listed by tariff code in supplement no. 7, whatever their ECCN",
+  "Ukraine": "Section 746.6 requires a license for certain regions of Ukraine only. The name of the country does not settle that",
+  "Iraq": "Items whose only reason among those named stands in a row that names other destinations"
+ },
+ "not_read": [
+  "746.3(a)(3): requirements for Iraq for RS reasons under eight entries; the same items are reached by 746.3(a)(1)",
+  "746.3(a)(4) and 746.8(a)(4): requirements that depend on the end use or the end user",
+  "746.8(a)(5) to (8): goods listed by tariff code and software outside the list; every item on the list is already reached by 746.8(a)(1)",
+  "746.8(a)(12)(ii): takes 5A991 and 5A992.c out of the requirement for certain civil end users in Russia and Belarus. Like a license exception it depends on the end user, so the answer remains that a license is required",
+  "Foreign direct product rules, deemed exports, license exceptions, and requirements for items designated EAR99"
+ ],
+ "second_reading": {
+  "how": "A second program was written from the text of part 746 and the tables of the list, without sight of the first reading or of the answers. data/part746_second_reading.json holds its answers for the 15 destinations where they are not all \"not required\"",
+  "differences": "51 of 500,000 pairs, all items to Iran that section 746.7(a)(1)(i) does not reach. The second reading looked at whether the description of the item matches a line of supplement no. 7 and gave \"not required\" where it saw none; here they stay undetermined, because the supplement also takes in parts and components and the entries give no tariff codes",
+  "changed_after_it": "287 pairs to Iraq. Both readings had \"required\"; the second named them as a point that can be read two ways, and they are now undetermined (see why under Iraq)"
+ }
+}

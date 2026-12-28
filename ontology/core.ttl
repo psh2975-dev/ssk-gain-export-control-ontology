@@ -37,8 +37,8 @@ core:Material a owl:Class ;
 core:Person a owl:Class ;
     rdfs:label "Person"@en,
         "개인"@ko ;
-    rdfs:comment "A natural person. Used when the defendant or respondent of an enforcement case, or the exporter, intermediary or end user of an export route, is an individual rather than a legal entity. No standard identifier exists, so a curation key serves as a provisional identifier (core:identifierStatus provisional). The name is not an identity criterion."@en,
-        "자연인. 집행 사건의 피고·처분 대상이나 수출 경로의 수출자·중개자·최종 사용자가 법인이 아닌 개인일 때 쓴다. 표준 식별자가 없으므로 큐레이션 키를 잠정 식별자로 둔다(core:identifierStatus provisional). 이름은 동일성 기준이 아니다."@ko ;
+    rdfs:comment "A natural person. Used when the defendant or respondent of an enforcement case, the exporter, intermediary or end user of an export route, the supplier or customer of a supply relation, an owner of equity or a listed party is an individual rather than a legal entity. No standard identifier exists, so a curation key serves as a provisional identifier (core:identifierStatus provisional). The name is not an identity criterion."@en,
+        "자연인. 집행 사건의 피고·처분 대상, 수출 경로의 수출자·중개자·최종 사용자, 공급관계의 공급자·수요자, 지분의 소유자, 등재된 대상이 법인이 아닌 개인일 때 쓴다. 표준 식별자가 없으므로 큐레이션 키를 잠정 식별자로 둔다(core:identifierStatus provisional). 이름은 동일성 기준이 아니다."@ko ;
     rdfs:isDefinedBy ssk:core ;
     rdfs:subClassOf core:Entity ;
     owl:disjointWith core:Country,
@@ -472,7 +472,7 @@ ssk:core a owl:Ontology ;
     dcterms:created "2026-08-04"^^xsd:date ;
     dcterms:title "SSK-GAIN export control ontology: core module (shared classes, identifiers, time)"@en,
         "SSK 온톨로지: core 모듈 (공유 상위·LEI·시공간)"@ko ;
-    owl:versionInfo "0.9.0" .
+    owl:versionInfo "0.10.0" .
 
 _:cb19e296e2d8c9150a2e46fb1fcd3e8aef7bbbf8cf44ef46aadf386bd2507584bbe rdf:first core:Event ;
     rdf:rest ( core:Policy ) .

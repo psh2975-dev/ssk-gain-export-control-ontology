@@ -1,11 +1,12 @@
 {
 "publisher": "Office of the Federal Register, Electronic Code of Federal Regulations (a work of the United States government, not subject to copyright)",
 "edition": "2026-08-28",
-"note": "sha256 is that of the files that were read. The site has since added table width attributes to the markup; on 2026-12-26 the text of all four parts was the same apart from one stray character in part 774.",
+"note": "sha256 is that of the files that were read. The site has since added table width attributes to the markup; on 2026-12-26 the text of parts 738, 740, 744 and 774 was the same apart from one stray character in part 774. Part 746 was read later and was not compared again.",
 "files": [
 {"file": "eCFR_15CFR738_2026-08-28.xml", "content": "Country Chart", "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-28/title-15.xml?part=738", "sha256": "b4b8bdae1b9f39ea2c94f05c54633b166d3ed41bfc8c6c792ea5f1b0e53e8e9d"},
 {"file": "eCFR_15CFR740_2026-08-28.xml", "content": "Country Groups", "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-28/title-15.xml?part=740", "sha256": "0738677978dd313d3004647ca72b16ac6219da90527907b5c11a6c9e26eb0d77"},
 {"file": "eCFR_15CFR744_2026-08-28.xml", "content": "Entity List", "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-28/title-15.xml?part=744", "sha256": "60fb4d77fc3360baa498cdc67d86a6d6a4a37236ae75556d9f039abb523d2d9f"},
+{"file": "eCFR_15CFR746_2026-08-28.xml", "content": "embargoes and other special controls", "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-28/title-15.xml?part=746", "sha256": "722dc839791adbc8b90d61d779ce92f87d0e3bf4d75baf3e461b0fdc90842b8b"},
 {"file": "eCFR_15CFR774_2026-08-28.xml", "content": "Commerce Control List", "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-28/title-15.xml?part=774", "sha256": "c60be9cd7da59aa8e5cca3bce8a3938bd40d79f7aec5f3a3fb4c7c40e818b51f"}
 ]
 }

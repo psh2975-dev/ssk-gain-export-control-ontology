@@ -1,16 +1,16 @@
 {
- "version": "0.9.0",
+ "version": "0.10.0",
  "terms": {
   "class": 41,
-  "object property": 67,
+  "object property": 69,
   "datatype property": 66,
-  "in use": 174
+  "in use": 176
  },
  "deprecated_names": 28,
  "deprecated_names_with_one_new_name": 28,
  "without_english_label": [],
  "without_english_definition": [],
- "shapes": 56,
+ "shapes": 57,
  "statements_only_in_the_merged_file": 0,
  "statements_only_in_the_modules": 0,
  "in_two_disjoint_classes": [],

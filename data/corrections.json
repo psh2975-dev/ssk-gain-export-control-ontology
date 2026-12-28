@@ -148,12 +148,12 @@
 {"id": "F1", "countries": ["Iraq"], "reasons": ["NS", "MT", "NP", "CW", "CB", "RS", "CC", "EI", "SI", "SL"], "quote": "1 [...] See sec 746.3 for United Nations Security Council-related license requirements for exports and reexports to Iraq or transfer within Iraq under the EAR, as well as regional stability licensing requirements not included in the Country Chart.", "why": "Section 746.3(a)(1) reaches the items controlled for these reasons", "cause": "a footnote of the Country Chart was not read", "wrong": "both readings"}
 ],
 "chart_footnotes": {
-"1": {"countries": ["Congo (Democratic Republic of the)", "Eritrea", "Iran", "Iraq", "Korea, North", "Lebanon", "Libya", "Somalia", "Sudan"], "handled": "Iraq: country_notes F1. The other countries: section 746.1(b)(3) reaches only items with a UN reason for control, and the rows with that reason are undetermined for every destination"},
+"1": {"countries": ["Congo (Democratic Republic of the)", "Eritrea", "Iran", "Iraq", "Korea, North", "Lebanon", "Libya", "Somalia", "Sudan"], "handled": "Iraq: country_notes F1, settled by data/part746.json. The other countries: section 746.1(b)(3) reaches only items with a UN reason for control. In the tables of the list alone the rows with that reason are undetermined for every destination; data/part746.json names the countries"},
 "2": {"countries": ["Albania", "Cyprus", "Malta", "South Africa"], "handled": "rows and add_rows of 6A003"},
 "3": {"countries": ["Albania", "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Japan", "Korea, South", "Latvia", "Lithuania", "Luxembourg", "Malta", "Netherlands", "New Zealand", "Norway", "Poland", "Portugal", "Romania", "Slovakia", "Slovenia", "South Africa", "Spain", "Sweden", "Switzerland"], "handled": "rows and countries of 0A919"},
 "4": {"countries": ["Austria", "Cyprus", "Finland", "Ireland", "Korea, South", "Malta", "South Africa", "Sweden", "Switzerland"], "handled": "Nothing to change: it concerns 6A003.b.4.b, whose RS rows carry a condition, so the item is undetermined for the nine countries"},
 "5": {"countries": ["Liechtenstein"], "handled": "Liechtenstein carries the columns of Switzerland"},
-"6": {"countries": ["Belarus", "Russia"], "handled": "country_notes F6"},
+"6": {"countries": ["Belarus", "Russia"], "handled": "country_notes F6, settled by data/part746.json"},
 "7": {"countries": ["India"], "handled": "add_rows of 6A003 and 9A515"},
 "8": {"countries": ["Pakistan"], "handled": "The text speaks of regions of Ukraine but the mark stands at Pakistan. The answers for Pakistan are left as the columns give them"},
 "9": {"countries": ["Ukraine"], "handled": "country_notes F9"},

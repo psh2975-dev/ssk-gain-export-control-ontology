@@ -1,4 +1,4 @@
-# Which supply relations certainly need a license for the item and have a customer of which listed organizations directly own 50 percent or more in total on a given day?
+# Which supply relations certainly need a license for the item and have a customer of which listed organizations or persons directly own 50 percent or more in total on a given day?
 # The day is set in both BIND lines. A record without dates counts for every day. Several records of one holding count once: the highest share
 # recorded for each owner is taken. Holdings through other companies are not added.
 PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
@@ -16,7 +16,7 @@ SELECT DISTINCT ?edge ?customer ?total ?reason WHERE {
         } GROUP BY ?customer ?owner }
       { SELECT DISTINCT ?owner WHERE {
           BIND("2022-01-01"^^xsd:date AS ?day)
-          ?listing intl:listsOrganization ?owner .
+          ?listing intl:listsOrganization|intl:listsPerson ?owner .
           FILTER NOT EXISTS { ?listing core:validFrom ?from . FILTER(?from > ?day) } FILTER NOT EXISTS { ?listing core:validTo ?to . FILTER(?to < ?day) } } }
     } GROUP BY ?customer }
   FILTER(?total >= 50)

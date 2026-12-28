@@ -241,12 +241,13 @@ gvc:UnattributedProviderGroup a owl:Class ;
 
 gvc:hasCustomer a owl:ObjectProperty ;
     rdfs:label "has customer"@en,
-        "(공급관계)가 (기업)을 수요자로 가진다"@ko ;
-    rdfs:comment "Customer side of a supply relation, an organization."@en,
-        "공급관계의 수요 측 조직."@ko ;
+        "(공급관계)가 (조직·개인)을 수요자로 가진다"@ko ;
+    rdfs:comment "Customer side of a supply relation, an organization or a natural person."@en,
+        "공급관계의 수요 측 조직 또는 개인."@ko ;
     rdfs:domain gvc:SupplyEdge ;
     rdfs:isDefinedBy ssk:gvc ;
-    rdfs:range core:Organization .
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( core:Organization core:Person ) ] .
 
 gvc:hasDependentActor a owl:ObjectProperty ;
     rdfs:label "has dependent actor"@en,
@@ -268,12 +269,22 @@ gvc:hasSuppliedProduct a owl:ObjectProperty ;
 
 gvc:hasSupplier a owl:ObjectProperty ;
     rdfs:label "has supplier"@en,
-        "(공급관계)가 (기업)을 공급자로 가진다"@ko ;
-    rdfs:comment "Supplier side of a supply relation, an organization."@en,
-        "공급관계의 공급 측 조직."@ko ;
+        "(공급관계)가 (조직·개인)을 공급자로 가진다"@ko ;
+    rdfs:comment "Supplier side of a supply relation, an organization or a natural person."@en,
+        "공급관계의 공급 측 조직 또는 개인."@ko ;
     rdfs:domain gvc:SupplyEdge ;
     rdfs:isDefinedBy ssk:gvc ;
-    rdfs:range core:Organization .
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( core:Organization core:Person ) ] .
+
+gvc:hasSupplyDestination a owl:ObjectProperty ;
+    rdfs:label "has supply destination"@en,
+        "(공급관계)의 물품이 (나라)로 간다"@ko ;
+    rdfs:comment "Country to which the supplied goods finally go. It can differ from the country of the customer, for example when the customer passes the goods on. A supply relation states one destination; goods that go to two countries are written as two supply relations."@en,
+        "공급된 물품이 마지막으로 가는 나라. 수요자가 물품을 다시 넘기는 경우처럼 수요자의 나라와 다를 수 있다. 공급관계 하나에 목적지 하나를 적고, 두 나라로 가면 공급관계를 둘로 적는다."@ko ;
+    rdfs:domain gvc:SupplyEdge ;
+    rdfs:isDefinedBy ssk:gvc ;
+    rdfs:range core:Country .
 
 gvc:isDestinedForCountry a owl:ObjectProperty ;
     rdfs:label "is destined for country"@en,
@@ -348,8 +359,8 @@ gvc:Dependency a owl:Class ;
 gvc:SupplyEdge a owl:Class ;
     rdfs:label "SupplyEdge"@en,
         "공급관계"@ko ;
-    rdfs:comment "Reified organization-to-organization supply relation carrying direction, time and confidence. Transaction values are not assigned for lack of disclosure; only direction and existence. Object of affects. Supplier and customer are core:Organization."@en,
-        "조직→조직 공급관계의 reification 노드(방향성·시점·신뢰도 보유). 거래액은 공시 부재로 미부여(방향성·존재성만). affects 의 대상. 공급자·수요자는 core:Organization."@ko ;
+    rdfs:comment "Reified supply relation from one party to another, carrying direction, time and confidence. Transaction values are not assigned for lack of disclosure; only direction and existence. Object of affects. Supplier and customer are core:Organization or core:Person."@en,
+        "당사자 사이 공급관계의 reification 노드(방향성·시점·신뢰도 보유). 거래액은 공시 부재로 미부여(방향성·존재성만). affects 의 대상. 공급자·수요자는 core:Organization 또는 core:Person."@ko ;
     rdfs:isDefinedBy ssk:gvc ;
     rdfs:subClassOf core:Entity .
 
@@ -375,5 +386,5 @@ ssk:gvc a owl:Ontology ;
     dcterms:title "SSK-GAIN export control ontology: gvc module (companies, supply and trade)"@en,
         "SSK 온톨로지: gvc 모듈 (반도체 소부장 GVC)"@ko ;
     owl:imports ssk:core ;
-    owl:versionInfo "0.9.0" .
+    owl:versionInfo "0.10.0" .
 

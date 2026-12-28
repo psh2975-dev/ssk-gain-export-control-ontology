@@ -1,4 +1,4 @@
-# A small fictitious case for the competency questions. Countries, companies, measures and values
+# A small fictitious case for the competency questions. Countries, companies, persons, measures and values
 # are invented. The requirement rows of ECCN 2A000 follow the worked example of 15 CFR 738.4(b),
 # ECCN 3B000 is invented to show a destination that is given in words only and an entry without items,
 # ECCN 4A000 to show an entry without a commodity group and a requirement whose reason has no code. Country E has no mark in the chart, like Cuba.
@@ -60,6 +60,8 @@ ex:Holder2 a intl:SanctionedEntity ; core:label "Holder 2" ; intl:isHeadquartere
 ex:Holder3 a intl:SanctionedEntity ; core:label "Holder 3" .
 ex:Middle a gvc:Company ; core:label "Middle" ; intl:owns ex:Buyer .
 ex:ListedMaker a gvc:Company , intl:SanctionedEntity ; core:label "Listed maker" ; intl:isHeadquarteredIn ex:CountryB ; bridge:affects ex:supply2 .
+ex:ListedPerson a core:Person ; core:label "Listed person" .
+ex:Workshop a gvc:Company ; core:label "Workshop" .
 ex:Authority a core:Organization ; core:label "Authority" .
 ex:own1 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder1 ; intl:hasOwnedOrganization ex:Buyer ; intl:ownershipPct 30.0 .
 ex:own2 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder2 ; intl:hasOwnedOrganization ex:Buyer ; intl:ownershipPct 25.0 .
@@ -67,6 +69,7 @@ ex:own3 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder1 ; intl:hasOwnedOrga
 ex:own4 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder2 ; intl:hasOwnedOrganization ex:Fab ; intl:ownershipPct 60.0 ; core:validFrom "2010-01-01"^^xsd:date ; core:validTo "2015-12-31"^^xsd:date .   # a holding that was reduced
 ex:own5 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder2 ; intl:hasOwnedOrganization ex:Fab ; intl:ownershipPct 5.0 ; core:validFrom "2016-01-01"^^xsd:date .
 ex:own6 a intl:OwnershipAssertion ; intl:hasOwner ex:Holder3 ; intl:hasOwnedOrganization ex:Fab ; intl:ownershipPct 70.0 .   # an owner whose listing has ended
+ex:own7 a intl:OwnershipAssertion ; intl:hasOwner ex:ListedPerson ; intl:hasOwnedOrganization ex:Workshop ; intl:ownershipPct 60.0 .   # the owner is a natural person
 
 # Measures and listings
 ex:Program a intl:FinancialSanction ; core:canonicalId "example:program" ; intl:sanctionDate "2016-05-01"^^xsd:date ; core:validFrom "2016-05-01"^^xsd:date ; core:validTo "2022-12-31"^^xsd:date .
@@ -77,11 +80,14 @@ ex:listing1 a intl:SanctionListing ; intl:listsOrganization ex:Holder1 ; intl:is
 ex:listing2 a intl:SanctionListing ; intl:listsOrganization ex:Holder2 ; intl:isBasedOnMeasure ex:Order ; intl:isIssuedBy ex:Authority ; core:validFrom "2020-06-01"^^xsd:date ; core:source "example" .
 ex:listing3 a intl:SanctionListing ; intl:listsOrganization ex:ListedMaker ; intl:isBasedOnMeasure ex:Order ; intl:isIssuedBy ex:Authority ; core:validFrom "2021-02-01"^^xsd:date ; core:source "example" .
 ex:listing4 a intl:SanctionListing ; intl:listsOrganization ex:Holder3 ; intl:isBasedOnMeasure ex:OldProgram ; intl:isIssuedBy ex:Authority ; core:validFrom "2005-01-01"^^xsd:date ; core:validTo "2010-12-31"^^xsd:date ; core:source "example" .
+ex:listing5 a intl:SanctionListing ; intl:listsPerson ex:ListedPerson ; intl:isBasedOnMeasure ex:Order ; intl:isIssuedBy ex:Authority ; core:validFrom "2020-06-01"^^xsd:date ; core:source "example" .
 
 # Supply
-ex:supply1 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier1 ; gvc:hasCustomer ex:Buyer ; gvc:hasSuppliedProduct ex:hs848620 ; bridge:hasSuppliedControlledItem ex:2A000.b .
-ex:supply2 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier1 ; gvc:hasCustomer ex:ListedMaker ; gvc:hasSuppliedProduct ex:hs848620 ; bridge:hasSuppliedControlledItem ex:2A000.a .
-ex:supply3 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier2 ; gvc:hasCustomer ex:Fab ; gvc:hasSuppliedProduct ex:hs848620 ; bridge:hasSuppliedControlledItem ex:2A000.a .
+ex:supply1 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier1 ; gvc:hasCustomer ex:Buyer ; gvc:hasSuppliedProduct ex:hs848620 ; gvc:hasSupplyDestination ex:CountryB ; bridge:hasSuppliedControlledItem ex:2A000.b .
+ex:supply2 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier1 ; gvc:hasCustomer ex:ListedMaker ; gvc:hasSuppliedProduct ex:hs848620 ; gvc:hasSupplyDestination ex:CountryB ; bridge:hasSuppliedControlledItem ex:2A000.a .
+ex:supply3 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier2 ; gvc:hasCustomer ex:Fab ; gvc:hasSuppliedProduct ex:hs848620 ; gvc:hasSupplyDestination ex:CountryB ; bridge:hasSuppliedControlledItem ex:2A000.a .
+ex:supply4 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier2 ; gvc:hasCustomer ex:ListedPerson ; gvc:hasSuppliedProduct ex:hs848620 ; gvc:hasSupplyDestination ex:CountryB ; bridge:hasSuppliedControlledItem ex:2A000.a .
+ex:supply5 a gvc:SupplyEdge ; gvc:hasSupplier ex:Supplier2 ; gvc:hasCustomer ex:Workshop ; gvc:hasSuppliedProduct ex:hs848620 ; gvc:hasSupplyDestination ex:CountryB ; bridge:hasSuppliedControlledItem ex:2A000.a .
 ex:Supplier1 gvc:suppliesViaReroute ex:Supplier2 , ex:Supplier3 .   # Supplier 3 is in the same country, so this is no route through a third one
 ex:Supplier3 gvc:suppliesViaReroute ex:Supplier2 .
 ex:dependency1 a gvc:Dependency ; gvc:hasDependentActor ex:Fab ; gvc:dependsOnSupplier ex:Supplier2 ; gvc:dependsOnProduct ex:hs848620 ; gvc:hhi 1.0 ; bridge:exposes ex:risk1 .

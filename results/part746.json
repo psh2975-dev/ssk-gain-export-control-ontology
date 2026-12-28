@@ -1,0 +1,54 @@
+{
+ "answers_of_the_list_alone": {
+  "n": 172209,
+  "u": 33879,
+  "y": 293912
+ },
+ "answers_with_part_746": {
+  "n": 176057,
+  "u": 19564,
+  "y": 304379
+ },
+ "changes": {
+  "un": 3848,
+  "uy": 10467
+ },
+ "destinations_with_an_answer_that_became_required": {
+  "Belarus": 697,
+  "Central African Republic": 24,
+  "Congo (Democratic Republic of the)": 24,
+  "Cuba": 2376,
+  "Eritrea": 24,
+  "Iran": 2215,
+  "Iraq": 63,
+  "Korea, North": 2232,
+  "Lebanon": 24,
+  "Libya": 24,
+  "Russia": 438,
+  "Somalia": 24,
+  "Sudan": 24,
+  "Syria": 2278
+ },
+ "destinations_with_an_answer_that_became_not_required": 185,
+ "still_undetermined": {
+  "Iran": 62,
+  "Iraq": 313,
+  "Ukraine": 1230,
+  "Russia": 0,
+  "Belarus": 0,
+  "Cuba": 0,
+  "Korea, North": 0,
+  "Syria": 0
+ },
+ "two_readings": {
+  "destinations_with_a_requirement": 15,
+  "pairs": 500000,
+  "other destinations where the first reading is not n": 0,
+  "same": 37162,
+  "different": 338,
+  "differences": {
+   "Iran: u here, n in the second reading": 51,
+   "Iraq: u here, y in the second reading": 287
+  }
+ }
+}

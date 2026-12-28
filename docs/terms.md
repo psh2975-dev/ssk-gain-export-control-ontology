@@ -1,6 +1,6 @@
 # Terms
 
-174 terms in use. The definitions are those of the ontology files.
+176 terms in use. The definitions are those of the ontology files.
 
 ## core
 
@@ -32,7 +32,7 @@ Semiconductor materials (HS 2804, 2811, 3707). Subclass of Product.
 Legal person, firm or institution. The canonical identifier is the LEI (GLEIF, ISO 17442) where one exists; otherwise the pair of jurisdiction and registration number; failing both, a curation key marked as provisional through core:identifierStatus. A name is not an identity criterion.
 
 **core:Person** (class; subclass of: core:Entity)  
-A natural person. Used when the defendant or respondent of an enforcement case, or the exporter, intermediary or end user of an export route, is an individual rather than a legal entity. No standard identifier exists, so a curation key serves as a provisional identifier (core:identifierStatus provisional). The name is not an identity criterion.
+A natural person. Used when the defendant or respondent of an enforcement case, the exporter, intermediary or end user of an export route, the supplier or customer of a supply relation, an owner of equity or a listed party is an individual rather than a legal entity. No standard identifier exists, so a curation key serves as a provisional identifier (core:identifierStatus provisional). The name is not an identity criterion.
 
 **core:Policy** (class; subclass of: core:Entity)  
 Statute or measure of a government or international body; specialized by the international relations module.
@@ -175,10 +175,10 @@ Restriction on equity investment or acquisition.
 One license requirement of the control list, usually one row of the License Requirements table of an ECCN entry (15 CFR 738.2(d)(2)(ii)): one reason for control, a scope, and a Country Chart column or a destination statement. A row that covers some items without and others with a further condition is written as two requirements. A requirement that the regulation states outside the table, for example in a footnote of the Country Chart, is written in the same way. Rows identical across editions in ECCN, reason, scope and destination statement are merged. Points to exactly one ECCN through bridge:restricts.
 
 **intl:ListingLicenseRequirement** (class; subclass of: intl:ExportControl)  
-The license requirement that a listing imposes on transactions to which the listed organization is a party, as stated in the entry of the list, for example the License Requirement column of the BIS Entity List (Supplement No. 4 to Part 744 of the EAR). It applies whatever the destination and in addition to the license requirements of the control list (intl:LicenseRequirement), which follow from the item and the destination. Belongs to exactly one listing.
+The license requirement that a listing imposes on transactions to which the listed organization or person is a party, as stated in the entry of the list, for example the License Requirement column of the BIS Entity List (Supplement No. 4 to Part 744 of the EAR). It applies whatever the destination and in addition to the license requirements of the control list (intl:LicenseRequirement), which follow from the item and the destination. Belongs to exactly one listing.
 
 **intl:OwnershipAssertion** (class; subclass of: core:Entity)  
-Reified equity ownership relation between two organizations. The share, the period of validity and the source are asserted on this individual.
+Reified equity ownership relation between an owner, which is an organization or a natural person, and an organization. The share, the period of validity and the source are asserted on this individual.
 
 **intl:OwnershipPath** (class; subclass of: core:Entity)  
 Ownership chain from a sanctioned entity through one to three ownership hops to a non-sanctioned legal person. Subject of circumvents (reification of a suspected circumvention path).
@@ -190,7 +190,7 @@ One code of the Reason(s) for Control (15 CFR 738.2(d)(2)(ii)): NS, MT, NP, CB, 
 Sanction measure (financial, investment, technology transfer). Object of circumvents.
 
 **intl:SanctionListing** (class; subclass of: core:Entity)  
-The fact of being listed on a given sanctions register for a given period, carrying the listed organization, the underlying measure, the issuing authority, the period of effect and the source.
+The fact of being listed on a given sanctions register for a given period, carrying the listed organization or person, the underlying measure, the issuing authority, the period of effect and the source.
 
 **intl:SanctionedEntity** (class; subclass of: core:Organization)  
 Organization listed on a sanctions or control register (OFAC SDN, BIS Entity List, China UEL and similar). Subclass of core:Organization. A sanctioned entity that is also a supply chain actor (gvc:Company) is written as one resource with both types, or as two resources that are matched by their LEI. Listing is a revocable status, so this class is a derived classification for querying current listings; the listing fact itself is carried by intl:SanctionListing.
@@ -273,8 +273,8 @@ Joint venture relation between firms.
 **intl:hasOwnedOrganization** (object property; subject: intl:OwnershipAssertion; object: core:Organization)  
 The organization whose equity is held.
 
-**intl:hasOwner** (object property; subject: intl:OwnershipAssertion; object: core:Organization)  
-The organization holding the equity share.
+**intl:hasOwner** (object property; subject: intl:OwnershipAssertion; object: core:Organization or core:Person)  
+The organization or natural person holding the equity share.
 
 **intl:hasProductionFacility** (object property; subject: core:Organization; object: core:Location)  
 Location of the organization's production facility.
@@ -289,7 +289,7 @@ HS edition in which an intl:isApproximatedByHSCode edge holds: HS2022 | HS2017. 
 The country imposes a trade measure.
 
 **intl:imposesLicenseRequirement** (object property; subject: intl:SanctionListing; object: intl:ListingLicenseRequirement)  
-The license requirement stated in the entry of the listing. Differs from intl:isBasedOnMeasure, which gives the measure under which the organization was listed. A listing without this property has no recorded requirement; it is not license-free.
+The license requirement stated in the entry of the listing. Differs from intl:isBasedOnMeasure, which gives the measure under which the organization or person was listed. A listing without this property has no recorded requirement; it is not license-free.
 
 **intl:isApproximatedByHSCode** (object property; subject: intl:ControlledItem; object: core:Product)  
 The HS commodity group by which a controlled item is approximated in trade statistics. One item may be approximated by several groups, and a group is a broader aggregation unit than the designation wording.
@@ -343,7 +343,10 @@ Whether the published text notes that the list of items is in the heading.
 The sanction measure lists a sanctioned entity (organization) or a person. Organizations are typed intl:SanctionedEntity and natural persons core:Person; the two are disjoint.
 
 **intl:listsOrganization** (object property; subject: intl:SanctionListing; object: core:Organization)  
-The organization the listing refers to.
+The organization the listing refers to. A listing of a natural person uses intl:listsPerson; a listing has one or the other.
+
+**intl:listsPerson** (object property; subject: intl:SanctionListing; object: core:Person)  
+The natural person the listing refers to. A listing of an organization uses intl:listsOrganization; a listing has one or the other.
 
 **intl:ownershipPct** (datatype property; subject: intl:OwnershipAssertion; object: xsd:decimal)  
 Ownership share in percent. An attribute of the ownership assertion individual, not of an organization.
@@ -411,7 +414,7 @@ Price index time series for memory products (for example the ECOS DRAM export pr
 Exposure target where geopolitical and concentration risk combine (firm, product, route or region). Object of exposes.
 
 **gvc:SupplyEdge** (class; subclass of: core:Entity)  
-Reified organization-to-organization supply relation carrying direction, time and confidence. Transaction values are not assigned for lack of disclosure; only direction and existence. Object of affects. Supplier and customer are core:Organization.
+Reified supply relation from one party to another, carrying direction, time and confidence. Transaction values are not assigned for lack of disclosure; only direction and existence. Object of affects. Supplier and customer are core:Organization or core:Person.
 
 **gvc:TradeFlow** (class; subclass of: core:Entity)  
 Reified country-to-country trade flow per product (HS code, value, quantity), built from UN Comtrade and BACI. Object of disrupts.
@@ -431,8 +434,8 @@ Direct supply (first-tier trade).
 **gvc:disclosureResolution** (datatype property; object: xsd:string)  
 How detailed the disclosures behind the record are. Disclosure rules differ by country, so records from different countries are not equally detailed.
 
-**gvc:hasCustomer** (object property; subject: gvc:SupplyEdge; object: core:Organization)  
-Customer side of a supply relation, an organization.
+**gvc:hasCustomer** (object property; subject: gvc:SupplyEdge; object: core:Organization or core:Person)  
+Customer side of a supply relation, an organization or a natural person.
 
 **gvc:hasDependentActor** (object property; subject: gvc:Dependency; object: core:Entity)  
 Actor that depends (firm or country).
@@ -440,8 +443,11 @@ Actor that depends (firm or country).
 **gvc:hasSuppliedProduct** (object property; subject: gvc:SupplyEdge; object: core:Product)  
 Product of the supply relation.
 
-**gvc:hasSupplier** (object property; subject: gvc:SupplyEdge; object: core:Organization)  
-Supplier side of a supply relation, an organization.
+**gvc:hasSupplier** (object property; subject: gvc:SupplyEdge; object: core:Organization or core:Person)  
+Supplier side of a supply relation, an organization or a natural person.
+
+**gvc:hasSupplyDestination** (object property; subject: gvc:SupplyEdge; object: core:Country)  
+Country to which the supplied goods finally go. It can differ from the country of the customer, for example when the customer passes the goods on. A supply relation states one destination; goods that go to two countries are written as two supply relations.
 
 **gvc:hhi** (datatype property; object: xsd:decimal)  
 Herfindahl-Hirschman index (0 to 1; sum of squared shares). Concentration of dependency or risk.

@@ -3,8 +3,8 @@
 
 The control list entries and the Country Chart are read from the regulation. The companies, the
 supply relations and the trade values are fictitious, and so is the pairing of items with HS codes.
-The destination is the country the goods go to and is given by the person asking, because a supply
-relation carries no destination. A listed owner is reported but not counted as a requirement.
+The destination is read from the supply relation (gvc:hasSupplyDestination), so the person asking gives
+no value. A listed owner is reported but not counted as a requirement.
 The rule that extends the requirements of a listed party to companies it owns by 50 percent or more
 (15 CFR 744.11(a)(1)) was stayed until 9 November 2026 in the edition read here, and the stay was
 later extended to 10 January 2027 (Federal Register document 2026-22793). Check whether it is in
@@ -29,24 +29,23 @@ CHART = {("3B001.a.1", "Vietnam"): ["NS"], ("3B001.a.1", "Germany"): [], ("3B991
 
 QUERY = PREFIXES + """
 SELECT ?customer ?item ?dest ?reasons ?open ?scope ?owner ?value WHERE {
-  VALUES ?dest { %DEST% }
-  ?edge a gvc:SupplyEdge ; gvc:hasSupplier ?supplier ; gvc:hasCustomer ?customer ;
+  ?edge a gvc:SupplyEdge ; gvc:hasSupplyDestination ?dest ; gvc:hasSupplier ?supplier ; gvc:hasCustomer ?customer ;
         bridge:hasSuppliedControlledItem ?item ; gvc:hasSuppliedProduct ?product .
   OPTIONAL { SELECT ?item ?dest (GROUP_CONCAT(DISTINCT STR(?reason); separator=" ") AS ?reasons) WHERE {
-    VALUES ?dest { %DEST% }
+    ?supply bridge:hasSuppliedControlledItem ?item ; gvc:hasSupplyDestination ?dest .
     ?item intl:isParagraphOf ?eccn . ?r bridge:restricts ?eccn ; intl:appliesForReason|intl:reasonLabel ?reason .
     { ?r intl:scopeType "entire_entry" } UNION
     { ?r intl:scopeType "sub_items" ; intl:appliesToParagraph ?p . ?item intl:isSubparagraphOf* ?p }
     { ?r intl:usesCountryChartColumn/intl:requiresLicenseFor ?dest } UNION { ?r intl:appliesToDestination ?dest }
   } GROUP BY ?item ?dest }
   OPTIONAL { SELECT ?item ?dest (COUNT(DISTINCT ?r) AS ?open) WHERE {
-    VALUES ?dest { %DEST% }
+    ?supply bridge:hasSuppliedControlledItem ?item ; gvc:hasSupplyDestination ?dest .
     ?item intl:isParagraphOf ?eccn . ?r bridge:restricts ?eccn .
     { ?r intl:scopeType "other" . { ?r intl:usesCountryChartColumn/intl:requiresLicenseFor ?dest } UNION { ?r intl:appliesToDestination ?dest } } UNION
     { FILTER( NOT EXISTS { ?r intl:usesCountryChartColumn ?c } && NOT EXISTS { ?r intl:appliesToDestination ?d } ) }
   } GROUP BY ?item ?dest }
-  OPTIONAL { ?l intl:listsOrganization ?customer ; intl:imposesLicenseRequirement/intl:coveredItemScope ?scope }
-  OPTIONAL { ?owner intl:owns ?customer . ?m intl:listsOrganization ?owner }
+  OPTIONAL { ?l intl:listsOrganization|intl:listsPerson ?customer ; intl:imposesLicenseRequirement/intl:coveredItemScope ?scope }
+  OPTIONAL { ?owner intl:owns ?customer . ?m intl:listsOrganization|intl:listsPerson ?owner }
   OPTIONAL { ?f gvc:tradesProduct ?product ; gvc:isDestinedForCountry ?dest ; gvc:tradeValueUSD ?value }
 } ORDER BY ?customer ?item ?dest"""
 
@@ -71,10 +70,11 @@ def data(T):
         g.add((V[hs], INTL.hsVersion, Literal("HS2022")))
         g.add((iri("eccn", item.split(".")[0]), INTL.isApproximatedByHSCode, V[hs]))
         for c in CUSTOMERS:
-            x = V[f"edge-{c}-{hs}"]
-            for p, o in ((RDF.type, GVC.SupplyEdge), (GVC.hasSupplier, org["Supplier"]), (GVC.hasCustomer, org[c]),
-                         (GVC.hasSuppliedProduct, V[hs]), (BRIDGE.hasSuppliedControlledItem, iri("paragraph", item))):
-                g.add((x, p, o))
+            for d in DESTINATIONS:
+                x = V[f"edge-{c}-{hs}-{d}"]
+                for p, o in ((RDF.type, GVC.SupplyEdge), (GVC.hasSupplier, org["Supplier"]), (GVC.hasCustomer, org[c]), (GVC.hasSupplyDestination, iri("country", d)),
+                             (GVC.hasSuppliedProduct, V[hs]), (BRIDGE.hasSuppliedControlledItem, iri("paragraph", item))):
+                    g.add((x, p, o))
         for j, d in enumerate(DESTINATIONS):
             f = V[f"flow-{hs}-{d}"]
             for p, o in ((RDF.type, GVC.TradeFlow), (GVC.tradesProduct, V[hs]), (GVC.originatesFromCountry, us),
@@ -86,7 +86,7 @@ def data(T):
 def ask(g):
     name = lambda x: str(x).replace("%20", " ").rpartition("/")[2].rpartition(":")[2]
     out = []
-    for r in g.query(QUERY.replace("%DEST%", " ".join(iri("country", d).n3() for d in DESTINATIONS))):
+    for r in g.query(QUERY):
         out.append({"customer": name(r.customer), "item": name(r.item), "destination": name(r.dest),
                     "reasons_on_the_control_list": sorted(name(x) for x in str(r.reasons).split()) if r.reasons else [],
                     "entry_requires_a_license": r.scope is not None and str(r.scope) != "other", "owner_is_listed": r.owner is not None,

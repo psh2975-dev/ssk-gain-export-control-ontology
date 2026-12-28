@@ -2,50 +2,50 @@
  "chart_only_follows_from_the_tables": true,
  "all_commodities": {
   "eccns": 378,
-  "determined_pairs": 466121,
+  "determined_pairs": 480436,
   "eccns_with_a_wrong_answer": {
    "entry_level": {
-    "n": 30,
+    "n": 36,
     "of": 378,
-    "share": 0.0794
+    "share": 0.0952
    },
    "chart_only": {
-    "n": 44,
+    "n": 47,
     "of": 378,
-    "share": 0.1164
+    "share": 0.1243
    },
    "combined": {
-    "n": 52,
+    "n": 57,
     "of": 378,
-    "share": 0.1376
+    "share": 0.1508
    }
   },
   "wrong_pairs": {
    "entry_level": {
-    "n": 18869,
-    "of": 466121,
-    "share": 0.0405
+    "n": 20245,
+    "of": 480436,
+    "share": 0.0421
    },
    "chart_only": {
-    "n": 8950,
-    "of": 466121,
-    "share": 0.0192
+    "n": 9062,
+    "of": 480436,
+    "share": 0.0189
    },
    "combined": {
-    "n": 26468,
-    "of": 466121,
-    "share": 0.0568
+    "n": 27949,
+    "of": 480436,
+    "share": 0.0582
    }
   },
   "mean_share_of_wrong_pairs_per_eccn": {
-   "entry_level": 0.0143,
-   "chart_only": 0.0412,
-   "combined": 0.0526
+   "entry_level": 0.0167,
+   "chart_only": 0.0405,
+   "combined": 0.0543
   }
  },
  "electronics_category_3": {
   "eccns": 44,
-  "determined_pairs": 87484,
+  "determined_pairs": 89484,
   "eccns_with_a_wrong_answer": {
    "entry_level": {
     "n": 5,
@@ -66,24 +66,24 @@
   "wrong_pairs": {
    "entry_level": {
     "n": 4353,
-    "of": 87484,
-    "share": 0.0498
+    "of": 89484,
+    "share": 0.0486
    },
    "chart_only": {
     "n": 4223,
-    "of": 87484,
-    "share": 0.0483
+    "of": 89484,
+    "share": 0.0472
    },
    "combined": {
     "n": 7620,
-    "of": 87484,
-    "share": 0.0871
+    "of": 89484,
+    "share": 0.0852
    }
   },
   "mean_share_of_wrong_pairs_per_eccn": {
-   "entry_level": 0.0222,
-   "chart_only": 0.1752,
-   "combined": 0.1889
+   "entry_level": 0.021,
+   "chart_only": 0.1672,
+   "combined": 0.1801
   }
  }
 }

@@ -256,7 +256,7 @@ intl:imposes a owl:ObjectProperty ;
 intl:imposesLicenseRequirement a owl:ObjectProperty ;
     rdfs:label "imposes license requirement"@en,
         "(등재)가 (허가 요건)을 부과한다"@ko ;
-    rdfs:comment "The license requirement stated in the entry of the listing. Differs from intl:isBasedOnMeasure, which gives the measure under which the organization was listed. A listing without this property has no recorded requirement; it is not license-free."@en,
+    rdfs:comment "The license requirement stated in the entry of the listing. Differs from intl:isBasedOnMeasure, which gives the measure under which the organization or person was listed. A listing without this property has no recorded requirement; it is not license-free."@en,
         "명단의 그 항목에 적힌 허가 요건. 등재의 근거가 된 조치를 가리키는 intl:isBasedOnMeasure 와 다르다. 이 관계가 없는 등재는 허가가 필요 없다는 뜻이 아니라 요건을 아직 적지 않은 것이다."@ko ;
     rdfs:domain intl:SanctionListing ;
     rdfs:isDefinedBy ssk:intl ;
@@ -672,12 +672,13 @@ intl:hasOwnedOrganization a owl:ObjectProperty ;
 
 intl:hasOwner a owl:ObjectProperty ;
     rdfs:label "has owner"@en,
-        "(소유 주장)이 (조직)을 소유자로 가진다"@ko ;
-    rdfs:comment "The organization holding the equity share."@en,
-        "지분을 보유한 조직."@ko ;
+        "(소유 주장)이 (조직·개인)을 소유자로 가진다"@ko ;
+    rdfs:comment "The organization or natural person holding the equity share."@en,
+        "지분을 보유한 조직 또는 개인."@ko ;
     rdfs:domain intl:OwnershipAssertion ;
     rdfs:isDefinedBy ssk:intl ;
-    rdfs:range core:Organization .
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( core:Organization core:Person ) ] .
 
 intl:hasStrategicAllianceWith a owl:ObjectProperty,
         owl:SymmetricProperty ;
@@ -768,11 +769,20 @@ intl:isSubsidiaryOf a owl:ObjectProperty,
 intl:listsOrganization a owl:ObjectProperty ;
     rdfs:label "lists organization"@en,
         "(등재)가 (조직)을 올린다"@ko ;
-    rdfs:comment "The organization the listing refers to."@en,
-        "등재 사실이 가리키는 조직."@ko ;
+    rdfs:comment "The organization the listing refers to. A listing of a natural person uses intl:listsPerson; a listing has one or the other."@en,
+        "등재 사실이 가리키는 조직. 개인의 등재는 intl:listsPerson 으로 적으며, 등재 하나에는 둘 가운데 하나만 둔다."@ko ;
     rdfs:domain intl:SanctionListing ;
     rdfs:isDefinedBy ssk:intl ;
     rdfs:range core:Organization .
+
+intl:listsPerson a owl:ObjectProperty ;
+    rdfs:label "lists person"@en,
+        "(등재)가 (개인)을 올린다"@ko ;
+    rdfs:comment "The natural person the listing refers to. A listing of an organization uses intl:listsOrganization; a listing has one or the other."@en,
+        "등재 사실이 가리키는 개인. 조직의 등재는 intl:listsOrganization 으로 적으며, 등재 하나에는 둘 가운데 하나만 둔다."@ko ;
+    rdfs:domain intl:SanctionListing ;
+    rdfs:isDefinedBy ssk:intl ;
+    rdfs:range core:Person .
 
 intl:startsAtEntity a owl:ObjectProperty ;
     rdfs:label "starts at entity"@en,
@@ -821,8 +831,8 @@ intl:isOwnedBy a owl:ObjectProperty ;
 intl:ListingLicenseRequirement a owl:Class ;
     rdfs:label "listing license requirement"@en,
         "등재 허가 요건"@ko ;
-    rdfs:comment "The license requirement that a listing imposes on transactions to which the listed organization is a party, as stated in the entry of the list, for example the License Requirement column of the BIS Entity List (Supplement No. 4 to Part 744 of the EAR). It applies whatever the destination and in addition to the license requirements of the control list (intl:LicenseRequirement), which follow from the item and the destination. Belongs to exactly one listing."@en,
-        "등재 하나가 정한 허가 요건. 등재된 조직이 거래의 당사자일 때 걸리며, 명단의 그 항목에 적힌 내용이다(예: BIS Entity List, 곧 EAR 제744부 부록 4의 허가 요건 칸). 목적지와 관계없이 걸리고, 품목과 목적지에서 나오는 통제 목록의 허가 요건(intl:LicenseRequirement)에 더해진다. 등재 하나에만 속한다."@ko ;
+    rdfs:comment "The license requirement that a listing imposes on transactions to which the listed organization or person is a party, as stated in the entry of the list, for example the License Requirement column of the BIS Entity List (Supplement No. 4 to Part 744 of the EAR). It applies whatever the destination and in addition to the license requirements of the control list (intl:LicenseRequirement), which follow from the item and the destination. Belongs to exactly one listing."@en,
+        "등재 하나가 정한 허가 요건. 등재된 조직이나 개인이 거래의 당사자일 때 걸리며, 명단의 그 항목에 적힌 내용이다(예: BIS Entity List, 곧 EAR 제744부 부록 4의 허가 요건 칸). 목적지와 관계없이 걸리고, 품목과 목적지에서 나오는 통제 목록의 허가 요건(intl:LicenseRequirement)에 더해진다. 등재 하나에만 속한다."@ko ;
     rdfs:isDefinedBy ssk:intl ;
     rdfs:subClassOf intl:ExportControl ;
     owl:disjointWith intl:LicenseRequirement .
@@ -830,8 +840,8 @@ intl:ListingLicenseRequirement a owl:Class ;
 intl:OwnershipAssertion a owl:Class ;
     rdfs:label "OwnershipAssertion"@en,
         "소유관계진술"@ko ;
-    rdfs:comment "Reified equity ownership relation between two organizations. The share, the period of validity and the source are asserted on this individual."@en,
-        "두 조직 사이의 지분 소유 관계를 개체로 재화한 것. 지분율·유효기간·출처를 이 개체에 부여한다."@ko ;
+    rdfs:comment "Reified equity ownership relation between an owner, which is an organization or a natural person, and an organization. The share, the period of validity and the source are asserted on this individual."@en,
+        "소유자(조직 또는 개인)와 조직 사이의 지분 소유 관계를 개체로 재화한 것. 지분율·유효기간·출처를 이 개체에 부여한다."@ko ;
     rdfs:isDefinedBy ssk:intl ;
     rdfs:subClassOf core:Entity .
 
@@ -846,8 +856,8 @@ intl:ReasonForControl a owl:Class ;
 intl:SanctionListing a owl:Class ;
     rdfs:label "SanctionListing"@en,
         "제재등재사실"@ko ;
-    rdfs:comment "The fact of being listed on a given sanctions register for a given period, carrying the listed organization, the underlying measure, the issuing authority, the period of effect and the source."@en,
-        "특정 제재 목록에 특정 기간 등재된 사실. 등재 조직·근거 조치·발령 기관·효력기간·출처를 함께 담는다."@ko ;
+    rdfs:comment "The fact of being listed on a given sanctions register for a given period, carrying the listed organization or person, the underlying measure, the issuing authority, the period of effect and the source."@en,
+        "특정 제재 목록에 특정 기간 등재된 사실. 등재된 조직 또는 개인·근거 조치·발령 기관·효력기간·출처를 함께 담는다."@ko ;
     rdfs:isDefinedBy ssk:intl ;
     rdfs:subClassOf core:Entity .
 
@@ -911,5 +921,5 @@ ssk:intl a owl:Ontology ;
     dcterms:title "SSK-GAIN export control ontology: intl module (sanctions and export controls)"@en,
         "SSK 온톨로지: intl 모듈 (국제관계)"@ko ;
     owl:imports ssk:core ;
-    owl:versionInfo "0.9.0" .
+    owl:versionInfo "0.10.0" .
 

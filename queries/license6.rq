@@ -1,4 +1,4 @@
-# For how many reasons does the item of a supply relation certainly require a license? The destination is set in VALUES, because a supply relation carries none.
+# For how many reasons does the item of a supply relation certainly require a license? The destination is set in VALUES; to take it from the supply relation instead, write ?edge gvc:hasSupplyDestination ?destination.
 # Undetermined requirements are not counted; license3.rq names them. A supply relation without a certain requirement gives no line.
 PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
 PREFIX bridge: <https://w3id.org/ssk-gain/ontology/bridge#>

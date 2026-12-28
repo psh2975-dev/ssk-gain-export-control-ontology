@@ -1,13 +1,13 @@
 This release is licensed by path.
 
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) applies to
-    ontology/  docs/  data/  results/  queries/  README.md  CITATION.cff
+    ontology/  docs/  data/  mappings/  results/  queries/  README.md  CITATION.cff
 
 The MIT License below applies to the programs, that is
     evaluation/  readers/  verify_all.py  make_checksums.py  requirements.txt  SHA256SUMS
 
 Other sources
-    data/control_list.json, data/corrections.json, data/entity_list.json, data/reader_sample.json
+    data/control_list.json, data/corrections.json, data/part746.json, data/entity_list.json, data/reader_sample.json
     and readers/*.json quote the Code of Federal Regulations, a work of the United States government
     that is not subject to copyright. The license above covers the arrangement and the readings.
 
@@ -15,6 +15,11 @@ Other sources
     package. No code of the tools is included.
       https://github.com/seelpeed-debug/export-controls-agent-mcp   MIT License
       https://github.com/kkostrzewa/ear-ala                          Apache License 2.0
+
+    mappings/ gives the names of terms of three other vocabularies, without their definitions. They are the work
+    of their authors.
+      https://github.com/opensanctions/followthemoney   https://github.com/coypu-project/coy-ontology
+      https://github.com/KAIZYSS/KNOWLEDGE_FO (TarrifIQ, states no license)
 
 MIT License
 

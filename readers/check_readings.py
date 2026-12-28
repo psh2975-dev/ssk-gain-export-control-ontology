@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Read the regulation again and compare with data/.
 
-Usage: python readers/check_readings.py <folder with the four files of data/sources.json>
+Usage: python readers/check_readings.py <folder with the five files of data/sources.json>
 
 The files are not part of this package. Their addresses and sha256 values are in
 data/sources.json. The site has since changed the markup of the tables, so a file fetched today can
@@ -84,6 +84,23 @@ def references(folder):
     return out
 
 
+def part746(folder):
+    """Every passage of part 746 that data/part746.json relies on must stand in the regulation as quoted."""
+    import re
+    import xml.etree.ElementTree as ET
+    top = ET.parse(folder / "eCFR_15CFR746_2026-08-28.xml").getroot()
+    text = {}
+    for d in top.iter():
+        if d.tag == "DIV8":
+            text[d.get("N", "").replace(chr(0xa7), "").strip()] = " ".join("".join(d.itertext()).split())
+    P = data("part746.json")
+    quoted = [(q["section"], q["quote"]) for q in P["requirements"]] + [(P["united_nations"]["section"], P["united_nations"][k]) for k in ("quote", "quote_countries")]
+    missing = [(s, q[:60]) for s, q in quoted if q not in text.get(re.match(r"[\d.]+", s)[0], "")]
+    if missing:
+        print("not found in part 746:", missing)
+    return {"passages of part 746": not missing}
+
+
 def second(folder):
     import second_reader
     return {"second_reading.json": json.loads(json.dumps(second_reader.main(folder))) == data("second_reading.json")}
@@ -101,7 +118,7 @@ if __name__ == "__main__":
         same = hashlib.sha256((folder / f["file"]).read_bytes()).hexdigest() == f["sha256"]
         print(f["file"], "same file" if same else "another sha256 (see the docstring)")
     with ProcessPoolExecutor(3) as ex:
-        out = {k: v for j in [ex.submit(f, folder) for f in (first, second, entity, footnotes, references)] for k, v in j.result().items()}
+        out = {k: v for j in [ex.submit(f, folder) for f in (first, second, entity, footnotes, references, part746)] for k, v in j.result().items()}
     for k, v in out.items():
         print(k, "reproduced" if v else "DIFFERENT")
     sys.exit(0 if all(out.values()) else 1)

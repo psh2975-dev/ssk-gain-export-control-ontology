@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Compare the answer key with the sources that were used to check it.
+"""Compare the answers of the control list and the Country Chart with the sources that were used to check them.
+
+The sources below read the list and the chart, not part 746, so they are compared with the answers of the
+list and the chart alone (regulation.list_only_key). part746.py compares the two readings of part 746.
 
 two_readings     Two programs read the regulation separately (readers/first_reader.py and
                  readers/second_reader.py). Every place where they differed was settled against the
@@ -25,7 +28,7 @@ import sys
 from collections import Counter
 
 from graph import SCOPE
-from regulation import answers, below, code_of, correct, covers, load, report
+from regulation import answers, below, code_of, correct, covers, list_only_key, load, report
 
 
 def referred(K, T, notes):
@@ -176,7 +179,7 @@ def confirmed(K, P):
 
 
 if __name__ == "__main__":
-    K, P = load("answer_key.json"), load("public_tools.json")
+    K, P = list_only_key(), load("public_tools.json")
     L, notes = load("entity_list.json"), load("corrections.json")["country_notes"]
     sent = referred(K, load("control_list.json"), notes)
     assert not any(v["not_required"] for v in sent.values()), sent

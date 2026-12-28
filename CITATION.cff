@@ -3,13 +3,11 @@ message: If you use this resource, please cite it as below.
 title: "SSK-GAIN export control ontology"
 abstract: >-
   An OWL 2 ontology with SHACL shapes that connects the export license requirements of the
-  control list of the United States, by item and destination, to sanctions listings, company
+  control list and of part 746 of the United States export regulations, by item and destination, to sanctions listings, company
   ownership and supply, and trade, with an answer key for 500,000 pairs of item and destination
   and the programs that check it.
 type: dataset
-version: 0.9.0
-doi: 10.5281/zenodo.25684664
-date-released: 2026-12-27
+version: 0.10.0
 repository-code: https://github.com/psh2975-dev/ssk-gain-export-control-ontology
 license:
   - CC-BY-4.0
@@ -27,6 +25,14 @@ references:
   - type: dataset
     title: "Release 0.1.13, which this release continues"
     doi: 10.5281/zenodo.21808343
+    authors:
+      - family-names: Park
+        given-names: Sungho
+      - family-names: Lee
+        given-names: Kangbae
+  - type: dataset
+    title: "Release 0.9.0, the previous release"
+    doi: 10.5281/zenodo.25684664
     authors:
       - family-names: Park
         given-names: Sungho

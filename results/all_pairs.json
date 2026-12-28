@@ -4,9 +4,9 @@
  "countries": 200,
  "pairs": 500000,
  "answers_in_key": {
-  "n": 172209,
-  "u": 33879,
-  "y": 293912
+  "n": 176057,
+  "u": 19564,
+  "y": 304379
  },
  "key_follows_from_the_tables": true,
  "graph_answer_equals_key": 500000,

@@ -1,7 +1,7 @@
 {
  "note": "Result of a separate run of the HermiT reasoner. It needs Java and is not repeated by verify_all.py.",
  "file": "ontology/ontology.ttl",
- "sha256": "47b068eab3a233f47bc59339fec7db4191c324f247770b82016f61addd58a0e8",
+ "sha256": "d64fa4ce72d5f9a476b93d1b37a3ccfb3ed5767970004934db521ae9a62e930f",
  "reasoner": "HermiT as shipped with owlready2 0.51",
  "imports": "removed for the run; the merged file already holds the four modules",
  "not_checked": "values of xsd:date (5 properties) and xsd:gYear (4 properties), which are not OWL 2 datatypes",

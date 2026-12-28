@@ -9,8 +9,10 @@ How the text is written down
     never decides that a license is required.
   - A row whose destination could not be resolved to countries carries neither a column nor a
     country, which the ontology defines as undetermined.
-  - The destinations that the Country Chart sends to another section get a requirement of their own
-    with intl:scopeType "other". It names them and quotes the chart.
+  - The requirements of part 746 that follow from the item and the country are written in the same way,
+    one for each entry and section (data/part746.json).
+  - The destinations that the Country Chart sends to another section, and that part 746 does not settle,
+    get a requirement of their own with intl:scopeType "other". It names them and quotes the chart.
   - A requirement for which the regulation states no reason code takes the reason of its column. If it
     has no column either, it carries the wording only (intl:reasonLabel).
 
@@ -105,6 +107,8 @@ def control_list_graph(T, eccns):
                     g.add((n, INTL.reasonLabel, s(label)))
                 g.add((n, INTL.scopeText, s(r["scope_text"])))
                 g.add((n, INTL.destinationText, s(r["destination_text"])))
+                if r.get("part746"):
+                    g.add((n, CORE.source, s(f"15 CFR {r['part746']} (2026-08-28)")))
                 sub = bool(part["include"] or part["exclude"])
                 g.add((n, INTL.scopeType, s("other" if part["condition"] else "sub_items" if sub else "entire_entry")))
                 for p in remaining(paras, part["include"], part["exclude"]) if sub else []:
@@ -131,7 +135,7 @@ def complete(g, T):
         g.add((c, INTL.columnId, s(str(c).rpartition("/")[2])))
         g.add((c, CORE.source, s("15 CFR 738 Supplement No. 1 (2026-08-28)")))
         g.add((g.value(c, INTL.isColumnOfReason), RDF.type, INTL.ReasonForControl))
-    for r in list(g.subjects(RDF.type, INTL.LicenseRequirement)):
+    for r in set(g.subjects(RDF.type, INTL.LicenseRequirement)) - set(g.subjects(CORE.source, None)):
         g.add((r, CORE.source, s("15 CFR 774 Supplement No. 1, with the footnotes of 15 CFR 738 Supplement No. 1 (2026-08-28)")))
     for r in list(g.subjects(RDF.type, INTL.ReasonForControl)):
         g.add((r, INTL.reasonCode, s(str(r).rpartition("/")[2])))
@@ -186,10 +190,10 @@ SELECT ?r ?dest WHERE {
         IF(EXISTS { ?r intl:usesCountryChartColumn ?col }, IF(EXISTS { ?any intl:requiresLicenseFor ?country }, "no", "undetermined"),
         IF(EXISTS { ?r intl:appliesToDestination ?other }, "no", "undetermined"))) AS ?dest )
 }"""
-# What the entry of a listed organization requires.
+# What the entry of a listed organization or person requires.
 Q_LISTING = PREFIXES + """
 SELECT ?l ?scope WHERE {
-  ?l a intl:SanctionListing ; intl:listsOrganization ?org ; intl:imposesLicenseRequirement ?q . ?q intl:coveredItemScope ?scope }"""
+  ?l a intl:SanctionListing ; intl:listsOrganization|intl:listsPerson ?party ; intl:imposesLicenseRequirement ?q . ?q intl:coveredItemScope ?scope }"""
 
 
 def item_iri(eccn, item):
@@ -210,7 +214,7 @@ def ask_destination(g, country, eccn=None):
 
 
 def ask_listing(g, listing_id):
-    q = Q_LISTING.replace("?org", iri("organization", listing_id).n3())
+    q = Q_LISTING.replace("?party", iri("organization", listing_id).n3())
     return ["u" if str(r.scope) == "other" else "y" for r in g.query(q)]
 
 

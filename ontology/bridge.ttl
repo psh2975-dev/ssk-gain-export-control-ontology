@@ -144,5 +144,5 @@ ssk:bridge a owl:Ontology ;
         "국제관계 도메인과 공급사슬 도메인을 잇는 모듈. affects, disrupts, restricts, circumvents, exposes 는 저마다 정의역과 치역이 정해져 있고, hasSuppliedControlledItem 은 공급관계를 그 물건이 분류된 통제 품목에 잇는다. 이 모듈은 이름 있는 클래스를 두지 않는다."@ko ;
     owl:imports ssk:gvc,
         ssk:intl ;
-    owl:versionInfo "0.9.0" .
+    owl:versionInfo "0.10.0" .
 

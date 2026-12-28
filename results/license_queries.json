@@ -1,15 +1,15 @@
 {
  "entries": 378,
- "license1 lines": 13474,
- "license1 lines that differ": 2,
+ "license1 lines": 35353,
+ "license1 lines that differ": 3,
  "license2 lines": 7358,
  "license2 lines that differ": 0,
- "license3 lines": 717472,
- "license3 lines that differ": 6,
+ "license3 lines": 724718,
+ "license3 lines that differ": 7,
  "license3 pairs": 500000,
  "license3 pairs that differ from the key": 0,
- "license4 destinations asked": 1175,
- "license4 lines": 9885,
+ "license4 destinations asked": 1979,
+ "license4 lines": 11164,
  "license4 lines that differ": 0,
  "entries with lines that differ": [
   "7A611"

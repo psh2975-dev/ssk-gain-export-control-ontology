@@ -1,9 +1,9 @@
-# To which measures are a firm's customers exposed, because they are listed or owned by a listed organization?
+# To which measures are a supplier's customers exposed, because they are listed or owned by a listed organization or person?
 # Ownership counts whatever the share.
 # Records are read whatever their dates, so ended listings and holdings are included. cq14.rq shows how to ask for one day.
 PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
 PREFIX gvc: <https://w3id.org/ssk-gain/ontology/gvc#>
-SELECT DISTINCT ?firm ?customer ?measure WHERE {
-  ?edge gvc:hasSupplier ?firm ; gvc:hasCustomer ?customer .
-  ?listing intl:listsOrganization ?listed ; intl:isBasedOnMeasure ?measure . ?listed (intl:owns|(^intl:hasOwner/intl:hasOwnedOrganization))* ?customer .
+SELECT DISTINCT ?supplier ?customer ?measure WHERE {
+  ?edge gvc:hasSupplier ?supplier ; gvc:hasCustomer ?customer .
+  ?listing intl:listsOrganization|intl:listsPerson ?listed ; intl:isBasedOnMeasure ?measure . ?listed (intl:owns|(^intl:hasOwner/intl:hasOwnedOrganization))* ?customer .
 }

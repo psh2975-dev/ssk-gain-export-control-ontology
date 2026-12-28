@@ -1,7 +1,7 @@
-# Which organization was designated under which measure, and from when?
+# Which organization or person was designated under which measure, and from when?
 PREFIX core: <https://w3id.org/ssk-gain/ontology/core#>
 PREFIX intl: <https://w3id.org/ssk-gain/ontology/intl#>
-SELECT ?organization ?measure ?from WHERE {
-  ?listing a intl:SanctionListing ; intl:listsOrganization ?organization ; intl:isBasedOnMeasure ?measure .
+SELECT ?party ?measure ?from WHERE {
+  ?listing a intl:SanctionListing ; intl:listsOrganization|intl:listsPerson ?party ; intl:isBasedOnMeasure ?measure .
   OPTIONAL { ?listing core:validFrom ?from }
 }

@@ -1,0 +1,357 @@
+# Correspondences between this ontology and three earlier vocabularies.
+# skos:broadMatch: the other term is wider than ours; skos:narrowMatch: it is narrower.
+# This file is not imported by the ontology and changes no inference. How it was made: README.md in this folder.
+# FollowTheMoney: the addresses are those that its own ontology.py builds. Values of its property topics have no address and are only in mappings.csv.
+# TarrifIQ states no license, so only the addresses of its terms are given.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://w3id.org/ssk-gain/ontology/core#Component>
+    skos:broadMatch <https://schema.coypu.org/global#Product> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#HSCode> .
+<https://w3id.org/ssk-gain/ontology/core#Country>
+    skos:broadMatch <https://schema.followthemoney.tech/#Territory> ;
+    skos:closeMatch <https://schema.coypu.org/global#Country> ;
+    skos:closeMatch <http://tarrifiq.local/ontology#Country> .
+<https://w3id.org/ssk-gain/ontology/core#Entity>
+    skos:narrowMatch <https://schema.followthemoney.tech/#Thing> .
+<https://w3id.org/ssk-gain/ontology/core#Equipment>
+    skos:broadMatch <https://schema.coypu.org/global#Product> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#HSCode> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#Product> .
+<https://w3id.org/ssk-gain/ontology/core#Event>
+    skos:closeMatch <https://schema.followthemoney.tech/#Event> ;
+    skos:closeMatch <https://schema.coypu.org/global#Event> .
+<https://w3id.org/ssk-gain/ontology/core#Identifier>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Identification> .
+<https://w3id.org/ssk-gain/ontology/core#Location>
+    skos:closeMatch <https://schema.followthemoney.tech/#Address> ;
+    skos:closeMatch <https://schema.coypu.org/global#Location> .
+<https://w3id.org/ssk-gain/ontology/core#Material>
+    skos:broadMatch <https://schema.coypu.org/global#Material> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#HSCode> .
+<https://w3id.org/ssk-gain/ontology/core#Organization>
+    skos:closeMatch <https://schema.followthemoney.tech/#Organization> ;
+    skos:narrowMatch <https://schema.coypu.org/global#Company> ;
+    skos:narrowMatch <http://tarrifiq.local/ontology#Supplier> .
+<https://w3id.org/ssk-gain/ontology/core#Person>
+    skos:exactMatch <https://schema.followthemoney.tech/#Person> .
+<https://w3id.org/ssk-gain/ontology/core#Policy>
+    skos:narrowMatch <https://schema.coypu.org/gta#StateAct> ;
+    skos:narrowMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:narrowMatch <http://tarrifiq.local/ontology#TradeRestriction> .
+<https://w3id.org/ssk-gain/ontology/core#Product>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:vedCode> ;
+    skos:closeMatch <https://schema.coypu.org/global#Product> ;
+    skos:closeMatch <http://tarrifiq.local/ontology#HSCode> .
+<https://w3id.org/ssk-gain/ontology/core#Record>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Documentation> ;
+    skos:relatedMatch <https://schema.coypu.org/global#Feature> .
+<https://w3id.org/ssk-gain/ontology/core#TemporalScope>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Interval> ;
+    skos:broadMatch <https://schema.coypu.org/global#Timespan> .
+<https://w3id.org/ssk-gain/ontology/core#alternateId>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Interval:recordId> ;
+    skos:broadMatch <https://schema.coypu.org/global#hasId> .
+<https://w3id.org/ssk-gain/ontology/core#canonicalId>
+    skos:closeMatch <https://schema.coypu.org/global#hasId> .
+<https://w3id.org/ssk-gain/ontology/core#collectedDate>
+    skos:closeMatch <https://schema.followthemoney.tech/#Interval:retrievedAt> ;
+    skos:closeMatch <https://schema.followthemoney.tech/#Thing:retrievedAt> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasCreationTimestamp> .
+<https://w3id.org/ssk-gain/ontology/core#endYear>
+    skos:closeMatch <https://schema.followthemoney.tech/#Interval:endDate> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasEndDate> .
+<https://w3id.org/ssk-gain/ontology/core#hasIdentifier>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Identification:holder> ;
+    skos:broadMatch <https://schema.coypu.org/global#isIdentifiedBy> .
+<https://w3id.org/ssk-gain/ontology/core#hasTemporalScope>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Interval:startDate> ;
+    skos:relatedMatch <https://schema.followthemoney.tech/#Interval:endDate> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasTimespan> .
+<https://w3id.org/ssk-gain/ontology/core#hsCode>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:vedCode> ;
+    skos:closeMatch <https://schema.coypu.org/global#hasHsCode> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#CLASSIFIED_UNDER> .
+<https://w3id.org/ssk-gain/ontology/core#identifierScheme>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Identification:type> .
+<https://w3id.org/ssk-gain/ontology/core#identifierValue>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Identification:number> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasId> .
+<https://w3id.org/ssk-gain/ontology/core#isRecordOf>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Documentation:entity> .
+<https://w3id.org/ssk-gain/ontology/core#isoAlpha3>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Territory:territoryCode> ;
+    skos:closeMatch <https://schema.coypu.org/global#hasIsoCode> .
+<https://w3id.org/ssk-gain/ontology/core#label>
+    skos:closeMatch <https://schema.followthemoney.tech/#Thing:name> ;
+    skos:closeMatch <https://schema.coypu.org/global#hasName> .
+<https://w3id.org/ssk-gain/ontology/core#lei>
+    skos:exactMatch <https://schema.followthemoney.tech/#LegalEntity:leiCode> ;
+    skos:closeMatch <https://schema.coypu.org/global#hasLeiCode> .
+<https://w3id.org/ssk-gain/ontology/core#organizationType>
+    skos:broadMatch <https://schema.followthemoney.tech/#LegalEntity:legalForm> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasLegalForm> .
+<https://w3id.org/ssk-gain/ontology/core#registrationStatus>
+    skos:relatedMatch <https://schema.followthemoney.tech/#LegalEntity:status> ;
+    skos:relatedMatch <https://schema.coypu.org/global#isActive> .
+<https://w3id.org/ssk-gain/ontology/core#source>
+    skos:closeMatch <https://schema.followthemoney.tech/#Thing:publisher> ;
+    skos:closeMatch <https://schema.followthemoney.tech/#Interval:publisher> ;
+    skos:closeMatch <https://schema.coypu.org/global#hasSource> .
+<https://w3id.org/ssk-gain/ontology/core#startYear>
+    skos:closeMatch <https://schema.followthemoney.tech/#Interval:startDate> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasStartDate> .
+<https://w3id.org/ssk-gain/ontology/core#validFrom>
+    skos:closeMatch <https://schema.followthemoney.tech/#Interval:startDate> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasStartDate> .
+<https://w3id.org/ssk-gain/ontology/core#validTo>
+    skos:closeMatch <https://schema.followthemoney.tech/#Interval:endDate> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasEndDate> .
+<https://w3id.org/ssk-gain/ontology/core#wikidataQID>
+    skos:exactMatch <https://schema.followthemoney.tech/#Thing:wikidataId> .
+<https://w3id.org/ssk-gain/ontology/intl#ControlledItem>
+    skos:relatedMatch <https://schema.coypu.org/global#Product> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#ProhibitedProduct> .
+<https://w3id.org/ssk-gain/ontology/intl#ECCN>
+    skos:relatedMatch <http://tarrifiq.local/ontology#ExportLicence> .
+<https://w3id.org/ssk-gain/ontology/intl#ECCNParagraph>
+    skos:relatedMatch <http://tarrifiq.local/ontology#LegalClause> .
+<https://w3id.org/ssk-gain/ontology/intl#ExportControl>
+    skos:broadMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:broadMatch <https://schema.coypu.org/gta#ExportAndImportPolicyInstruments> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#TradeRestriction> .
+<https://w3id.org/ssk-gain/ontology/intl#FinancialSanction>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction> ;
+    skos:broadMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#Sanction> .
+<https://w3id.org/ssk-gain/ontology/intl#GeopoliticalEvent>
+    skos:broadMatch <https://schema.followthemoney.tech/#Event> ;
+    skos:closeMatch <https://schema.coypu.org/global#SocioPoliticalEvent> ;
+    skos:closeMatch <https://schema.coypu.org/global#Event> .
+<https://w3id.org/ssk-gain/ontology/intl#InvestmentRestriction>
+    skos:broadMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:broadMatch <https://schema.coypu.org/gta#ForeignInvestmentPolicy> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#Sanction> .
+<https://w3id.org/ssk-gain/ontology/intl#LicenseRequirement>
+    skos:broadMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#ExportLicence> .
+<https://w3id.org/ssk-gain/ontology/intl#ListingLicenseRequirement>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:provisions> ;
+    skos:broadMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#ExportLicence> .
+<https://w3id.org/ssk-gain/ontology/intl#OwnershipAssertion>
+    skos:closeMatch <https://schema.followthemoney.tech/#Ownership> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasLegalAffiliation> .
+<https://w3id.org/ssk-gain/ontology/intl#OwnershipPath>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Thing:riskSource> .
+<https://w3id.org/ssk-gain/ontology/intl#Sanction>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction> ;
+    skos:broadMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:closeMatch <http://tarrifiq.local/ontology#Sanction> .
+<https://w3id.org/ssk-gain/ontology/intl#SanctionListing>
+    skos:closeMatch <https://schema.followthemoney.tech/#Sanction> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#Sanction> .
+<https://w3id.org/ssk-gain/ontology/intl#SanctionedEntity>
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> .
+<https://w3id.org/ssk-gain/ontology/intl#TechTransferBan>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction> ;
+    skos:broadMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#Sanction> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#TradeRestriction> .
+<https://w3id.org/ssk-gain/ontology/intl#TradeMeasure>
+    skos:closeMatch <https://schema.coypu.org/gta#Intervention> ;
+    skos:narrowMatch <http://tarrifiq.local/ontology#TradeRestriction> .
+<https://w3id.org/ssk-gain/ontology/intl#appliesToDestination>
+    skos:broadMatch <https://schema.coypu.org/gta#hasAffectedJurisdiction> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#APPLIES_TO> .
+<https://w3id.org/ssk-gain/ontology/intl#appliesToParagraph>
+    skos:broadMatch <https://schema.coypu.org/gta#hasAffectedProduct> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#APPLIES_TO> .
+<https://w3id.org/ssk-gain/ontology/intl#bansTechTransferTo>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:entity> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> .
+<https://w3id.org/ssk-gain/ontology/intl#controlScope>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:provisions> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#APPLIES_TO> .
+<https://w3id.org/ssk-gain/ontology/intl#coveredItemScope>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:provisions> .
+<https://w3id.org/ssk-gain/ontology/intl#endsAtOrganization>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Thing:riskSource> .
+<https://w3id.org/ssk-gain/ontology/intl#eventDate>
+    skos:broadMatch <https://schema.followthemoney.tech/#Interval:date> ;
+    skos:broadMatch <https://schema.coypu.org/global#hasStartDate> ;
+    skos:broadMatch <https://schema.coypu.org/global#hasTimestamp> .
+<https://w3id.org/ssk-gain/ontology/intl#financiallySanctions>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:entity> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> .
+<https://w3id.org/ssk-gain/ontology/intl#hasAcquired>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Succession> ;
+    skos:relatedMatch <https://schema.followthemoney.tech/#Ownership> ;
+    skos:broadMatch <https://schema.coypu.org/global#hasLegalAffiliation> ;
+    skos:broadMatch <https://schema.coypu.org/global#hasAffiliation> .
+<https://w3id.org/ssk-gain/ontology/intl#hasJointVentureWith>
+    skos:broadMatch <https://schema.coypu.org/global#hasAffiliation> .
+<https://w3id.org/ssk-gain/ontology/intl#hasOwnedOrganization>
+    skos:broadMatch <https://schema.followthemoney.tech/#Ownership:asset> .
+<https://w3id.org/ssk-gain/ontology/intl#hasOwner>
+    skos:broadMatch <https://schema.followthemoney.tech/#Ownership:owner> .
+<https://w3id.org/ssk-gain/ontology/intl#hasProductionFacility>
+    skos:broadMatch <https://schema.followthemoney.tech/#Thing:addressEntity> ;
+    skos:closeMatch <https://schema.coypu.org/global#hasFactory> .
+<https://w3id.org/ssk-gain/ontology/intl#hasStrategicAllianceWith>
+    skos:broadMatch <https://schema.coypu.org/global#hasAffiliation> .
+<https://w3id.org/ssk-gain/ontology/intl#hsVersion>
+    skos:relatedMatch <http://tarrifiq.local/ontology#RegulationVersion> .
+<https://w3id.org/ssk-gain/ontology/intl#imposes>
+    skos:closeMatch <https://schema.coypu.org/gta#hasImplementingJurisdiction> .
+<https://w3id.org/ssk-gain/ontology/intl#imposesLicenseRequirement>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:provisions> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#REQUIRES_LICENCE> .
+<https://w3id.org/ssk-gain/ontology/intl#isApproximatedByHSCode>
+    skos:relatedMatch <http://tarrifiq.local/ontology#CLASSIFIED_UNDER> .
+<https://w3id.org/ssk-gain/ontology/intl#isBasedOnMeasure>
+    skos:closeMatch <https://schema.followthemoney.tech/#Sanction:program> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> .
+<https://w3id.org/ssk-gain/ontology/intl#isEnactedBy>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:country> ;
+    skos:narrowMatch <https://schema.coypu.org/gta#hasImplementingJurisdiction> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#GOVERNED_BY> .
+<https://w3id.org/ssk-gain/ontology/intl#isExportControlledBy>
+    skos:relatedMatch <https://schema.coypu.org/gta#hasAffectedProduct> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#RESTRICTED_BY> .
+<https://w3id.org/ssk-gain/ontology/intl#isHeadquarteredIn>
+    skos:broadMatch <https://schema.followthemoney.tech/#LegalEntity:mainCountry> ;
+    skos:broadMatch <https://schema.coypu.org/global#hasCountryLocation> .
+<https://w3id.org/ssk-gain/ontology/intl#isIncorporatedIn>
+    skos:relatedMatch <https://schema.followthemoney.tech/#LegalEntity:jurisdiction> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasCountryLocation> .
+<https://w3id.org/ssk-gain/ontology/intl#isIssuedBy>
+    skos:closeMatch <https://schema.followthemoney.tech/#Sanction:authority> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#GOVERNED_BY> .
+<https://w3id.org/ssk-gain/ontology/intl#isOwnedBy>
+    skos:closeMatch <https://schema.followthemoney.tech/#Ownership> ;
+    skos:relatedMatch <https://schema.coypu.org/global#isPartOf> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasLegalAffiliation> .
+<https://w3id.org/ssk-gain/ontology/intl#isRestrictedBy>
+    skos:relatedMatch <https://schema.coypu.org/gta#hasAffectedProduct> ;
+    skos:broadMatch <http://tarrifiq.local/ontology#RESTRICTED_BY> .
+<https://w3id.org/ssk-gain/ontology/intl#isSubsidiaryOf>
+    skos:closeMatch <https://schema.followthemoney.tech/#LegalEntity:parent> ;
+    skos:closeMatch <https://schema.coypu.org/global#isPartOf> .
+<https://w3id.org/ssk-gain/ontology/intl#listsEntity>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:entity> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> .
+<https://w3id.org/ssk-gain/ontology/intl#listsOrganization>
+    skos:broadMatch <https://schema.followthemoney.tech/#Sanction:entity> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> .
+<https://w3id.org/ssk-gain/ontology/intl#listsPerson>
+    skos:broadMatch <https://schema.followthemoney.tech/#Sanction:entity> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> .
+<https://w3id.org/ssk-gain/ontology/intl#ownershipPct>
+    skos:closeMatch <https://schema.followthemoney.tech/#Ownership:percentage> .
+<https://w3id.org/ssk-gain/ontology/intl#owns>
+    skos:closeMatch <https://schema.followthemoney.tech/#Ownership> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasLegalAffiliation> .
+<https://w3id.org/ssk-gain/ontology/intl#requirementText>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:provisions> .
+<https://w3id.org/ssk-gain/ontology/intl#requiresLicenseFor>
+    skos:relatedMatch <http://tarrifiq.local/ontology#REQUIRES_LICENCE> .
+<https://w3id.org/ssk-gain/ontology/intl#restrictsInvestmentIn>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Sanction:entity> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUBJECT_TO_SANCTION> .
+<https://w3id.org/ssk-gain/ontology/intl#sanctionDate>
+    skos:broadMatch <https://schema.followthemoney.tech/#Interval:startDate> ;
+    skos:broadMatch <https://schema.coypu.org/gta#hasImplementationDate> .
+<https://w3id.org/ssk-gain/ontology/intl#startsAtEntity>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Thing:riskSource> .
+<https://w3id.org/ssk-gain/ontology/gvc#Company>
+    skos:closeMatch <https://schema.followthemoney.tech/#Company> ;
+    skos:closeMatch <https://schema.coypu.org/global#Company> ;
+    skos:narrowMatch <http://tarrifiq.local/ontology#Supplier> .
+<https://w3id.org/ssk-gain/ontology/gvc#Dependency>
+    skos:relatedMatch <https://schema.coypu.org/global#RegionalIndustryCoefficient> .
+<https://w3id.org/ssk-gain/ontology/gvc#Input>
+    skos:broadMatch <https://schema.coypu.org/global#Material> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#Component> .
+<https://w3id.org/ssk-gain/ontology/gvc#PriceIndex>
+    skos:relatedMatch <https://schema.coypu.org/global#hasPrice> .
+<https://w3id.org/ssk-gain/ontology/gvc#RiskNode>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Risk> .
+<https://w3id.org/ssk-gain/ontology/gvc#SupplyEdge>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasSupplier> ;
+    skos:relatedMatch <https://schema.coypu.org/global#isSupplierOf> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUPPLIED_BY> .
+<https://w3id.org/ssk-gain/ontology/gvc#TradeFlow>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity> ;
+    skos:closeMatch <https://schema.coypu.org/vtf#Trade> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#TradeCorridor> .
+<https://w3id.org/ssk-gain/ontology/gvc#dependsOnSupplier>
+    skos:relatedMatch <https://schema.coypu.org/global#hasRequirement> .
+<https://w3id.org/ssk-gain/ontology/gvc#directlySupplies>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity> ;
+    skos:broadMatch <https://schema.coypu.org/global#isSupplierOf> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUPPLIED_BY> .
+<https://w3id.org/ssk-gain/ontology/gvc#hasCustomer>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:receiver> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasCustomer> .
+<https://w3id.org/ssk-gain/ontology/gvc#hasDependentActor>
+    skos:relatedMatch <https://schema.coypu.org/global#isRequiredBy> .
+<https://w3id.org/ssk-gain/ontology/gvc#hasSuppliedProduct>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:vedCode> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasProduct> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUPPLIED_BY> .
+<https://w3id.org/ssk-gain/ontology/gvc#hasSupplier>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:sender> ;
+    skos:relatedMatch <https://schema.coypu.org/global#hasSupplier> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUPPLIED_BY> .
+<https://w3id.org/ssk-gain/ontology/gvc#hasSupplyDestination>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:destinationCountry> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#EXPORTS_TO> .
+<https://w3id.org/ssk-gain/ontology/gvc#indexValue>
+    skos:relatedMatch <https://schema.coypu.org/global#hasPrice> .
+<https://w3id.org/ssk-gain/ontology/gvc#indirectlySupplies>
+    skos:broadMatch <https://schema.coypu.org/global#isSupplierOf> .
+<https://w3id.org/ssk-gain/ontology/gvc#isDestinedForCountry>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:destinationCountry> ;
+    skos:relatedMatch <https://schema.coypu.org/coy-cube#tradeCountry> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#EXPORTS_TO> .
+<https://w3id.org/ssk-gain/ontology/gvc#oemSupplies>
+    skos:broadMatch <https://schema.coypu.org/global#isSupplierOf> .
+<https://w3id.org/ssk-gain/ontology/gvc#originatesFromCountry>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:departureCountry> ;
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:originCountry> ;
+    skos:relatedMatch <https://schema.coypu.org/coy-cube#tradeCountry> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#EXPORTS_TO> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#ORIGINATES_IN> .
+<https://w3id.org/ssk-gain/ontology/gvc#producesProduct>
+    skos:closeMatch <https://schema.coypu.org/global#hasProduct> .
+<https://w3id.org/ssk-gain/ontology/gvc#providesInput>
+    skos:relatedMatch <https://schema.coypu.org/global#hasProduct> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUPPLIED_BY> .
+<https://w3id.org/ssk-gain/ontology/gvc#supplies>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity> ;
+    skos:closeMatch <https://schema.coypu.org/global#isSupplierOf> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#SUPPLIED_BY> .
+<https://w3id.org/ssk-gain/ontology/gvc#suppliesViaReroute>
+    skos:broadMatch <https://schema.coypu.org/global#isSupplierOf> .
+<https://w3id.org/ssk-gain/ontology/gvc#tradeQuantity>
+    skos:relatedMatch <https://schema.coypu.org/coy-cube#weight> .
+<https://w3id.org/ssk-gain/ontology/gvc#tradeValueUSD>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:customsAmount> ;
+    skos:relatedMatch <https://schema.coypu.org/coy-cube#value> .
+<https://w3id.org/ssk-gain/ontology/gvc#tradesProduct>
+    skos:relatedMatch <https://schema.followthemoney.tech/#EconomicActivity:vedCode> ;
+    skos:closeMatch <https://schema.coypu.org/vtf#hasTradeProduct> .
+<https://w3id.org/ssk-gain/ontology/bridge#affects>
+    skos:relatedMatch <https://schema.followthemoney.tech/#Thing:riskSource> .
+<https://w3id.org/ssk-gain/ontology/bridge#disrupts>
+    skos:broadMatch <https://schema.coypu.org/global#hasImpactOn> .
+<https://w3id.org/ssk-gain/ontology/bridge#geoRisk>
+    skos:relatedMatch <https://schema.coypu.org/global#hasRiskLevel> .
+<https://w3id.org/ssk-gain/ontology/bridge#restricts>
+    skos:broadMatch <https://schema.coypu.org/gta#hasAffectedProduct> ;
+    skos:relatedMatch <http://tarrifiq.local/ontology#RESTRICTED_BY> .
+<https://w3id.org/ssk-gain/ontology/bridge#riskScore>
+    skos:relatedMatch <https://schema.coypu.org/global#hasRiskScore> .

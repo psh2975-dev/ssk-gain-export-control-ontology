@@ -38,6 +38,8 @@ def differing(job):
 
 def main():
     K, rows = load("answer_key.json"), load("entity_list.json")
+    named = {c: q["section"].split("(")[0] for q in load("part746.json")["requirements"] if q["covers"] != "reasons" for c in q["countries"]}
+    assert named == WHOLE_COUNTRY, named
     G = listing_graph(rows)
     state = {str(r.l): "u" if str(r.scope) == "other" else "y" for r in G.query(Q_LISTING)}
     use = [(L, state[str(iri("listing", L["id"]))]) for L in rows if L["country"] and L["scope"] != "blank"]

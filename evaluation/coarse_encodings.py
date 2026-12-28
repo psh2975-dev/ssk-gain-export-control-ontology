@@ -4,14 +4,16 @@
 entry_level   one answer for the whole ECCN and country, whatever the item. The answer that is
               right for more items is taken; on a tie, the one that leaves fewer errors together
               with chart_only, so the count is the smallest possible.
-chart_only    the destination is recorded only through the columns of the Country Chart.
+chart_only    the destination is recorded only through the columns of the Country Chart. The requirements
+              of part 746 and the references of the chart are kept, because they do not depend on how
+              the destinations of an entry are written.
 combined      both at once.
 Pairs whose answer cannot be determined are left out.
 """
 import sys
 from collections import Counter
 
-from regulation import answers, correct, load, report
+from regulation import answers, load, report, whole
 
 KINDS = ("entry_level", "chart_only", "combined")
 
@@ -48,5 +50,4 @@ def measure(K, keep=lambda e: True):
 
 if __name__ == "__main__":
     K = load("answer_key.json")
-    T = correct(load("control_list.json"), load("corrections.json"))
-    sys.exit(report("coarse_encodings", {"chart_only_follows_from_the_tables": answers(T, chart_only=True) == (K["countries"], K["chart_only"]), "all_commodities": measure(K), "electronics_category_3": measure(K, lambda e: e[0] == "3")}))
+    sys.exit(report("coarse_encodings", {"chart_only_follows_from_the_tables": answers(whole(), chart_only=True) == (K["countries"], K["chart_only"]), "all_commodities": measure(K), "electronics_category_3": measure(K, lambda e: e[0] == "3")}))

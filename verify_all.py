@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Run every check of this package and compare with results/. Takes about three minutes, more on a busy computer.
+"""Run every check of this package and compare with results/. Takes about four minutes, more on a busy computer.
 
   python verify_all.py                      checks that need no other files
-  python verify_all.py <folder>             also reads the regulation again from the four files that
+  python verify_all.py <folder>             also reads the regulation again from the five files that
                                             data/sources.json lists. Keep that folder outside this
                                             package, because the checksums cover every file in it
 """
@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["listed_parties", "control_list_shapes", "all_pairs", "coarse_encodings", "independent_checks", "cross_domain_example", "shape_examples", "ontology_check", "competency_questions", "license_queries"]
+STEPS = ["listed_parties", "control_list_shapes", "all_pairs", "part746", "mappings", "coarse_encodings", "independent_checks", "cross_domain_example", "shape_examples", "ontology_check", "competency_questions", "license_queries"]
 
 
 def run(job):

@@ -12,6 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 
 from rdflib import RDF, RDFS, BNode, Graph, Namespace, URIRef
+from rdflib.collection import Collection
 
 from graph import B
 from regulation import ROOT, load, report
@@ -39,6 +40,8 @@ def path(p):
         return ""
     if not isinstance(p, BNode):
         return str(p).replace(B, "").replace("#", ":").split("/ns/")[-1]
+    if (either := shapes().value(p, SH.alternativePath)) is not None:
+        return "[alternativePath " + "|".join(path(b) for b in Collection(shapes(), either)) + "]"
     return "[" + " ".join(sorted(f"{str(a).rpartition('#')[2]} {path(b)}" for a, b in shapes().predicate_objects(p))) + "]"
 
 
