@@ -8,6 +8,8 @@ abstract: >-
   and the programs that check it.
 type: dataset
 version: 0.10.0
+doi: 10.5281/zenodo.25707821
+date-released: 2026-12-28
 repository-code: https://github.com/psh2975-dev/ssk-gain-export-control-ontology
 license:
   - CC-BY-4.0
